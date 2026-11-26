@@ -30,6 +30,21 @@ We have plugins that use this MCP server to make complicated tasks easier, compa
 
 - **[copy-connections](https://github.com/fivetran/copy-connections)**. Copy existing Fivetran connections to a new destination. Keep their configs and schemas intact or modify them as you like.
 
+## Skills
+
+The `skills/` directory holds [Agent Skills](https://agentskills.io) for working with this server. Each one is a directory containing `SKILL.md` plus any scripts and assets it needs.
+
+- **[fivetran-mdls-aws](./skills/fivetran-mdls-aws/)**. Set up a Fivetran Managed Data Lake Service destination on AWS end to end: S3 bucket, IAM role, group, destination, source connection, and Athena verification.
+
+To use one, copy its directory into `.claude/skills/` in your project, or into `~/.claude/skills/` to make it available everywhere:
+
+```bash
+mkdir -p .claude/skills
+cp -r skills/fivetran-mdls-aws .claude/skills/
+```
+
+The layout follows the Agent Skills specification, which is the format the [Skills over MCP extension](https://skills.extensions.modelcontextprotocol.io/specification/beta/skills) serves. Once the Python MCP SDK supports that extension, this server will serve these skills directly to any connected client.
+
 ## Regenerating API Schema Files
 
 The `open-api-definitions/` directory contains lightweight per-endpoint schema files used by the server. To regenerate them from an updated OpenAPI spec:

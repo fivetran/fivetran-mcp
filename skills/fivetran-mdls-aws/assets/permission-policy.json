@@ -1,0 +1,70 @@
+{
+    "Version": "2012-10-17",
+    "Statement": [
+        {
+            "Sid": "AllowListBucketOfASpecificPrefix",
+            "Effect": "Allow",
+            "Action": [
+                "s3:ListBucket"
+            ],
+            "Resource": [
+                "arn:aws:s3:::{BUCKET}"
+            ],
+            "Condition": {
+                "StringLike": {
+                    "s3:prefix": [
+                        "{PREFIX}/*"
+                    ]
+                }
+            }
+        },
+        {
+            "Sid": "AllowAllObjectActionsInSpecificPrefix",
+            "Effect": "Allow",
+            "Action": [
+                "s3:DeleteObjectTagging",
+                "s3:ReplicateObject",
+                "s3:PutObject",
+                "s3:GetObject",
+                "s3:GetObjectTagging",
+                "s3:DeleteObjectVersion",
+                "s3:PutObjectTagging",
+                "s3:DeleteObject"
+            ],
+            "Resource": [
+                "arn:aws:s3:::{BUCKET}/{PREFIX}/*"
+            ]
+        },
+        {
+            "Sid": "SetupFormTest",
+            "Effect": "Allow",
+            "Action": [
+                "glue:DeleteDatabase"
+            ],
+            "Resource": [
+                "arn:aws:glue:{REGION}:{ACCOUNT_ID}:database/fivetran*",
+                "arn:aws:glue:{REGION}:{ACCOUNT_ID}:catalog",
+                "arn:aws:glue:{REGION}:{ACCOUNT_ID}:table/fivetran*/*",
+                "arn:aws:glue:{REGION}:{ACCOUNT_ID}:userDefinedFunction/fivetran*/*"
+            ]
+        },
+        {
+            "Sid": "AllConnectors",
+            "Effect": "Allow",
+            "Action": [
+                "glue:GetDatabase",
+                "glue:UpdateDatabase",
+                "glue:CreateTable",
+                "glue:GetTables",
+                "glue:CreateDatabase",
+                "glue:UpdateTable",
+                "glue:BatchDeleteTable",
+                "glue:DeleteTable",
+                "glue:GetTable"
+            ],
+            "Resource": [
+                "arn:aws:glue:{REGION}:{ACCOUNT_ID}:*"
+            ]
+        }
+    ]
+}

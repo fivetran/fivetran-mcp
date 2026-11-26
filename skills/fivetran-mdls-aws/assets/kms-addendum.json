@@ -1,0 +1,26 @@
+{
+  "_comment": "Add these only when the bucket uses a customer-managed KMS key. First statement goes in the role's permission policy; second goes in the KMS key policy itself.",
+  "role_policy_statement": {
+    "Sid": "AllowUseOfCustomerManagedKmsKey",
+    "Effect": "Allow",
+    "Action": [
+      "kms:GenerateDataKey",
+      "kms:Decrypt",
+      "kms:DescribeKey"
+    ],
+    "Resource": "{KMS_KEY_ARN}"
+  },
+  "kms_key_policy_statement": {
+    "Sid": "AllowFivetranRoleToUseKey",
+    "Effect": "Allow",
+    "Principal": {
+      "AWS": "arn:aws:iam::{ACCOUNT_ID}:role/{ROLE_NAME}"
+    },
+    "Action": [
+      "kms:GenerateDataKey",
+      "kms:Decrypt",
+      "kms:DescribeKey"
+    ],
+    "Resource": "*"
+  }
+}
