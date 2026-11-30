@@ -32,7 +32,7 @@ We have plugins that use this MCP server to make complicated tasks easier, compa
 
 ## Skills
 
-The `skills/` directory holds [Agent Skills](https://agentskills.io) for working with this server. Each one is a directory containing `SKILL.md` plus any scripts and assets it needs.
+The `skills/` directory holds [Agent Skills](https://agentskills.io) for working with this server. Each one is a directory containing `SKILL.md` plus any scripts and assets it needs. See [`skills/README.md`](./skills/README.md) for more.
 
 - **[fivetran-mdls-aws](./skills/fivetran-mdls-aws/)**. Set up a Fivetran Managed Data Lake Service destination on AWS end to end: S3 bucket, IAM role, group, destination, source connection, and Athena verification.
 
