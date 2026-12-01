@@ -1,12 +1,8 @@
-# Fivetran MCP Server
+# Fivetran local MCP Server
 
-> **Upgrading from version 0.3?** Four things worth knowing:
-> - **Credential endpoints are governed by `DISALLOWED_ACTIONS`.** The manifest carries every endpoint in the Fivetran API, so system-key and user-API-key operations are reachable within whatever `FIVETRAN_SCOPE` you grant. Set the [recommended denylist](#recommended-denylist-for-credential-endpoints) to keep them out of reach; the server warns at startup while any remain callable. `system-keys:write` and `system-keys:delete` are valid `DISALLOWED_ACTIONS` tokens.
-> - **`get_schema(service=X)` used to drop required destination-schema fields.** Fixed in 0.3.2 — per-service connector configs were silently missing the shared `schema_format_*` refs, which carry the only unconditional `required` field in the whole config. If connector creation through `get_schema`/`connections_write` ever failed or came back incomplete, that's now fixed.
-> - **The server can now run as a hosted HTTP server**, via `--transport streamable-http` (or `MCP_TRANSPORT`), instead of only stdio. See [Running over HTTP (advanced)](#running-over-http-advanced).
-> - **OAuth resource-server support is infrastructure scaffolding only, not yet functional.** Real token verification isn't implemented yet, so streamable-http mode today only works in its interim header-forwarding form (leave `FIVETRAN_AUTH_ISSUER` unset).
+> **We recommend you use the Fivetran remote MCP server, now in public preview!** You connect your AI client to `https://api.fivetran.com/mcp`, sign in through your browser, and you're done. No API keys to create, store, or rotate. Every request runs with your own Fivetran permissions, and your account administrator controls how far AI clients can go. See the [Fivetran remote MCP server documentation](https://fivetran.com/docs/mcp-server) to get started.
 
-An MCP server that you can use to interact with your Fivetran environment. It allows you to ask read-only questions like "when was the last time my postgres connection completed a sync?" and "are any of my connections broken?" Set `FIVETRAN_SCOPE` to `read/write` or `read/write/delete` to unlock write and delete operations, and use `DISALLOWED_ACTIONS` to carve exceptions out of that tier (for example, `system-keys:write` to deny both write and delete operations on system keys). Write and delete operations are marked with advisory instructions telling the client model to confirm with you before execution; the server does not enforce confirmation.
+This repository holds the Fivetran local MCP server, which you run yourself, authenticated with a Fivetran API key. Its API schemas are a snapshot, refreshed whenever this repository is updated, while the remote server always matches the live Fivetran API. It's a good fit for scripts, CI, and anywhere a browser sign-in isn't practical. Use it to interact with your Fivetran environment and ask questions like "when was the last time my postgres connection completed a sync?" and "are any of my connections broken?" The server is read-only by default; set `FIVETRAN_SCOPE` to `read/write` or `read/write/delete` to unlock write and delete operations, and use `DISALLOWED_ACTIONS` to carve exceptions out of that tier (for example, `system-keys:write` to deny both write and delete operations on system keys). Write and delete operations are marked with advisory instructions telling the client model to confirm with you before execution; the server does not enforce confirmation.
 
 ## Using the tools
 
@@ -100,7 +96,7 @@ Before configuring any client, decide on the values you will pass to the server.
 | `FIVETRAN_API_KEY` | Yes | - | Your Fivetran API key (from step 2) |
 | `FIVETRAN_API_SECRET` | Yes | - | Your Fivetran API secret (from step 2) |
 | `FIVETRAN_SCOPE` | No | `read` | One of `read`, `read/write`, `read/write/delete`. Case-insensitive. Sets the ceiling of what the server can do. |
-| `DISALLOWED_ACTIONS` | No | (empty) | Comma-separated list of tokens to deny inside the current scope. Case-insensitive. Two forms:<br>• `resource:action` (e.g. `system-keys:write`) denies that pair and cascades to higher actions on the same resource — denying `read` also denies `write` and `delete`; denying `write` also denies `delete`.<br>• `resource:action:endpoint_name` (e.g. `connections:write:sync_connection`) denies one specific endpoint. No cascade. The endpoint must belong to that exact `resource:action` pair or startup fails.<br>See [`open-api-definitions/AVAILABLE_ACTIONS.md`](./open-api-definitions/AVAILABLE_ACTIONS.md) for the full list of valid `resource:action` tokens. |
+| `DISALLOWED_ACTIONS` | No | (empty) | Comma-separated list of tokens to deny inside the current scope. Case-insensitive. Two forms:<br>• `resource:action` (e.g. `system-keys:write`) denies that pair and cascades to higher actions on the same resource: denying `read` also denies `write` and `delete`; denying `write` also denies `delete`.<br>• `resource:action:endpoint_name` (e.g. `connections:write:sync_connection`) denies one specific endpoint. No cascade. The endpoint must belong to that exact `resource:action` pair or startup fails.<br>See [`open-api-definitions/AVAILABLE_ACTIONS.md`](./open-api-definitions/AVAILABLE_ACTIONS.md) for the full list of valid `resource:action` tokens. |
 | `FIVETRAN_ALLOW_WRITES` | No | `false` | Backwards-compatibility flag from earlier releases. `true` is equivalent to `FIVETRAN_SCOPE=read/write`. Prefer `FIVETRAN_SCOPE` for new configs. If both are set, `FIVETRAN_SCOPE` wins and this is ignored. |
 
 The server marks write and delete operations with advisory confirmation warnings, but does not enforce confirmation.
@@ -120,7 +116,7 @@ Choose your preferred AI client below and follow the configuration instructions.
 #### Claude Desktop
 
 1. Open Claude Desktop and go to **Settings** → **Developer** → **Edit Config**
-2. This opens `claude_desktop_config.json`. Add the Fivetran MCP server:
+2. This opens `claude_desktop_config.json`. Add the Fivetran local MCP server:
 
 **macOS:** `~/Library/Application Support/Claude/claude_desktop_config.json`  
 **Windows:** `%APPDATA%\Claude\claude_desktop_config.json`
@@ -223,7 +219,7 @@ claude mcp list
 
 #### OpenAI Codex
 
-Codex stores MCP configuration in `~/.codex/config.toml` (global) or `.codex/config.toml` inside a project (project-scoped). You can configure via CLI, edit the global file directly, or — if you cloned this repo — start from the shipped example.
+Codex stores MCP configuration in `~/.codex/config.toml` (global) or `.codex/config.toml` inside a project (project-scoped). You can configure via CLI, edit the global file directly, or, if you cloned this repo, start from the shipped example.
 
 **Option 0: Use the shipped example (fastest, for a local clone)**
 
@@ -353,18 +349,22 @@ Restart Cursor to load the new MCP server configuration.
 
 ---
 
-### Running over HTTP (advanced)
+### Hosting the server yourself (advanced)
 
-Most users should stick with stdio (above). If you'd rather point your AI
-client at a URL than run the server per-client over stdio — for example so
-several clients on a network can reach one running instance — run it with
+Most users should stick with stdio (above). If what you want is a server you
+connect to at a URL rather than run per-client, we recommend the [Fivetran
+remote MCP server](https://fivetran.com/docs/mcp-server), which we host for
+you.
+
+If you'd rather host it yourself (for example so several clients on a network
+can reach one instance you control), run this server with
 `--transport streamable-http` (or `MCP_TRANSPORT=streamable-http`):
 
 ```bash
 fivetran-mcp --transport streamable-http --host 0.0.0.0 --port 8000
 ```
 
-(Works the same way for both install options in step 1 — `fivetran-mcp` is the console script both `uvx` and `pip install .` provide.)
+(Works the same way for both install options in step 1. `fivetran-mcp` is the console script both `uvx` and `pip install .` provide.)
 
 | Variable | Required | Default | Description |
 |----------|----------|---------|-------------|
@@ -375,7 +375,7 @@ fivetran-mcp --transport streamable-http --host 0.0.0.0 --port 8000
 | `MCP_ALLOWED_HOSTS` | No | (empty) | Comma-separated list of allowed `Host` header values. |
 
 In streamable-http mode, credentials come from each request's incoming
-`Authorization` header rather than `FIVETRAN_API_KEY`/`FIVETRAN_API_SECRET` —
+`Authorization` header rather than `FIVETRAN_API_KEY`/`FIVETRAN_API_SECRET`:
 your AI client sends the same API key/secret pair from step 3 as a Basic
 auth header instead of the server reading it from the environment. Do not
 set `FIVETRAN_API_KEY`/`FIVETRAN_API_SECRET` for an HTTP deployment; the
