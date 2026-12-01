@@ -20,13 +20,89 @@
           "type": "string",
           "description": "Path to the CDA application folder relative to the bucket root. Do not include the deployment timestamp folder. Fivetran automatically identifies the active deployment and follows it when Guidewire redeploys CDA."
         },
+        "archive_azure_credential": {
+          "title": "",
+          "type": "object",
+          "properties": {
+            "container_name": {
+              "title": "",
+              "type": "string",
+              "description": "Azure Blob container name."
+            },
+            "prefix": {
+              "title": "",
+              "type": "string",
+              "description": "Optional path prefix within the container. Defaults to the root if not set."
+            },
+            "storage_account": {
+              "title": "",
+              "type": "string",
+              "description": "Azure storage account name."
+            }
+          },
+          "description": "Azure Blob Storage archive settings. Used when `archive_storage_option` is `AZURE`."
+        },
+        "archive_gcs_credential": {
+          "title": "",
+          "type": "object",
+          "properties": {
+            "gcs_bucket": {
+              "title": "",
+              "type": "string",
+              "description": "Google Cloud Storage bucket name."
+            },
+            "prefix": {
+              "title": "",
+              "type": "string",
+              "description": "Optional path prefix within the bucket. Defaults to the root if not set."
+            }
+          },
+          "description": "Google Cloud Storage archive settings. Used when `archive_storage_option` is `GCS`."
+        },
+        "archive_s3_credential": {
+          "title": "",
+          "type": "object",
+          "properties": {
+            "prefix": {
+              "title": "",
+              "type": "string",
+              "description": "Optional path prefix within the bucket. Defaults to the root if not set."
+            },
+            "s3_bucket": {
+              "title": "",
+              "type": "string",
+              "description": "Amazon S3 bucket name."
+            },
+            "s3_external_id": {
+              "title": "",
+              "type": "string",
+              "description": "Fivetran-generated external ID."
+            },
+            "s3_role_arn": {
+              "title": "",
+              "type": "string",
+              "description": "Amazon S3 Role ARN required for authentication.",
+              "format": "password"
+            }
+          },
+          "description": "Amazon S3 archive settings. Used when `archive_storage_option` is `S3`."
+        },
+        "archive_storage_option": {
+          "title": "",
+          "type": "object",
+          "description": "Where the archive bucket lives. Supported values: S3, AZURE, GCS. Default value: `S3`.",
+          "enum": [
+            "S3",
+            "AZURE",
+            "GCS"
+          ]
+        },
         "auth_type": {
           "title": "",
           "type": "object",
-          "description": "Access approach. Supported values: IAM_ROLE, ACCESS_KEY, PUBLIC_BUCKET.",
+          "description": "Access approach. Supported values: ACCESS_KEY, IAM_ROLE. Default value: `ACCESS_KEY`.",
           "enum": [
             "IAM_ROLE",
-            "PUBLIC_BUCKET",
             "ACCESS_KEY"
           ]
         },
@@ -45,6 +121,11 @@
             "SshTunnel",
             "ProxyAgent"
           ]
+        },
+        "enable_archive_bucket": {
+          "title": "",
+          "type": "boolean",
+          "description": "Set to `true` to archive a complete copy of the CDA files to your own bucket for long-term retention and resyncs. Default value: `false`."
         },
         "is_private_link_required": {
           "title": "",
@@ -82,7 +163,7 @@
           "description": "ESM key for access Key Secret for access key authentication."
         }
       },
-      "description": ""
+      "description": "A JSON object mapping configuration field names to their corresponding secret key names in your external secrets manager. Requires `external_secrets_manager_id` to be set."
     }
   },
   "x-sources": [

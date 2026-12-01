@@ -41,6 +41,15 @@
             "Protobuf"
           ]
         },
+        "schema_registry_auth_method": {
+          "title": "",
+          "type": "object",
+          "description": "Schema Registry authentication method. Use API_KEY for API Key/Secret or OAUTH for OAuth 2.0 client credentials flow.",
+          "enum": [
+            "API_KEY",
+            "OAUTH"
+          ]
+        },
         "schema_registry_credentials_source": {
           "title": "",
           "type": "string",
@@ -148,6 +157,36 @@
           "title": "",
           "type": "string",
           "description": "OAuth 2.0 token endpoint URL used to obtain access tokens."
+        },
+        "schema_registry_oauth_client_id": {
+          "title": "",
+          "type": "string",
+          "description": "OAuth 2.0 client ID for Schema Registry authentication."
+        },
+        "schema_registry_oauth_client_secret": {
+          "title": "",
+          "type": "string",
+          "description": "OAuth 2.0 client secret for Schema Registry authentication."
+        },
+        "schema_registry_oauth_identity_pool_id": {
+          "title": "",
+          "type": "string",
+          "description": "Optional identity pool ID for Schema Registry OAuth 2.0. Required only when using workload identity federation with multiple identity pools."
+        },
+        "schema_registry_oauth_logical_cluster_id": {
+          "title": "",
+          "type": "string",
+          "description": "Schema Registry logical cluster ID (format: lsrc-xxxxxxx or lscc-xxxxxxx). Required for Schema Registry OAuth 2.0 authentication."
+        },
+        "schema_registry_oauth_scope": {
+          "title": "",
+          "type": "string",
+          "description": "Optional OAuth 2.0 scope to request for Schema Registry access tokens."
+        },
+        "schema_registry_oauth_token_endpoint_url": {
+          "title": "",
+          "type": "string",
+          "description": "OAuth 2.0 token endpoint URL used to obtain access tokens for Schema Registry."
         }
       },
       "description": ""

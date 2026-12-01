@@ -13,7 +13,8 @@
         "username": {
           "title": "",
           "type": "string",
-          "description": "Your Quorum username ."
+          "description": "Your Quorum username .",
+          "format": "password"
         },
         "schema": {
           "title": "Destination schema name",

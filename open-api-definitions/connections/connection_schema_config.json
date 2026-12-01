@@ -58,7 +58,7 @@
                       },
                       "enabled": {
                         "type": "boolean",
-                        "description": "The boolean value specifying whether the sync for the table into the destination is enabled."
+                        "description": "The boolean value specifying whether the sync for the schema into the destination is enabled."
                       },
                       "tables": {
                         "title": "Tables",
@@ -111,11 +111,11 @@
                                       },
                                       "enabled": {
                                         "type": "boolean",
-                                        "description": "The boolean value specifying whether the sync for the table into the destination is enabled."
+                                        "description": "The boolean value specifying whether the sync for the column into the destination is enabled."
                                       },
                                       "hashed": {
                                         "type": "boolean",
-                                        "description": "The boolean value specifying whether a column should be hashed"
+                                        "description": "The boolean value specifying whether a column should be hashed."
                                       },
                                       "enabled_patch_settings": {
                                         "required": [
@@ -143,7 +143,8 @@
                                         }
                                       },
                                       "is_primary_key": {
-                                        "type": "boolean"
+                                        "type": "boolean",
+                                        "description": "The boolean value specifying whether the column is part of the table's primary key. Supported only for connectors that support primary key selection. For other connectors, setting this field returns an HTTP 400 error, and the field is omitted from the response."
                                       },
                                       "target_data_type": {
                                         "type": "string",

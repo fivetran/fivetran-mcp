@@ -127,6 +127,11 @@
             "description": "The list of custom report configurations. Each report corresponds to a table within the schema to which connector will sync the data."
           }
         },
+        "resync_on_timeframe_change": {
+          "title": "",
+          "type": "boolean",
+          "description": "Parameter defining whether a change of `timeframe_months` updates the historical sync range of report tables during the next connector sync. When `false`, a longer time frame is applied only after a historical resync of the connector, while a shorter time frame is still applied during the next connector sync. Default value: `TRUE`."
+        },
         "sync_mode": {
           "title": "",
           "type": "object",
@@ -139,7 +144,7 @@
         "timeframe_months": {
           "title": "",
           "type": "object",
-          "description": "Number of months' worth of reporting data you'd like to include in your initial sync. This cannot be modified once the connector is created. Default value: `TWELVE`.",
+          "description": "Number of months' worth of reporting data you'd like to include in your initial sync. A change of this value will update the historical sync range of report tables during the next connector sync, unless `resync_on_timeframe_change` is `false`. Default value: `TWELVE`.",
           "enum": [
             "TWENTY_FOUR",
             "SIX",

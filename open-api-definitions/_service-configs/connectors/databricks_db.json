@@ -28,6 +28,17 @@
           "type": "string",
           "description": "http path"
         },
+        "oauth2_client_id": {
+          "title": "oauth2ClientId",
+          "type": "string",
+          "description": "OAuth 2.0 client ID"
+        },
+        "oauth2_secret": {
+          "title": "oauth2Secret",
+          "type": "string",
+          "description": "OAuth 2.0 secret",
+          "format": "password"
+        },
         "personal_access_token": {
           "title": "personalAccessToken",
           "type": "string",

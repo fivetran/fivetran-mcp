@@ -1,5 +1,5 @@
 {
-  "description": "⚠️ WRITE OPERATION - Confirm with user before calling. Updates the transformation if a valid identifier is provided.",
+  "description": "⚠️ WRITE OPERATION - Confirm with user before calling. Updates the transformation if a valid identifier is provided. For Quickstart transformations, `transformation_config.configurable_variables` replaces all existing variable values and flags all models for a full refresh on the next run. To clear all variable values, pass an empty object `{}`. `null` is not accepted. Omit the field to leave the variables unchanged. `transformation_config.schema_name` changes the base name of the destination schemas used from the next run and flags all models for a full refresh. It does not rename or remove the existing schemas in the destination. Sending the current name is not a change. Omit the field to keep the current name.",
   "path": "/v1/transformations/{transformationId}",
   "method": "PATCH",
   "parameters": [
@@ -70,7 +70,7 @@
               "connection_ids": {
                 "uniqueItems": true,
                 "type": "array",
-                "description": "The list of connection IDs that the Transformation for dbt depends on when using the integrated schedule (`schedule_type: INTEGRATED`) or custom schedules (`schedule_type: TIME_OF_DAY` or `schedule_type: INTERVAL`)  with smart syncing enabled (`smart_syncing: true`). These connections must belong to the same group as the dbt project. This field should not be used for Quickstart transformations.",
+                "description": "The list of connection IDs that the Transformation for dbt depends on when using the integrated schedule (`schedule_type: INTEGRATED`) or custom schedules (`schedule_type: TIME_OF_DAY` or `schedule_type: INTERVAL`) with smart syncing enabled (`smart_syncing: true`). A connection with a custom connection time zone can't be included. These connections must belong to the same group as the dbt project. This field should not be used for Quickstart transformations.",
                 "items": {
                   "type": "string"
                 }
@@ -140,7 +140,8 @@
                   "FAILED",
                   "BLOCKED",
                   "CANCELED",
-                  "PARTIALLY_SUCCEEDED"
+                  "PARTIALLY_SUCCEEDED",
+                  "RESCHEDULED"
                 ]
               },
               "schedule": {
@@ -198,7 +199,7 @@
                       "connection_ids": {
                         "uniqueItems": true,
                         "type": "array",
-                        "description": "The list of connection IDs that the Transformation for dbt depends on when using the integrated schedule (`schedule_type: INTEGRATED`) or custom schedules (`schedule_type: TIME_OF_DAY` or `schedule_type: INTERVAL`)  with smart syncing enabled (`smart_syncing: true`). These connections must belong to the same group as the dbt project. This field should not be used for Quickstart transformations.",
+                        "description": "The list of connection IDs that the Transformation for dbt depends on when using the integrated schedule (`schedule_type: INTEGRATED`) or custom schedules (`schedule_type: TIME_OF_DAY` or `schedule_type: INTERVAL`) with smart syncing enabled (`smart_syncing: true`). A connection with a custom connection time zone can't be included. These connections must belong to the same group as the dbt project. This field should not be used for Quickstart transformations.",
                         "items": {
                           "type": "string"
                         }

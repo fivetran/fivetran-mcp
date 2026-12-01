@@ -23,6 +23,22 @@
           "description": "Your Culture Amp client secret.",
           "format": "password"
         },
+        "reporting_api_host": {
+          "title": "",
+          "type": "string",
+          "description": "Optional. Your Culture Amp account host for the Reporting API, including the data center prefix if your account has one. To sync survey data, you must set `reportingApiHost`, `reportingApiUsername`, and `reportingApiToken`."
+        },
+        "reporting_api_token": {
+          "title": "",
+          "type": "string",
+          "description": "Optional. Your Culture Amp Reporting API token. To sync survey data, you must set `reportingApiHost`, `reportingApiUsername`, and `reportingApiToken`.",
+          "format": "password"
+        },
+        "reporting_api_username": {
+          "title": "",
+          "type": "string",
+          "description": "Optional. The email address of the Culture Amp user who generated the Reporting API token. To sync survey data, you must set `reportingApiHost`, `reportingApiUsername`, and `reportingApiToken`."
+        },
         "target_entity_id": {
           "type": "object",
           "description": "Your Culture Amp Target entity ID.",

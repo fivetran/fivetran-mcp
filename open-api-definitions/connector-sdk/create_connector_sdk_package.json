@@ -39,6 +39,7 @@
               "connection_ids",
               "created_at",
               "created_by",
+              "download_enabled",
               "id",
               "last_updated_by",
               "updated_at"
@@ -81,6 +82,10 @@
               "file_sha256_hash": {
                 "type": "string",
                 "description": "The SHA-256 hash of the uploaded package file. Used for integrity verification and change detection."
+              },
+              "download_enabled": {
+                "type": "boolean",
+                "description": "Indicates whether the package code can be downloaded. Defaults to `true`. If `false`, the package author has disabled code download; the package can't be downloaded from the Fivetran dashboard, and the [Download Connector SDK package endpoint](/docs/developer-resources/rest-api/api-reference/connector-sdk/download-connector-sdk-package) returns an HTTP 403 error."
               }
             }
           }

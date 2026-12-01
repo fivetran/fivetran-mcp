@@ -7,22 +7,28 @@
       "endpoints": 1
     },
     {
+      "name": "check_read",
+      "resource": "check",
+      "action": "read",
+      "endpoints": 1
+    },
+    {
       "name": "connections_delete",
       "resource": "connections",
       "action": "delete",
-      "endpoints": 5
+      "endpoints": 4
     },
     {
       "name": "connections_read",
       "resource": "connections",
       "action": "read",
-      "endpoints": 12
+      "endpoints": 13
     },
     {
       "name": "connections_write",
       "resource": "connections",
       "action": "write",
-      "endpoints": 18
+      "endpoints": 19
     },
     {
       "name": "connector_sdk_delete",
@@ -148,7 +154,7 @@
       "name": "metadata_read",
       "resource": "metadata",
       "action": "read",
-      "endpoints": 2
+      "endpoints": 4
     },
     {
       "name": "private_links_delete",
@@ -331,6 +337,17 @@
       "deprecated": true
     },
     {
+      "name": "health_check",
+      "resource": "check",
+      "tool_prefix": "check",
+      "method": "GET",
+      "path": "/check",
+      "summary": "Check API Health",
+      "schema_file": "check/health_check.json",
+      "scope": "read",
+      "deprecated": false
+    },
+    {
       "name": "approve_connection_certificate",
       "resource": "connections",
       "tool_prefix": "connections",
@@ -382,6 +399,17 @@
       "path": "/v1/connections/{connectionId}",
       "summary": "Retrieve Connection Details",
       "schema_file": "connections/connection_details.json",
+      "scope": "read",
+      "deprecated": false
+    },
+    {
+      "name": "connection_errors",
+      "resource": "connections",
+      "tool_prefix": "connections",
+      "method": "GET",
+      "path": "/v1/connections/{connectionId}/errors",
+      "summary": "PAGINATED - Retrieve Connection Errors",
+      "schema_file": "connections/connection_errors.json",
       "scope": "read",
       "deprecated": false
     },
@@ -496,14 +524,14 @@
       "deprecated": false
     },
     {
-      "name": "dismiss_connection_warning",
+      "name": "dismiss_connection_warnings",
       "resource": "connections",
       "tool_prefix": "connections",
-      "method": "DELETE",
-      "path": "/v1/connections/{connectionId}/warnings/{warningType}",
-      "summary": "DESTRUCTIVE - Dismiss Connection Warnings by Type",
-      "schema_file": "connections/dismiss_connection_warning.json",
-      "scope": "delete",
+      "method": "POST",
+      "path": "/v1/connections/{connectionId}/dismiss-warnings",
+      "summary": "WRITE OPERATION - Dismiss Connection Warnings",
+      "schema_file": "connections/dismiss_connection_warnings.json",
+      "scope": "write",
       "deprecated": false
     },
     {
@@ -1350,6 +1378,28 @@
       "path": "/v1/metadata/connector-types",
       "summary": "PAGINATED - Retrieve Source Metadata",
       "schema_file": "metadata/metadata_connectors.json",
+      "scope": "read",
+      "deprecated": false
+    },
+    {
+      "name": "metadata_log_service_config",
+      "resource": "metadata",
+      "tool_prefix": "metadata",
+      "method": "GET",
+      "path": "/v1/metadata/log-service-types/{service}",
+      "summary": "Retrieve Log Service Type Metadata",
+      "schema_file": "metadata/metadata_log_service_config.json",
+      "scope": "read",
+      "deprecated": false
+    },
+    {
+      "name": "metadata_log_services",
+      "resource": "metadata",
+      "tool_prefix": "metadata",
+      "method": "GET",
+      "path": "/v1/metadata/log-service-types",
+      "summary": "PAGINATED - Retrieve Log Service Types",
+      "schema_file": "metadata/metadata_log_services.json",
       "scope": "read",
       "deprecated": false
     },

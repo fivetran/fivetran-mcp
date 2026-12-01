@@ -30,6 +30,31 @@
           "description": "Provide content of the `.pem` certificate (only when authentication_method = `ADVANCED`).",
           "format": "password"
         },
+        "grant_type": {
+          "title": "",
+          "type": "object",
+          "description": "(Optional) Grant type used to authenticate with your external client app. Supported values: `CLIENT_CREDENTIALS`, `JWT_BEARER` (default value = `CLIENT_CREDENTIALS`).",
+          "enum": [
+            "JWT_BEARER",
+            "CLIENT_CREDENTIALS"
+          ]
+        },
+        "include_inactive_records_in_formula_models": {
+          "title": "",
+          "type": "boolean",
+          "description": "Enable this option to include inactive records in formula field models (default value = `false`). Enabling this setting means that if a table is in soft-delete mode, your models will include soft-deleted records, and if a table is in history mode, your models will include historical records with populated formula fields. Cross-object formula fields, rollup summary fields, and formulas that depend on them are `null` for inactive records. [Learn more](/docs/connectors/applications/salesforce/formula#inactiverecordsinformulafieldmodels)."
+        },
+        "integration_user": {
+          "title": "",
+          "type": "string",
+          "description": "Provide integration user (only when `grant_type` = `JWT_BEARER`)."
+        },
+        "jwt_private_key": {
+          "title": "",
+          "type": "string",
+          "description": "Provide content of the `.key` private key used for JWT Bearer flow authentication (only when `grant_type` = `JWT_BEARER`).",
+          "format": "password"
+        },
         "private_key": {
           "title": "",
           "type": "string",

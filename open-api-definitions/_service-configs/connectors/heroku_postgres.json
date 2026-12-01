@@ -117,7 +117,8 @@
           "type": "object",
           "description": "The method to detect new or changed rows. <br>Specify only for `\"service\": \"postgres\"` or `\"service\": \"postgres_rds\"`. <br>Supported values:<br>`WAL_PGOUTPUT` -  logical replication of the WAL using the pgoutput plugin. This method replicates new, changed, and deleted rows by tailing the write-ahead log (WAL) using a logical slot. This is more efficient than the query-based method, but requires more setup and monitoring.<br>`QUERY_BASED` - this method replicates new, changed and deleted rows via the `xmin` and `ctid` system columns",
           "enum": [
-            "QUERY_BASED"
+            "QUERY_BASED",
+            "WAL_PGOUTPUT"
           ]
         },
         "user": {
@@ -150,7 +151,7 @@
           "description": "ESM key for the user name."
         }
       },
-      "description": ""
+      "description": "A JSON object mapping configuration field names to their corresponding secret key names in your external secrets manager. Requires `external_secrets_manager_id` to be set."
     }
   },
   "x-sources": [

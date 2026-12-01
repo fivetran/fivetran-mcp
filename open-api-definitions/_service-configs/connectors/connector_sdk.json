@@ -9,6 +9,11 @@
           "type": "string",
           "description": ""
         },
+        "proxy_host_config_key": {
+          "title": "",
+          "type": "string",
+          "description": ""
+        },
         "python_version": {
           "title": "",
           "type": "string",
@@ -17,7 +22,7 @@
         "secrets_list": {
           "title": "",
           "type": "array",
-          "description": "The list of secrets that should be passed to the function at runtime.",
+          "description": "The list of secrets passed to the function at runtime. When you update a connection (PATCH), secrets are merged with the existing set by key. A `null` value deletes a key; any other value sets or overwrites it, and keys omitted from the request remain unchanged. You cannot specify the same key more than once in a request.",
           "items": {
             "title": "",
             "type": "object",
@@ -30,7 +35,7 @@
               "value": {
                 "title": "",
                 "type": "array",
-                "description": "Value",
+                "description": "Value. On update, set to null to delete this key.",
                 "items": {
                   "title": "",
                   "type": "string",
@@ -39,7 +44,7 @@
                 }
               }
             },
-            "description": "The list of secrets that should be passed to the function at runtime."
+            "description": "The list of secrets passed to the function at runtime. When you update a connection (PATCH), secrets are merged with the existing set by key. A `null` value deletes a key; any other value sets or overwrites it, and keys omitted from the request remain unchanged. You cannot specify the same key more than once in a request."
           }
         },
         "schema": {

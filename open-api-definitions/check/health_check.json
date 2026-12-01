@@ -1,0 +1,39 @@
+{
+  "description": "Returns the health status of the Fivetran API. This endpoint does not require authentication.",
+  "path": "/check",
+  "method": "GET",
+  "response": {
+    "content": {
+      "application/json": {
+        "required": [
+          "code",
+          "data"
+        ],
+        "properties": {
+          "code": {
+            "type": "string",
+            "description": "Response status code"
+          },
+          "message": {
+            "type": "string",
+            "description": "Response status text"
+          },
+          "data": {
+            "type": "object",
+            "properties": {
+              "version": {
+                "type": "string",
+                "description": "The version of the Fivetran API that is currently running."
+              },
+              "config": {
+                "type": "string",
+                "description": "The name of the environment that the Fivetran API is running in."
+              }
+            }
+          }
+        }
+      }
+    },
+    "description": "Successful response"
+  }
+}

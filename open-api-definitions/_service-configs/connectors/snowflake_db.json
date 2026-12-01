@@ -96,10 +96,37 @@
       "required": [
         "schema_prefix"
       ]
+    },
+    "external_secrets_keys_config": {
+      "type": "object",
+      "properties": {
+        "passphrase": {
+          "title": "",
+          "type": "string",
+          "description": "ESM key for in case private key is encrypted, you are required to enter passphrase that was used to encrypt the private key"
+        },
+        "password": {
+          "title": "",
+          "type": "string",
+          "description": "ESM key for the Snowflake user's password."
+        },
+        "private_key": {
+          "title": "",
+          "type": "string",
+          "description": "ESM key for private access key"
+        },
+        "user": {
+          "title": "",
+          "type": "string",
+          "description": "ESM key for the Snowflake username."
+        }
+      },
+      "description": "A JSON object mapping configuration field names to their corresponding secret key names in your external secrets manager. Requires `external_secrets_manager_id` to be set."
     }
   },
   "x-sources": [
     "snowflake_db_config_V1",
-    "schema_format_schema_prefix"
+    "schema_format_schema_prefix",
+    "snowflake_db_esm_keys_config_V1"
   ]
 }

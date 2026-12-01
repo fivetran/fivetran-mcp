@@ -60,7 +60,11 @@
                   "PENDING",
                   "IN_PROGRESS",
                   "SUCCESS",
-                  "FAILED"
+                  "FAILED",
+                  "ROLLBACK_PENDING",
+                  "ROLLBACK_IN_PROGRESS",
+                  "ROLLBACK_SUCCESS",
+                  "ROLLBACK_FAILED"
                 ]
               },
               "connection_id": {

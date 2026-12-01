@@ -4,6 +4,15 @@
     "config": {
       "type": "object",
       "properties": {
+        "auth_method": {
+          "title": "",
+          "type": "object",
+          "description": "The authentication method to use. Can be either `ApiUser` or `OAuth`. If omitted, `ApiUser` is used by default. `OAuth` requires authorization with Sign in with Apple in the Fivetran dashboard or Connect Card.",
+          "enum": [
+            "ApiUser",
+            "OAuth"
+          ]
+        },
         "custom_reports": {
           "title": "",
           "type": "array",

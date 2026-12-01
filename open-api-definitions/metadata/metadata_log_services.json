@@ -1,0 +1,122 @@
+{
+  "description": "⚠️ RESULTS ARE PAGINATED. Returns all log service types that can be created via API within your Fivetran account. The metadata includes the proper log service name ('Datadog' instead of 'datadog_log'), the log service icon, and links to Fivetran resources.",
+  "path": "/v1/metadata/log-service-types",
+  "method": "GET",
+  "parameters": [
+    {
+      "name": "cursor",
+      "in": "query",
+      "required": false,
+      "description": "Paging cursor, [read more about pagination](https://fivetran.com/docs/rest-api/pagination)",
+      "schema": {
+        "type": "string"
+      }
+    },
+    {
+      "name": "limit",
+      "in": "query",
+      "required": false,
+      "description": "Number of records to fetch per page. Accepts a number in the range 1..1000; the default value is 100.",
+      "schema": {
+        "type": "integer",
+        "format": "int32"
+      }
+    }
+  ],
+  "response": {
+    "content": {
+      "application/json": {
+        "required": [
+          "code",
+          "data"
+        ],
+        "properties": {
+          "code": {
+            "type": "string",
+            "description": "Response status code"
+          },
+          "message": {
+            "type": "string",
+            "description": "Response status text"
+          },
+          "data": {
+            "required": [
+              "items"
+            ],
+            "properties": {
+              "items": {
+                "type": "array",
+                "description": "The collection of returned items",
+                "items": {
+                  "required": [
+                    "id",
+                    "name",
+                    "type"
+                  ],
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "description": "The log service type identifier within the Fivetran system"
+                    },
+                    "name": {
+                      "type": "string",
+                      "description": "The log service name within the Fivetran system"
+                    },
+                    "type": {
+                      "type": "string",
+                      "description": "The log service type",
+                      "enum": [
+                        "Log"
+                      ]
+                    },
+                    "description": {
+                      "type": "string",
+                      "description": "The description characterizing the purpose of the log service"
+                    },
+                    "icons": {
+                      "type": "array",
+                      "description": "The set of additional icon resource URLs in different formats (.svg, .png). Updating this list is not a breaking change. The set of icon URLs or the icons themselves may be changed",
+                      "items": {
+                        "type": "string"
+                      }
+                    },
+                    "icon_url": {
+                      "type": "string",
+                      "description": "The icon resource URL"
+                    },
+                    "link_to_docs": {
+                      "type": "string",
+                      "description": "The link to the log service documentation"
+                    },
+                    "service_status": {
+                      "type": "string",
+                      "description": "The current availability status of the log service",
+                      "enum": [
+                        "general_availability",
+                        "beta",
+                        "private_preview",
+                        "sunset",
+                        "development"
+                      ]
+                    },
+                    "service_status_updated_at": {
+                      "type": "string",
+                      "description": "The date (yyyy-MM-dd) the log service status was updated to the current availability status",
+                      "format": "date-time"
+                    }
+                  }
+                }
+              },
+              "next_cursor": {
+                "type": "string",
+                "description": "The value of the cursor parameter for the next page"
+              }
+            }
+          }
+        }
+      }
+    },
+    "description": "Successful response"
+  }
+}

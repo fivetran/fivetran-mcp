@@ -7,7 +7,7 @@
         "api_quota": {
           "title": "",
           "type": "integer",
-          "description": "Allowed number of API requests to Marketo instance per day, the default value is 10000.",
+          "description": "Allowed number of API requests to Marketo instance per day. Leave blank to not limit the number of API requests.",
           "format": "int32"
         },
         "client_id": {

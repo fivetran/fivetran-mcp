@@ -55,6 +55,11 @@
           "type": "string",
           "description": "The database name."
         },
+        "enable_active_data_guard": {
+          "title": "",
+          "type": "boolean",
+          "description": "Default value: `false`. Set to `true` if the connector reads from an Active Data Guard physical standby database."
+        },
         "enable_archive_log_only_mode": {
           "title": "",
           "type": "boolean",
@@ -64,6 +69,11 @@
           "title": "",
           "type": "boolean",
           "description": "Default value: `false`. Set to `true` if you're using ASM."
+        },
+        "enable_log_destination": {
+          "title": "",
+          "type": "boolean",
+          "description": "Default value: `false`. Set to `true` to configure a custom log destination path."
         },
         "enable_symbolic_links": {
           "title": "",
@@ -85,10 +95,21 @@
           "type": "string",
           "description": "<strong>Optional:</strong> The host for the local Oracle Wallet."
         },
+        "local_wallet_machine_id": {
+          "title": "",
+          "type": "string",
+          "description": "<strong>Optional:</strong> The machine id of the database host for the local Oracle Wallet. Required for local Oracle Wallets bound to the machine id (Oracle 23ai and newer).",
+          "format": "password"
+        },
         "local_wallet_user": {
           "title": "",
           "type": "string",
           "description": "<strong>Optional:</strong> The user for the local Oracle Wallet."
+        },
+        "log_destination": {
+          "title": "",
+          "type": "string",
+          "description": "<strong>Optional:</strong> The archived log destination path (e.g., <code>/opt/oracle/arch</code>) or ASM diskgroup or path (e.g., <code>+FRA</code> or <code>+FRA/ARCHIVEDLOG</code>). Use this to override automatic archive log destination selection."
         },
         "oracle2_update_method": {
           "title": "",
@@ -110,6 +131,27 @@
           "title": "",
           "type": "integer",
           "description": "The port number.",
+          "format": "int32"
+        },
+        "primary_always_encrypted": {
+          "title": "",
+          "type": "boolean",
+          "description": "Set to `true` to require TLS when connecting to the primary database. Defaults to the value of `alwaysEncrypted`."
+        },
+        "primary_database": {
+          "title": "",
+          "type": "string",
+          "description": "The SID, service name, or PDB service name of the primary database. Required when Active Data Guard is enabled."
+        },
+        "primary_db_host": {
+          "title": "",
+          "type": "string",
+          "description": "The host of the primary database. Required when Active Data Guard is enabled."
+        },
+        "primary_db_port": {
+          "title": "",
+          "type": "integer",
+          "description": "The listener port of the primary database. Required when Active Data Guard is enabled.",
           "format": "int32"
         },
         "sap_connection_mode": {
@@ -202,7 +244,7 @@
           "description": "ESM key for the user name."
         }
       },
-      "description": ""
+      "description": "A JSON object mapping configuration field names to their corresponding secret key names in your external secrets manager. Requires `external_secrets_manager_id` to be set."
     }
   },
   "x-sources": [

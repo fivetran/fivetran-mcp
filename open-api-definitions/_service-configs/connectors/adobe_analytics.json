@@ -104,6 +104,11 @@
             "DAY"
           ]
         },
+        "resync_on_timeframe_change": {
+          "title": "",
+          "type": "boolean",
+          "description": "Parameter defining whether a change of `timeframe_months` updates the historical sync range of report tables during the next connector sync. When `false`, the new time frame is applied only after a historical resync of the connector or of a table. Default value: `TRUE`."
+        },
         "timeframe_months": {
           "title": "",
           "type": "object",
@@ -141,7 +146,7 @@
           "description": "ESM key for client Secret from the OAuth Server-to-Server credentials of your Adobe Project."
         }
       },
-      "description": ""
+      "description": "A JSON object mapping configuration field names to their corresponding secret key names in your external secrets manager. Requires `external_secrets_manager_id` to be set."
     }
   },
   "x-sources": [

@@ -24,6 +24,12 @@
             "DATE_LIMIT"
           ]
         },
+        "private_app_access_token": {
+          "title": "",
+          "type": "string",
+          "description": "Access token for private custom app authentication.",
+          "format": "password"
+        },
         "sync_highly_sensitive_data": {
           "title": "",
           "type": "boolean",

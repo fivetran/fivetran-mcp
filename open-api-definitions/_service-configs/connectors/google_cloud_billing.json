@@ -1,0 +1,44 @@
+{
+  "type": "object",
+  "properties": {
+    "config": {
+      "type": "object",
+      "properties": {
+        "data_set_name": {
+          "title": "",
+          "type": "string",
+          "description": "Name of the dataset that Cloud Billing exports to"
+        },
+        "project_id": {
+          "title": "",
+          "type": "string",
+          "description": "ID of the project that contains the Cloud Billing export dataset"
+        },
+        "secret_key": {
+          "title": "",
+          "type": "string",
+          "description": "Private key of the customer service account. If specified, your service account will be used to read the data instead of the Fivetran-managed service account.",
+          "format": "password"
+        },
+        "use_service_account": {
+          "title": "",
+          "type": "boolean",
+          "description": "Use your own service account; default is false"
+        },
+        "schema": {
+          "title": "Destination schema name",
+          "type": "string",
+          "description": "Destination schema name. Schema name is permanent and cannot be changed after connection creation"
+        }
+      },
+      "description": "",
+      "required": [
+        "schema"
+      ]
+    }
+  },
+  "x-sources": [
+    "google_cloud_billing_config_V1",
+    "schema_format_schema"
+  ]
+}

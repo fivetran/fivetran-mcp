@@ -4,6 +4,16 @@
     "config": {
       "type": "object",
       "properties": {
+        "advertisers": {
+          "title": "",
+          "type": "array",
+          "description": "The list of advertisers to sync for the whole connection, including metadata tables and reports with `config_method` set to `CREATE_NEW`. Use it with `syncMode` set to `SpecificAdvertisers`. An empty list syncs all advertisers. All advertisers will be synced but only selected will be used for reports. If `syncMode` is set to `AllAdvertisers`, this field will be ignored.",
+          "items": {
+            "title": "",
+            "type": "string",
+            "description": ""
+          }
+        },
         "auth_type": {
           "title": "",
           "type": "object",
@@ -12,6 +22,16 @@
             "OAUTH2",
             "FIVETRAN_SERVICE_ACCOUNT"
           ]
+        },
+        "partners": {
+          "title": "",
+          "type": "array",
+          "description": "The list of partners to sync for the whole connection, including metadata tables and reports with `config_method` set to `CREATE_NEW`. Use it with `syncMode` set to `SpecificPartners`. An empty list syncs all partners. All partners will be synced but only selected will be used for reports. If `syncMode` is set to `AllAdvertisers`, this field will be ignored.",
+          "items": {
+            "title": "",
+            "type": "string",
+            "description": ""
+          }
         },
         "reports": {
           "title": "",
@@ -138,8 +158,7 @@
       },
       "description": "",
       "required": [
-        "schema",
-        "table"
+        "schema"
       ]
     },
     "auth": {
@@ -172,7 +191,7 @@
   },
   "x-sources": [
     "google_display_and_video_360_config_V1",
-    "schema_format_schema_table",
+    "schema_format_schema_optional_table",
     "google_display_and_video_360_auth_V1"
   ]
 }

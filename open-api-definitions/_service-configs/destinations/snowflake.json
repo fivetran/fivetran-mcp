@@ -175,7 +175,7 @@
         "table_type": {
           "title": "",
           "type": "object",
-          "description": "Determines how tables are stored: `NATIVE` writes Snowflake Native Tables using Snowflake compute, while `LAKEHOUSE` writes Lakehouse Tables to a managed data lake to reduce Snowflake ingestion cost. `LAKEHOUSE` is not supported for Hybrid Deployment destinations.",
+          "description": "Determines how tables are stored: `NATIVE` writes Snowflake Native Tables using Snowflake compute, while `LAKEHOUSE` writes Iceberg tables to a managed data lake to reduce Snowflake ingestion cost. `LAKEHOUSE` is not supported for Hybrid Deployment destinations.",
           "enum": [
             "NATIVE",
             "LAKEHOUSE"
@@ -218,7 +218,7 @@
           "description": "ESM key for database user name"
         }
       },
-      "description": ""
+      "description": "A JSON object mapping configuration field names to their corresponding secret key names in your external secrets manager. Requires `external_secrets_manager_id` to be set."
     }
   },
   "x-sources": [

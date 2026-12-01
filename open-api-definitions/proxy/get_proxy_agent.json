@@ -107,7 +107,9 @@
                         "AZURE_JAPANEAST",
                         "AZURE_CENTRALINDIA",
                         "AZURE_GERMANYWESTCENTRAL",
+                        "AZURE_WESTUS2",
                         "AZURE_WESTUS3",
+                        "AZURE_SOUTHCENTRALUS",
                         "AZURE_SWITZERLANDNORTH",
                         "AZURE_KOREACENTRAL"
                       ]

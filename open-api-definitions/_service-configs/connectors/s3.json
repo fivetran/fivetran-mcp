@@ -18,7 +18,7 @@
         "append_file_option": {
           "title": "",
           "type": "object",
-          "description": "If you know that the source completely over-writes the same file with new data, you can append the changes instead of upserting based on filename and line number.",
+          "description": "Defines how files are loaded and which primary key is used.\n\n- `upsert_file`: Use this option when each file contains only new data. Fivetran upserts rows using the composite primary key `_file` and `_line`.\n- `append_file`: Use this option when files contain both existing and new data or are updated periodically, and you want to retain file history. Fivetran upserts rows using the composite primary key `_file`, `_line`, and `_modified`.\n- `upsert_file_with_primary_keys`: Use this option when files contain a mix of old and new data or are updated periodically, and you want to keep only the latest version of each record. After creating the connection, choose the primary key columns. For more information, see our [custom primary key setup tutorial](/docs/developer-resources/rest-api/tutorials/primary-key-selection-file-connectors).",
           "enum": [
             "upsert_file_with_primary_keys",
             "upsert_file",
@@ -290,7 +290,7 @@
           "description": "ESM key for access Key Secret"
         }
       },
-      "description": ""
+      "description": "A JSON object mapping configuration field names to their corresponding secret key names in your external secrets manager. Requires `external_secrets_manager_id` to be set."
     }
   },
   "x-sources": [

@@ -1,5 +1,5 @@
 {
-  "description": "⚠️ WRITE OPERATION - Confirm with user before calling. Triggers a historical sync of all data for multiple schema tables within a connection. This action does not override the standard sync frequency you defined in the Fivetran dashboard.",
+  "description": "⚠️ WRITE OPERATION - Confirm with user before calling. Triggers a historical sync for the specified tables within a connection. This action does not override the standard sync frequency you defined in the Fivetran dashboard.",
   "path": "/v1/connections/{connectionId}/schemas/tables/resync",
   "method": "POST",
   "parameters": [
@@ -16,16 +16,15 @@
   "request_body": {
     "content": {
       "application/json": {
+        "minProperties": 1,
         "type": "object",
-        "properties": {
-          "schema": {
-            "title": "Schema name",
-            "uniqueItems": true,
-            "type": "array",
-            "description": "Schema name",
-            "items": {
-              "type": "string"
-            }
+        "additionalProperties": {
+          "minItems": 1,
+          "uniqueItems": true,
+          "type": "array",
+          "description": "Schema name",
+          "items": {
+            "type": "string"
           }
         }
       }

@@ -1,5 +1,5 @@
 {
-  "description": "⚠️ WRITE OPERATION - Confirm with user before calling. Creates a new connection within a specified group in your Fivetran account. Runs setup tests and returns testing results. <br />\n> IMPORTANT: The `destination_schema_names` field will soon become a required field. Make sure to include it in your API requests when creating new connections to prevent future disruptions.\n> IMPORTANT: If you want to get the fingerprint details, do not set `trust_fingerprints` to `true` when you create a connection with our REST API. We can only provide the fingerprint details through the failed SSH Tunnel Connection setup test. For a full walkthrough, see [Get Connection Fingerprint Details](https://fivetran.com/docs/rest-api/tutorials/get-connection-fingerprint-details).",
+  "description": "⚠️ WRITE OPERATION - Confirm with user before calling. Creates a new connection within a specified group in your Fivetran account. Runs setup tests and returns testing results. <br />\n#### Sync schedule precedence\nThe initial sync schedule is resolved from the request in this order:\n1. `schedule` - when present, it takes precedence over `sync_frequency` and `daily_sync_time`.\n\n 2. `sync_frequency` and `daily_sync_time` - used when `schedule` is absent. `sync_frequency` sets the interval in minutes. To sync once a day at a specific time, set `sync_frequency` to `1440` and `daily_sync_time` to the desired time (defaults to 00:00). `daily_sync_time` is ignored for any other `sync_frequency` value. Any other combination is rejected.\n\n3. Neither - the default 360-minute frequency applies.\nWith `schedule_type` set to `manual`, `sync_frequency` and `daily_sync_time` do not schedule syncs, and syncs run only when triggered through the [Sync Connection](https://fivetran.com/docs/rest-api/api-reference/connections/sync-connection) endpoint. Do not combine `schedule_type: manual` with `schedule`.\n> IMPORTANT: The `destination_schema_names` field will soon become a required field. Make sure to include it in your API requests when creating new connections to prevent future disruptions.\n> IMPORTANT: If you want to get the fingerprint details, do not set `trust_fingerprints` to `true` when you create a connection with our REST API. We can only provide the fingerprint details through the failed SSH Tunnel Connection setup test. For a full walkthrough, see [Get Connection Fingerprint Details](https://fivetran.com/docs/rest-api/tutorials/get-connection-fingerprint-details).\n> IMPORTANT: The sync schedule fields (`sync_frequency`, `daily_sync_time`, `schedule_type`, `schedule`) and the networking fields (`networking_method`, `proxy_agent_id`, `private_link_id`, `connection_type` in `config`) are each resolved as a group rather than field by field. See [Schedule and Networking Field Overrides](/docs/developer-resources/rest-api/troubleshooting/schedule-and-networking-overrides) documentation.",
   "path": "/v1/connections",
   "method": "POST",
   "request_body": {
@@ -49,6 +49,7 @@
               "algolia",
               "alida",
               "amazon_ads",
+              "amazon_appstore_reporting",
               "amazon_attribution",
               "amazon_dsp",
               "amazon_selling_partner",
@@ -164,7 +165,6 @@
               "circleci",
               "cj_commission_detail",
               "clari",
-              "claude_compliance",
               "clazar",
               "clickup",
               "clockify",
@@ -270,6 +270,7 @@
               "firebase",
               "fireflies",
               "firehydrant",
+              "fireworks_ai",
               "fivetran_log",
               "flexport",
               "float",
@@ -317,6 +318,7 @@
               "google_business_profile",
               "google_calendar",
               "google_classroom",
+              "google_cloud_billing",
               "google_cloud_function",
               "google_cloud_mysql",
               "google_cloud_postgresql",
@@ -484,7 +486,7 @@
               "open_data_dc",
               "open_exchange_rates",
               "openai",
-              "openai_compliance_platform",
+              "openai_ads_reports",
               "opendistro",
               "opensearch",
               "optimizely",
@@ -643,6 +645,7 @@
               "shortio",
               "showpad",
               "siemens_building_x_openness",
+              "sierra",
               "sigma_computing_source",
               "simplecast",
               "simplesat",
@@ -707,6 +710,7 @@
               "the_movie_database",
               "the_trade_desk",
               "thinkific",
+              "threads",
               "ticket_tailor",
               "tiktok_ads",
               "tiktok_organic",
@@ -825,7 +829,7 @@
           },
           "sync_frequency": {
             "type": "integer",
-            "description": "The connection sync frequency in minutes. `null` when the connection's schedule has no single cadence to report, such as a custom cron or multiple-time-of-day schedule.",
+            "description": "The connection sync frequency in minutes. `null` when the connection's schedule has no single cadence to report, such as a custom cron or multiple-time-of-day schedule. If set together with the `schedule` object, `schedule` takes effect instead; see our [Schedule and Networking Field Overrides](/docs/developer-resources/rest-api/troubleshooting/schedule-and-networking-overrides) documentation.",
             "format": "int32",
             "enum": [
               "1",
@@ -887,7 +891,8 @@
                 "type": "boolean",
                 "description": "An optional parameter that lets you show all fields on Connect Card including those that are hidden by default for certain connectors."
               }
-            }
+            },
+            "description": "The [Connect Card](https://fivetran.com/docs/developer-resources/rest-api/getting-started/connect-card) configuration for this connection. Connect Card is a Fivetran-hosted user interface that lets your end users authorize connections without accessing the Fivetran dashboard. `redirect_uri` controls where users land after completing setup."
           },
           "proxy_agent_id": {
             "type": "string",
@@ -899,10 +904,11 @@
           },
           "networking_method": {
             "type": "string",
+            "description": "The method used to connect to the source. Possible values: `Directly` - a direct connection; `SshTunnel` - connection through an SSH tunnel; `PrivateLink` - connection through a Private Link endpoint; `ProxyAgent` - connection through a Fivetran Proxy Agent. If set, this field takes precedence over `connection_type` in `config`. If omitted on a Create Connection request, `connection_type` in `config` is used instead, defaulting to `Directly`; if omitted on an Update Connection request, the connection's existing method is preserved. `proxy_agent_id` and `private_link_id` must match the resulting effective method. See our [Schedule and Networking Field Overrides](/docs/developer-resources/rest-api/troubleshooting/schedule-and-networking-overrides) documentation.",
             "enum": [
               "Directly",
-              "PrivateLink",
               "SshTunnel",
+              "PrivateLink",
               "ProxyAgent"
             ]
           },
@@ -917,7 +923,8 @@
                 "type": "string",
                 "description": "Snowflake's virtual warehouse used in the connection"
               }
-            }
+            },
+            "description": "Destination-specific configuration for the connection. The accepted fields depend on the destination type. For Snowflake destinations, use `virtual_warehouse` to specify the warehouse used for this connection."
           },
           "destination_schema_names": {
             "type": "string",
@@ -925,6 +932,60 @@
             "enum": [
               "FIVETRAN_NAMING",
               "SOURCE_NAMING"
+            ]
+          },
+          "schedule": {
+            "description": "The connection's sync schedule configuration. When set, it takes precedence over `sync_frequency` and `daily_sync_time`. Supports `INTERVAL`, `TIME_OF_DAY`, and `CRON` schedule types. See the schedule precedence notes in the endpoint description.",
+            "allOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "cron": {
+                    "type": "string",
+                    "description": "A UNIX cron expression defining the sync schedule. Applies when `schedule_type` is `CRON`."
+                  },
+                  "interval": {
+                    "type": "integer",
+                    "description": "The sync interval in minutes. Applies when `schedule_type` is `INTERVAL`. To run at a specific time on each configured day, use `schedule_type: TIME_OF_DAY` and `time_of_day` instead; this corresponds to the dashboard's 24-hour (1440-minute) Custom schedule.",
+                    "format": "int32"
+                  },
+                  "schedule_type": {
+                    "type": "string",
+                    "description": "The type of sync schedule. Determines which other `schedule` fields apply. Possible values: `INTERVAL` - syncs repeat on a fixed cadence; `interval` is set. `TIME_OF_DAY` - syncs run once on each configured day at `time_of_day`; corresponds to a Custom schedule with a 24-hour (1440-minute) frequency in the dashboard. The `interval` field does not apply. `CRON` - syncs run on a cron expression (requires an Enterprise or Business Critical plan); `cron` is set. `MANUAL` - automatic scheduling is disabled; syncs run only when triggered via the Sync Connection endpoint; `days_of_week` and `interval` are not set.",
+                    "enum": [
+                      "TIME_OF_DAY",
+                      "INTERVAL",
+                      "CRON",
+                      "MANUAL"
+                    ]
+                  },
+                  "days_of_week": {
+                    "uniqueItems": true,
+                    "type": "array",
+                    "description": "The days of the week on which the connection syncs. Applies only when `schedule_type` is `INTERVAL` or `TIME_OF_DAY`. When omitted or empty in a request with these schedule types set, the connection syncs on all days.",
+                    "items": {
+                      "type": "string",
+                      "enum": [
+                        "MONDAY",
+                        "TUESDAY",
+                        "WEDNESDAY",
+                        "THURSDAY",
+                        "FRIDAY",
+                        "SATURDAY",
+                        "SUNDAY"
+                      ]
+                    }
+                  },
+                  "time_of_day": {
+                    "type": "string",
+                    "description": "The time of day at which the connection syncs, in `HH:MM` format. Interpreted in the destination group's configured UTC offset. Applies when `schedule_type` is `TIME_OF_DAY`, with one sync per configured day. In the dashboard, this is available only for a Custom schedule with a 24-hour (1440-minute) frequency. In the API, use `TIME_OF_DAY` rather than `INTERVAL`; `interval: 1440` is not required."
+                  },
+                  "time_zone": {
+                    "type": "string",
+                    "description": "The IANA time zone in which the `cron` expression is evaluated, for example `Europe/Prague`. Daylight saving transitions are applied automatically. Only supported when `schedule_type` is `CRON`. When omitted from an update request, the connection's existing time zone is preserved; when it has never been set, the destination group's configured UTC offset is used. A connection that has a transformation scheduled on it cannot be given a time zone it is not already syncing in, whether by setting this field or by switching `schedule_type` back to `auto`, which restores the time zone the connection had before it was set to `manual`."
+                  }
+                }
+              }
             ]
           },
           "external_secrets_manager_id": {
@@ -1072,23 +1133,23 @@
                 ]
               },
               "schedule": {
-                "description": "The connection's sync schedule configuration",
+                "description": "The connection's sync schedule configuration. If set together with `sync_frequency` or `daily_sync_time`, this field takes effect and the other two are ignored; see our [Schedule and Networking Field Overrides](/docs/developer-resources/rest-api/troubleshooting/schedule-and-networking-overrides) documentation.",
                 "allOf": [
                   {
                     "type": "object",
                     "properties": {
                       "cron": {
                         "type": "string",
-                        "description": "A UNIX cron expression defining the sync schedule. Set when `schedule_type` is `CRON`."
+                        "description": "A UNIX cron expression defining the sync schedule. Applies when `schedule_type` is `CRON`."
                       },
                       "interval": {
                         "type": "integer",
-                        "description": "The sync interval in minutes. Set when `schedule_type` is `INTERVAL`.",
+                        "description": "The sync interval in minutes. Applies when `schedule_type` is `INTERVAL`. To run at a specific time on each configured day, use `schedule_type: TIME_OF_DAY` and `time_of_day` instead; this corresponds to the dashboard's 24-hour (1440-minute) Custom schedule.",
                         "format": "int32"
                       },
                       "schedule_type": {
                         "type": "string",
-                        "description": "The type of sync schedule. Determines which other `schedule` fields are populated. Possible values: `INTERVAL` - syncs repeat on a fixed cadence; `interval` is set. `TIME_OF_DAY` - syncs run at a specific time on the configured `days_of_week`; `time_of_day` is set. `CRON` - syncs run on a cron expression (requires an Enterprise or Business Critical plan); `cron` is set. `MANUAL` - automatic scheduling is disabled; syncs run only when triggered via the Sync Connection endpoint; `days_of_week` and `interval` are not set.",
+                        "description": "The type of sync schedule. Determines which other `schedule` fields apply. Possible values: `INTERVAL` - syncs repeat on a fixed cadence; `interval` is set. `TIME_OF_DAY` - syncs run once on each configured day at `time_of_day`; corresponds to a Custom schedule with a 24-hour (1440-minute) frequency in the dashboard. The `interval` field does not apply. `CRON` - syncs run on a cron expression (requires an Enterprise or Business Critical plan); `cron` is set. `MANUAL` - automatic scheduling is disabled; syncs run only when triggered via the Sync Connection endpoint; `days_of_week` and `interval` are not set.",
                         "enum": [
                           "TIME_OF_DAY",
                           "INTERVAL",
@@ -1099,7 +1160,7 @@
                       "days_of_week": {
                         "uniqueItems": true,
                         "type": "array",
-                        "description": "The days of the week on which the connection can sync. Set only when `schedule_type` is `INTERVAL` or `TIME_OF_DAY`. When omitted or empty in the request with these schedule types set, the connection syncs on all days.",
+                        "description": "The days of the week on which the connection syncs. Applies only when `schedule_type` is `INTERVAL` or `TIME_OF_DAY`. When omitted or empty in a request with these schedule types set, the connection syncs on all days.",
                         "items": {
                           "type": "string",
                           "enum": [
@@ -1115,7 +1176,11 @@
                       },
                       "time_of_day": {
                         "type": "string",
-                        "description": "The time of day at which the connection syncs, in `HH:MM` format. Interpreted in the destination group's configured UTC offset. Set when `schedule_type` is `TIME_OF_DAY`."
+                        "description": "The time of day at which the connection syncs, in `HH:MM` format. Interpreted in the destination group's configured UTC offset. Applies when `schedule_type` is `TIME_OF_DAY`, with one sync per configured day. In the dashboard, this is available only for a Custom schedule with a 24-hour (1440-minute) frequency. In the API, use `TIME_OF_DAY` rather than `INTERVAL`; `interval: 1440` is not required."
+                      },
+                      "time_zone": {
+                        "type": "string",
+                        "description": "The IANA time zone in which the `cron` expression is evaluated, for example `Europe/Prague`. Daylight saving transitions are applied automatically. Only supported when `schedule_type` is `CRON`. When omitted from an update request, the connection's existing time zone is preserved; when it has never been set, the destination group's configured UTC offset is used. A connection that has a transformation scheduled on it cannot be given a time zone it is not already syncing in, whether by setting this field or by switching `schedule_type` back to `auto`, which restores the time zone the connection had before it was set to `manual`."
                       }
                     }
                   }
@@ -1132,7 +1197,11 @@
               },
               "connected_by": {
                 "type": "string",
-                "description": "The unique identifier of the user who created this connection. `null` if the connection was created programmatically without a user context. Use this value with the [Retrieve User Details](https://fivetran.com/docs/rest-api/api-reference/users/user-details) endpoint."
+                "description": "The unique identifier of the user who most recently set up or edited this connection. Shown as **Last edited by** on the connection's Settings page in the Fivetran dashboard. To find the user who originally created the connection, use `created_by`. Use this value with the [Retrieve User Details](https://fivetran.com/docs/rest-api/api-reference/users/user-details) endpoint."
+              },
+              "created_by": {
+                "type": "string",
+                "description": "The unique identifier of the user who originally created this connection. Shown as **First connected by** on the connection's Settings page in the Fivetran dashboard. Unlike `connected_by`, this value doesn't change when the connection is edited. `null` if the creating user is unknown. Use this value with the [Retrieve User Details](https://fivetran.com/docs/rest-api/api-reference/users/user-details) endpoint."
               },
               "created_at": {
                 "type": "string",
@@ -1155,7 +1224,7 @@
               },
               "sync_frequency": {
                 "type": "integer",
-                "description": "The connection sync frequency in minutes. `null` when the connection's schedule has no single cadence to report, such as a custom cron or multiple-time-of-day schedule.",
+                "description": "The connection sync frequency in minutes. `null` when the connection's schedule has no single cadence to report, such as a custom cron or multiple-time-of-day schedule. If set together with the `schedule` object, `schedule` takes effect instead; see our [Schedule and Networking Field Overrides](/docs/developer-resources/rest-api/troubleshooting/schedule-and-networking-overrides) documentation.",
                 "format": "int32",
                 "enum": [
                   "1",
@@ -1193,6 +1262,7 @@
               },
               "networking_method": {
                 "type": "string",
+                "description": "The method used to connect to the source. Possible values: `Directly` - a direct connection; `SshTunnel` - connection through an SSH tunnel; `PrivateLink` - connection through a Private Link endpoint; `ProxyAgent` - connection through a Fivetran Proxy Agent. If set, this field takes precedence over `connection_type` in `config`. If omitted on a Create Connection request, `connection_type` in `config` is used instead, defaulting to `Directly`; if omitted on an Update Connection request, the connection's existing method is preserved. `proxy_agent_id` and `private_link_id` must match the resulting effective method. See our [Schedule and Networking Field Overrides](/docs/developer-resources/rest-api/troubleshooting/schedule-and-networking-overrides) documentation.",
                 "enum": [
                   "Directly",
                   "SshTunnel",
@@ -1252,7 +1322,7 @@
               },
               "source_sync_details": {
                 "type": "object",
-                "description": "Read-only, connector-specific sync state. Depending on the connector type, this object may include source scope identifiers such as accounts, profiles, or projects; per-entity cursors or checkpoints; or last-synced timestamps. This field is optional, and its schema varies by connector type. To determine whether a connector exposes this information and inspect its returned fields, use [Retrieve Connection Details](https://fivetran.com/docs/rest-api/api-reference/connections/connection-details)."
+                "description": "Read-only, connector-specific sync state. Depending on the connector type, this object may include source scope identifiers such as accounts, profiles, or projects; per-entity cursors or checkpoints; or last-synced timestamps. This field is optional, and its schema varies by connector type."
               },
               "connect_card": {
                 "type": "object",
@@ -1285,7 +1355,8 @@
                     "type": "boolean",
                     "description": "An optional parameter that lets you show all fields on Connect Card including those that are hidden by default for certain connectors."
                   }
-                }
+                },
+                "description": "The [Connect Card](https://fivetran.com/docs/developer-resources/rest-api/getting-started/connect-card) configuration for this connection. Connect Card is a Fivetran-hosted user interface that lets your end users authorize connections without accessing the Fivetran dashboard. `redirect_uri` controls where users land after completing setup."
               },
               "hybrid_deployment_agent_id": {
                 "type": "string",
@@ -1298,7 +1369,8 @@
                     "type": "string",
                     "description": "Snowflake's virtual warehouse used in the connection"
                   }
-                }
+                },
+                "description": "Destination-specific configuration for the connection. The accepted fields depend on the destination type. For Snowflake destinations, use `virtual_warehouse` to specify the warehouse used for this connection."
               },
               "destination_schema_names": {
                 "type": "string",

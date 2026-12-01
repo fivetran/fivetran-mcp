@@ -1,0 +1,37 @@
+{
+  "type": "object",
+  "properties": {
+    "config": {
+      "type": "object",
+      "properties": {
+        "account_status": {
+          "type": "object",
+          "description": "Your Fireworks AI account plan, either Free tier (no active credits) or Paid tier (active credits). Fireworks applies request limits across the entire account.",
+          "enum": [
+            "8",
+            "5700"
+          ]
+        },
+        "api_key": {
+          "title": "",
+          "type": "string",
+          "description": "Your Fireworks AI API key.",
+          "format": "password"
+        },
+        "schema": {
+          "title": "Destination schema name",
+          "type": "string",
+          "description": "Destination schema name. Schema name is permanent and cannot be changed after connection creation"
+        }
+      },
+      "description": "",
+      "required": [
+        "schema"
+      ]
+    }
+  },
+  "x-sources": [
+    "fireworks_ai_config_V1",
+    "schema_format_schema"
+  ]
+}

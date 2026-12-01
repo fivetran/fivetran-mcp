@@ -4,6 +4,11 @@
     "config": {
       "type": "object",
       "properties": {
+        "component_qualifiers": {
+          "title": "",
+          "type": "string",
+          "description": "Comma-separated SonarQube component qualifiers to sync. Defaults to `TRK,VW,APP,SVW`."
+        },
         "subdomain": {
           "title": "",
           "type": "string",

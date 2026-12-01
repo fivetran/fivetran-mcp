@@ -4,10 +4,24 @@
     "config": {
       "type": "object",
       "properties": {
+        "auth_type": {
+          "type": "object",
+          "description": "Your ShipHero authentication method. Defaults to `username_password`. Use `refresh_token` to provide a token generated in ShipHero.",
+          "enum": [
+            "refresh_token",
+            "username_password"
+          ]
+        },
         "password": {
           "title": "",
           "type": "string",
           "description": "Your ShipHero password.",
+          "format": "password"
+        },
+        "refresh_token": {
+          "title": "",
+          "type": "string",
+          "description": "The Refresh Token of a ShipHero Third-Party Developer.",
           "format": "password"
         },
         "username": {
@@ -28,13 +42,12 @@
       },
       "description": "",
       "required": [
-        "schema",
-        "table"
+        "schema"
       ]
     }
   },
   "x-sources": [
     "shiphero_config_V1",
-    "schema_format_schema_table"
+    "schema_format_schema_optional_table"
   ]
 }

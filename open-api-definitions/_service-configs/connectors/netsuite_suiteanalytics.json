@@ -27,6 +27,12 @@
           "description": "Consumer Secret",
           "format": "password"
         },
+        "cursor_rollback_hours": {
+          "title": "",
+          "type": "integer",
+          "description": "Number of hours to roll back the incremental sync cursor by on every sync to capture any late arriving records.",
+          "format": "int32"
+        },
         "datasource": {
           "title": "",
           "type": "object",

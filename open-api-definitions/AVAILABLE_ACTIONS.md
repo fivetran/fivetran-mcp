@@ -7,9 +7,10 @@ Generated from the OpenAPI spec by `split_openapi_by_endpoint.py`. Each row is a
 | resource:action | tool | endpoints |
 |-----------------|------|-----------|
 | account:read | `account_read` | 1 |
-| connections:delete | `connections_delete` | 5 |
-| connections:read | `connections_read` | 12 |
-| connections:write | `connections_write` | 18 |
+| check:read | `check_read` | 1 |
+| connections:delete | `connections_delete` | 4 |
+| connections:read | `connections_read` | 13 |
+| connections:write | `connections_write` | 19 |
 | connector-sdk:delete | `connector_sdk_delete` | 1 |
 | connector-sdk:read | `connector_sdk_read` | 3 |
 | connector-sdk:write | `connector_sdk_write` | 2 |
@@ -30,7 +31,7 @@ Generated from the OpenAPI spec by `split_openapi_by_endpoint.py`. Each row is a
 | hybrid-deployment-agents:delete | `hybrid_deployment_agents_delete` | 1 |
 | hybrid-deployment-agents:read | `hybrid_deployment_agents_read` | 2 |
 | hybrid-deployment-agents:write | `hybrid_deployment_agents_write` | 3 |
-| metadata:read | `metadata_read` | 2 |
+| metadata:read | `metadata_read` | 4 |
 | private-links:delete | `private_links_delete` | 1 |
 | private-links:read | `private_links_read` | 2 |
 | private-links:write | `private_links_write` | 2 |

@@ -36,7 +36,7 @@
           },
           "force_move": {
             "type": "boolean",
-            "description": "Set to `true` to acknowledge move warnings and confirm that you want to proceed. Required if the connector's credentials depend on the current source group, or if the connection and its current destination support unstructured file replication but the target destination doesn't. If you don't provide the confirmation, the API returns an error describing the required action and the functionality you'd lose. Default: `false`"
+            "description": "Set to `true` to acknowledge move warnings and confirm that you want to proceed. Required if the connector's credentials depend on the current source group, if the connection and its current destination support unstructured file replication but the target destination doesn't, or if `sync_behavior` is `CONTINUE` and the connection has hashed columns, because the move changes the hashing salt. If you don't provide the confirmation, the API returns an error describing the required action and the functionality you'd lose. Default: `false`"
           }
         }
       }

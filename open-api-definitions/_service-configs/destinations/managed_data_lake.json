@@ -18,6 +18,15 @@
           "type": "string",
           "description": "(Immutable) Name of the S3 or Google Cloud Storage (GCS) bucket you want to use to store your data. Use this parameter only if you want to deploy your data lake on Amazon Web Services (AWS) or GCS."
         },
+        "bucket_owner": {
+          "title": "",
+          "type": "object",
+          "description": "(Immutable) Whether the bucket is provisioned by you or by Fivetran.",
+          "enum": [
+            "FIVETRAN",
+            "CUSTOMER"
+          ]
+        },
         "catalog": {
           "title": "",
           "type": "string",
@@ -198,7 +207,6 @@
           "enum": [
             "TWO_WEEKS",
             "SIX_WEEKS",
-            "RETAIN_ALL_SNAPSHOTS",
             "ONE_WEEK",
             "FOUR_WEEKS",
             "ONE_DAY"
@@ -251,7 +259,7 @@
           "description": "ESM key for the personal access token you created for authenticating Fivetran"
         }
       },
-      "description": ""
+      "description": "A JSON object mapping configuration field names to their corresponding secret key names in your external secrets manager. Requires `external_secrets_manager_id` to be set."
     }
   },
   "x-sources": [
