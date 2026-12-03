@@ -36,7 +36,7 @@ permission sets. Find that out in the first 30 seconds, not after the bucket and
 | Input | Notes |
 |---|---|
 | AWS account + region | Bucket, role, Glue catalog, and Athena must **all** be in the same account |
-| Bucket name | Globally unique. Suffix with the account ID. No `# % ^ { } [ ] " ? \| \` or spaces |
+| Bucket | New or existing? Ask, don't assume. A new one must be globally unique: suffix with the account ID. No `# % ^ { } [ ] " ? \| \` or spaces |
 | Prefix path | e.g. `fivetran`. Same character restrictions |
 | Fivetran group name | New group, or an existing one |
 | Catalog | Glue (default here), Databricks Unity, or Fivetran's own Polaris catalog |
@@ -69,8 +69,10 @@ destination first and discover the wall later.
 
 Full set of actions the flow needs, for reference when diagnosing a partial denial:
 
-- **Bucket**: `s3:CreateBucket`, `s3:PutBucketPublicAccessBlock`, `s3:PutEncryptionConfiguration`,
+- **New bucket**: `s3:CreateBucket`, `s3:PutBucketPublicAccessBlock`, `s3:PutEncryptionConfiguration`,
   `s3:PutBucketOwnershipControls`, `s3:PutObject`, `s3:ListBucket`
+- **Existing bucket**: `s3:GetBucketLocation`, `s3:GetEncryptionConfiguration`, `s3:PutObject`,
+  `s3:ListBucket`. None of the `Put*Bucket*` actions, which step 2 does not run against one
 - **Role**: `iam:CreateRole`, `iam:PutRolePolicy`, `iam:GetRole`, `iam:UpdateAssumeRolePolicy`
 - **Verify**: `glue:GetDatabases`, `glue:GetTables`, `athena:StartQueryExecution`,
   `athena:GetQueryExecution`, `athena:GetQueryResults`, `s3:GetBucketLocation`
@@ -79,11 +81,39 @@ Full set of actions the flow needs, for reference when diagnosing a partial deni
 
 ## Step 2 — S3 bucket
 
+Ask which the user wants before you build anything: **a new bucket, or an existing one?** Plenty
+of accounts already have a lake bucket and want MDLS under a prefix inside it. Assuming "new"
+creates a resource nobody asked for; assuming "existing" is worse (see below).
+
 ```bash
 BUCKET=fivetran-mdls-<something>-<account-id>
 REGION=us-east-1
 PREFIX=fivetran
+```
 
+### Existing bucket
+
+Run **only** the `put-object` call that creates the prefix. The other `put-bucket-*` commands in
+the next section reconfigure the whole bucket, and against a bucket you did not create they break
+other workloads: `put-bucket-encryption` downgrades a CMK-encrypted bucket to SSE-S3, and
+`BucketOwnerEnforced` disables ACLs for every writer. `create-bucket` fails with
+`BucketAlreadyOwnedByYou` first; that is a stop signal, not something to work around.
+
+```bash
+aws s3api get-bucket-location --bucket "$BUCKET"          # must match $REGION
+aws s3api get-bucket-encryption --bucket "$BUCKET"        # note SSEAlgorithm and any KMS key ARN
+aws s3api put-object --bucket "$BUCKET" --key "$PREFIX/"  # the prefix is all you add
+```
+
+| Finding | Action |
+|---|---|
+| Region ≠ Fivetran data processing location | Say so. It bills cross-region egress on every sync. Change the bucket or the processing location |
+| `SSEAlgorithm: aws:kms` | The role needs `assets/kms-addendum.json` in step 4, scoped to that key ARN |
+| Objects already under the prefix | Stop and confirm with the user. Fivetran manages everything under its prefix |
+
+### New bucket
+
+```bash
 aws s3api create-bucket --bucket "$BUCKET" --region "$REGION"   # add --create-bucket-configuration LocationConstraint=$REGION outside us-east-1
 aws s3api put-public-access-block --bucket "$BUCKET" \
   --public-access-block-configuration "BlockPublicAcls=true,IgnorePublicAcls=true,BlockPublicPolicy=true,RestrictPublicBuckets=true"
@@ -125,6 +155,12 @@ scripts/create-role.sh <EXTERNAL_ID> <BUCKET> <PREFIX> <REGION> <ACCOUNT_ID> [RO
 ```
 
 `834469178297` is Fivetran's AWS account and is the same for every customer.
+
+If step 2 found the bucket encrypted with a customer-managed KMS key, the role needs
+`assets/kms-addendum.json` as well. It carries two statements, and **both** are required:
+`role_policy_statement` joins the role's permission policy with the key ARN substituted for
+`{KMS_KEY_ARN}`, and `kms_key_policy_statement` goes on the KMS key policy itself so the key
+grants the role access back. Buckets on SSE-S3 need neither.
 
 The permission policy is **one** policy with four statements — S3 list (prefix-conditioned),
 S3 object actions, `glue:DeleteDatabase` scoped to `fivetran*`, and the Glue table/database
