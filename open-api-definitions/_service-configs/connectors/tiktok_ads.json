@@ -36,7 +36,7 @@
               "aggregate": {
                 "title": "",
                 "type": "string",
-                "description": "Time aggregation of report"
+                "description": "Time aggregation of report. Possible values: `hourly`, `daily`, `rolling7d`, `rolling30d`, `lifetime`, `none`"
               },
               "dimensions": {
                 "title": "",

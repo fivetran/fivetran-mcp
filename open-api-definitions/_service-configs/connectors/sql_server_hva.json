@@ -171,7 +171,7 @@
         "update_method": {
           "title": "",
           "type": "object",
-          "description": "(Optional) The incremental update method the connector will use. The possible values are `\"TELEPORT\"` or `\"NATIVE_UPDATE\"`. The type defaults to `\"NATIVE_UPDATE\"` if the value is set to `null` or not specified.",
+          "description": "(Optional) The incremental update method the connector will use. The only possible value is `\"DIRECT\"`. The type defaults to `\"DIRECT\"` if the value is set to `null` or not specified.",
           "enum": [
             "DIRECT"
           ]

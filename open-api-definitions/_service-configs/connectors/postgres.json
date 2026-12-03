@@ -7,12 +7,12 @@
         "always_encrypted": {
           "title": "",
           "type": "boolean",
-          "description": "Require TLS through Tunnel"
+          "description": "Require TLS through Tunnel. AWS IAM authentication requires TLS for all connection methods."
         },
         "auth_method": {
           "title": "",
           "type": "object",
-          "description": "Database authentication method. Supported values: `PASSWORD`, `ENTRA_ID`, `CLIENT_CERTIFICATE`.",
+          "description": "Database authentication method. Use `PASSWORD`, `ENTRA_ID`, or `CLIENT_CERTIFICATE`. For Amazon RDS or Aurora PostgreSQL, you can also use `AWS_IAM`.",
           "enum": [
             "ENTRA_ID",
             "PASSWORD",
@@ -64,7 +64,7 @@
         "host": {
           "title": "",
           "type": "string",
-          "description": "DB instance host or IP address."
+          "description": "DB instance host or IP address. For `AWS_IAM`, use the original RDS or Aurora endpoint hostname. With AWS PrivateLink, use the PrivateLink DNS address here and the original hostname in `database_endpoint`."
         },
         "password": {
           "title": "",
@@ -81,12 +81,12 @@
         "publication_name": {
           "title": "",
           "type": "string",
-          "description": "Publication name. Specify only for `\"updated_method\": \"WAL_PGOUTPUT\"`."
+          "description": "Publication name. Specify only for `\"update_method\": \"WAL_PGOUTPUT\"`."
         },
         "replication_slot": {
           "title": "",
           "type": "string",
-          "description": "Replication slot name. Specify only for `\"updated_method\": \"WAL_PGOUTPUT\"`."
+          "description": "Replication slot name. Specify only for `\"update_method\": \"WAL_PGOUTPUT\"`."
         },
         "ssh_algorithm": {
           "title": "",
@@ -125,7 +125,7 @@
         "user": {
           "title": "",
           "type": "string",
-          "description": "For password authentication, enter the user name.<br>For Entra ID authentication, enter the registered app display name."
+          "description": "For password authentication, enter the user name.<br>For Entra ID authentication, enter the registered app display name.<br>For IAM authentication, enter the database username from your IAM policy."
         },
         "schema_prefix": {
           "title": "Destination schema prefix",

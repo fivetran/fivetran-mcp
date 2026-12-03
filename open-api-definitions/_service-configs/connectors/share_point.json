@@ -7,7 +7,7 @@
         "access_type": {
           "title": "",
           "type": "object",
-          "description": "Access Type",
+          "description": "Defines how Fivetran authenticates to SharePoint and which sites it can access. :\n- `ALL_SITES`: Quick setup. Fivetran uses its pre-registered Microsoft Entra app with delegated access.\n- `CUSTOM_APP`: Customer-registered app with a client secret. Use your own Microsoft Entra app, reuse it across multiple connections, and scope access to specific sites.\n- `CLIENT_CERTIFICATE`: Customer-registered app with a client certificate. Use your own Microsoft Entra app, reuse it across multiple connections, and scope access to specific sites.\n- `SPECIFIC_SITES`: **Deprecated.** Legacy method with restricted access that requires an admin to approve every connection. We recommend using one of the other access types for new connections.",
           "enum": [
             "CUSTOM_APP",
             "SPECIFIC_SITES",

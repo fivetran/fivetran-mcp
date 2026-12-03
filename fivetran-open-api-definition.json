@@ -18,11 +18,11 @@
   "tags": [
     {
       "name": "updated",
-      "description": "2026-12-01T12:30:08.527Z"
+      "description": "2026-12-03T16:33:24.386Z"
     },
     {
       "name": "hash",
-      "description": "fb72d878a65adf88d7a180a6594c8b5c44fd731ca3d37c669855a001d770859f"
+      "description": "1a2d39aac636977752a9c5378041f7d429264de344c9265a48941687cb14c185"
     }
   ],
   "paths": {
@@ -274,6 +274,17 @@
             "example": "schema"
           },
           {
+            "name": "statuses",
+            "in": "query",
+            "description": "Filter the list to connections in any of these statuses, as shown in the Fivetran dashboard: `active`, `incomplete`, `paused`, `delayed`, `broken` (comma-separated). Statuses can change between requests, so following `next_cursor` can skip or repeat connections.",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "example": "incomplete,broken"
+            },
+            "example": "incomplete,broken"
+          },
+          {
             "name": "cursor",
             "in": "query",
             "description": "Paging cursor, [read more about pagination](https://fivetran.com/docs/rest-api/pagination)",
@@ -345,6 +356,39 @@
                           "example": "cursor_value"
                         }
                       }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad request error. Returned when `cursor` is invalid, `limit` is not greater than 0, or `statuses` is empty, has an empty entry, or contains an unknown status.",
+            "content": {
+              "application/json": {
+                "examples": {
+                  "invalid_cursor": {
+                    "value": {
+                      "code": "InvalidInput",
+                      "message": "Invalid cursor provided"
+                    }
+                  },
+                  "invalid_limit": {
+                    "value": {
+                      "code": "InvalidInput",
+                      "message": "Limit must be greater than 0"
+                    }
+                  },
+                  "empty_status": {
+                    "value": {
+                      "code": "InvalidInput",
+                      "message": "Empty status in 'active,'. Use a comma-separated list of: active, incomplete, paused, delayed, broken"
+                    }
+                  },
+                  "invalid_status": {
+                    "value": {
+                      "code": "InvalidInput",
+                      "message": "Invalid status 'unknown'. Use a comma-separated list of: active, incomplete, paused, delayed, broken"
                     }
                   }
                 }
@@ -3607,7 +3651,6 @@
                       "code": "Success",
                       "data": {
                         "id": "package_id",
-                        "connection_id": null,
                         "connection_ids": [],
                         "created_by": "user_id",
                         "last_updated_by": "user_id",
@@ -16422,12 +16465,14 @@
           "schema": {
             "type": "string",
             "description": "The name used both as the connection's name within the Fivetran system and as the source schema's name within your destination",
-            "example": "schema.table"
+            "example": "schema.table",
+            "x-terraform-ignore": "schema lives inside the dynamic config object on fivetran_connection_v2, not as a root attribute"
           },
           "paused": {
             "type": "boolean",
             "description": "Specifies whether the connection is paused",
-            "example": false
+            "example": false,
+            "x-terraform-ignore": "paused is managed separately via fivetran_connection_v2_pause_state, not as a root attribute"
           },
           "status": {
             "description": "The current operational state of the connection, including setup state, sync state, update state, and any active tasks or warnings.",
@@ -16464,7 +16509,8 @@
           "created_by": {
             "type": "string",
             "description": "The unique identifier of the user who originally created this connection. Shown as **First connected by** on the connection's Settings page in the Fivetran dashboard. Unlike `connected_by`, this value doesn't change when the connection is edited. `null` if the creating user is unknown. Use this value with the [Retrieve User Details](https://fivetran.com/docs/rest-api/api-reference/users/user-details) endpoint.",
-            "example": "priceless_odour"
+            "example": "priceless_odour",
+            "x-terraform-ignore": "Readonly audit field"
           },
           "created_at": {
             "type": "string",
@@ -16564,11 +16610,13 @@
             "description": "Setup tests results for this connection",
             "items": {
               "$ref": "#/components/schemas/SetupTestResultResponse"
-            }
+            },
+            "x-terraform-ignore": "setup_tests are execution results surfaced as Terraform diagnostics, not persisted desired state"
           },
           "source_sync_details": {
             "type": "object",
-            "description": "Read-only, connector-specific sync state. Depending on the connector type, this object may include source scope identifiers such as accounts, profiles, or projects; per-entity cursors or checkpoints; or last-synced timestamps. This field is optional, and its schema varies by connector type."
+            "description": "Read-only, connector-specific sync state. Depending on the connector type, this object may include source scope identifiers such as accounts, profiles, or projects; per-entity cursors or checkpoints; or last-synced timestamps. This field is optional, and its schema varies by connector type.",
+            "x-terraform-ignore": "source_sync_details are source runtime state details, not user-managed connector configuration"
           },
           "connect_card": {
             "$ref": "#/components/schemas/ConnectCardResponse"
@@ -16596,7 +16644,8 @@
           "external_secrets_manager_id": {
             "type": "string",
             "description": "The unique identifier of the [External Secrets Manager](/docs/rest-api/api-reference/external-secrets-managers) instance. Connector service must [support](/docs/core-concepts/features/external-secret-managers#connectors) External Secrets Manager feature to use this field.",
-            "example": "esm_id"
+            "example": "esm_id",
+            "x-terraform-ignore": "not yet covered by the Terraform provider; review for future inclusion"
           },
           "data_checks": {
             "type": "boolean",
@@ -17656,7 +17705,7 @@
             "description": "The failure reason if the sync did not complete successfully. Omitted if the sync completed without errors."
           },
           "stages": {
-            "description": "The data volume processed in each stage of the sync pipeline.",
+            "description": "Details of each stage of the sync pipeline. Can include metrics such as data volume, duration, and row count.",
             "allOf": [
               {
                 "$ref": "#/components/schemas/Stages"
@@ -17674,8 +17723,18 @@
         "properties": {
           "volume": {
             "type": "number",
-            "description": "The volume of data processed in this stage, in megabytes. Null if volume data is not available for this stage.",
+            "description": "The volume of data processed in this stage, in bytes. Null if volume data is not available for this stage.",
             "format": "double"
+          },
+          "duration": {
+            "type": "number",
+            "description": "The total time spent in this stage, in seconds. Omitted while the sync is still in progress or if no timing was recorded for this stage.",
+            "format": "double"
+          },
+          "rows": {
+            "type": "integer",
+            "description": "The number of rows loaded into the staging tables in the destination. This may not represent the unique count of changed rows. Loaded rows can be fewer than extracted rows due to deduplication. Omitted if the row count is not available.",
+            "format": "int64"
           }
         }
       },
@@ -17683,7 +17742,7 @@
         "type": "object",
         "properties": {
           "extract": {
-            "description": "Data volume metrics for the extract stage, in which data is read from the source system.",
+            "description": "Metrics for the extract stage, in which data is read from the source system.",
             "allOf": [
               {
                 "$ref": "#/components/schemas/Stage"
@@ -17691,7 +17750,7 @@
             ]
           },
           "process": {
-            "description": "Data volume metrics for the process stage, in which data is transformed and prepared for loading.",
+            "description": "Metrics for the process stage, in which data is transformed and prepared for loading.",
             "allOf": [
               {
                 "$ref": "#/components/schemas/Stage"
@@ -17699,7 +17758,7 @@
             ]
           },
           "load": {
-            "description": "Data volume metrics for the load stage, in which data is written to the destination.",
+            "description": "Metrics for the load stage, in which data is written to the destination.",
             "allOf": [
               {
                 "$ref": "#/components/schemas/Stage"
@@ -18630,11 +18689,6 @@
             "description": "The unique identifier for the Connector SDK package.",
             "example": "package_id"
           },
-          "connection_id": {
-            "type": "string",
-            "description": "Deprecated. The connection identifier associated with this package. Each package can only be associated with one connection at a time. Returns null if the package is not yet associated with any connection. Use `connection_ids` instead.",
-            "example": "connection_id"
-          },
           "connection_ids": {
             "type": "array",
             "description": "The connection identifiers associated with this package. Empty if the package is not yet associated with any connection.",
@@ -18643,17 +18697,20 @@
             ],
             "items": {
               "type": "string"
-            }
+            },
+            "x-terraform-ignore": "connections that use the package; set on the connection, not on the package"
           },
           "created_by": {
             "type": "string",
             "description": "The unique identifier of the user who created the package.",
-            "example": "user_id"
+            "example": "user_id",
+            "x-terraform-ignore": "Readonly audit field"
           },
           "last_updated_by": {
             "type": "string",
             "description": "The unique identifier of the user who last updated the package.",
-            "example": "user_id"
+            "example": "user_id",
+            "x-terraform-ignore": "Readonly audit field"
           },
           "created_at": {
             "type": "string",
@@ -18675,7 +18732,8 @@
           "download_enabled": {
             "type": "boolean",
             "description": "Indicates whether the package code can be downloaded. Defaults to `true`. If `false`, the package author has disabled code download; the package can't be downloaded from the Fivetran dashboard, and the [Download Connector SDK package endpoint](/docs/developer-resources/rest-api/api-reference/connector-sdk/download-connector-sdk-package) returns an HTTP 403 error.",
-            "example": true
+            "example": true,
+            "x-terraform-ignore": "read from the uploaded package's pyproject metadata; Terraform manages the package file through file_path"
           }
         }
       },
@@ -19415,7 +19473,8 @@
           "local_processing_agent_id": {
             "type": "string",
             "description": "(Deprecated) The unique identifier for the hybrid deployment agent within the Fivetran system",
-            "example": "local_processing_agent_id"
+            "example": "local_processing_agent_id",
+            "x-terraform-ignore": "deprecated alias of hybrid_deployment_agent_id, which fivetran_destination_v2 already covers"
           },
           "hybrid_deployment_agent_id": {
             "type": "string",
@@ -19429,14 +19488,16 @@
           },
           "external_secrets_manager_id": {
             "type": "string",
-            "description": "The unique identifier of the [External Secrets Manager](/docs/rest-api/api-reference/external-secrets-managers) instance. Destination service must [support](/docs/core-concepts/features/external-secret-managers#destinations) External Secrets Manager feature to use this field."
+            "description": "The unique identifier of the [External Secrets Manager](/docs/rest-api/api-reference/external-secrets-managers) instance. Destination service must [support](/docs/core-concepts/features/external-secret-managers#destinations) External Secrets Manager feature to use this field.",
+            "x-terraform-ignore": "not yet covered by the Terraform provider; review for future inclusion"
           },
           "setup_tests": {
             "type": "array",
             "description": "Setup tests results for this destination",
             "items": {
               "$ref": "#/components/schemas/SetupTestResultResponse"
-            }
+            },
+            "x-terraform-ignore": "setup_tests are execution results surfaced as Terraform diagnostics, not persisted desired state"
           }
         },
         "discriminator": {
@@ -19623,7 +19684,8 @@
           "local_processing_agent_id": {
             "type": "string",
             "description": "(Deprecated) The unique identifier for the hybrid deployment agent within the Fivetran system",
-            "example": "local_processing_agent_id"
+            "example": "local_processing_agent_id",
+            "x-terraform-ignore": "deprecated alias of hybrid_deployment_agent_id, which fivetran_destination_v2 already covers"
           },
           "hybrid_deployment_agent_id": {
             "type": "string",
@@ -19637,7 +19699,8 @@
           },
           "external_secrets_manager_id": {
             "type": "string",
-            "description": "The unique identifier of the [External Secrets Manager](/docs/rest-api/api-reference/external-secrets-managers) instance. Destination service must [support](/docs/core-concepts/features/external-secret-managers#destinations) External Secrets Manager feature to use this field."
+            "description": "The unique identifier of the [External Secrets Manager](/docs/rest-api/api-reference/external-secrets-managers) instance. Destination service must [support](/docs/core-concepts/features/external-secret-managers#destinations) External Secrets Manager feature to use this field.",
+            "x-terraform-ignore": "not yet covered by the Terraform provider; review for future inclusion"
           }
         }
       },
@@ -20366,7 +20429,8 @@
             "description": "Results of the most recent setup test run.",
             "items": {
               "$ref": "#/components/schemas/SetupTestResultResponse"
-            }
+            },
+            "x-terraform-ignore": "setup_tests are execution results surfaced as Terraform diagnostics, not persisted desired state"
           }
         },
         "discriminator": {
@@ -21717,6 +21781,7 @@
         "type": "object",
         "properties": {
           "name": {
+            "minLength": 1,
             "type": "string",
             "description": "The name of the team within your account",
             "example": "Team Title"
@@ -21981,7 +22046,8 @@
             "description": "The setup tests results",
             "items": {
               "$ref": "#/components/schemas/SetupTestResultResponse"
-            }
+            },
+            "x-terraform-ignore": "setup_tests are execution results surfaced as Terraform diagnostics, not persisted desired state"
           }
         },
         "discriminator": {
@@ -22229,13 +22295,15 @@
             "type": "string",
             "description": "The timestamp when the transformation was started last time",
             "format": "date-time",
-            "example": "2024-01-02T00:00:00.000001Z"
+            "example": "2024-01-02T00:00:00.000001Z",
+            "x-terraform-ignore": "run timestamp reported by the server, not user-managed configuration"
           },
           "last_ended_at": {
             "type": "string",
             "description": "The timestamp when the transformation was ended last time",
             "format": "date-time",
-            "example": "2024-01-02T00:00:00.000001Z"
+            "example": "2024-01-02T00:00:00.000001Z",
+            "x-terraform-ignore": "run timestamp reported by the server, not user-managed configuration"
           },
           "output_model_names": {
             "uniqueItems": true,
@@ -31141,7 +31209,7 @@
                 "title": "",
                 "type": "object",
                 "description": "The authentication method to use. Can be either `ApiUser` or `OAuth`. If omitted, `ApiUser` is used by default. `OAuth` requires authorization with Sign in with Apple in the Fivetran dashboard or Connect Card.",
-                "example": "ApiUser",
+                "example": "ApiUser | OAuth",
                 "enum": [
                   "ApiUser",
                   "OAuth"
@@ -32941,7 +33009,7 @@
               "region": {
                 "title": "",
                 "type": "object",
-                "description": "The AWS region code for the DynamoDB instance.",
+                "description": "The AWS region code for the Lambda function.",
                 "example": "us-east-1",
                 "enum": [
                   "me-central-1",
@@ -65741,6 +65809,16 @@
                         "CAMPAIGN_TARGETING"
                       ]
                     },
+                    "reporting_timezone": {
+                      "title": "",
+                      "type": "object",
+                      "description": "The time zone Pinterest uses for this report: PINTEREST_TIME_ZONE (UTC, default) or AD_ACCOUNT_TIME_ZONE (the time zone set on the Pinterest ad account). It cannot be changed after the report is added.",
+                      "example": "AD_ACCOUNT_TIME_ZONE | PINTEREST_TIME_ZONE",
+                      "enum": [
+                        "AD_ACCOUNT_TIME_ZONE",
+                        "PINTEREST_TIME_ZONE"
+                      ]
+                    },
                     "table_name": {
                       "title": "",
                       "type": "string",
@@ -66448,13 +66526,13 @@
               "always_encrypted": {
                 "title": "",
                 "type": "boolean",
-                "description": "Require TLS through Tunnel",
+                "description": "Require TLS through Tunnel. AWS IAM authentication requires TLS for all connection methods.",
                 "example": true
               },
               "auth_method": {
                 "title": "",
                 "type": "object",
-                "description": "Database authentication method. Supported values: `PASSWORD`, `ENTRA_ID`, `CLIENT_CERTIFICATE`.",
+                "description": "Database authentication method. Use `PASSWORD`, `ENTRA_ID`, or `CLIENT_CERTIFICATE`. For Amazon RDS or Aurora PostgreSQL, you can also use `AWS_IAM`.",
                 "example": "ENTRA_ID | PASSWORD | CLIENT_CERTIFICATE",
                 "enum": [
                   "ENTRA_ID",
@@ -66514,7 +66592,7 @@
               "host": {
                 "title": "",
                 "type": "string",
-                "description": "DB instance host or IP address.",
+                "description": "DB instance host or IP address. For `AWS_IAM`, use the original RDS or Aurora endpoint hostname. With AWS PrivateLink, use the PrivateLink DNS address here and the original hostname in `database_endpoint`.",
                 "example": "postgresinstance.mycompany.com"
               },
               "password": {
@@ -66534,13 +66612,13 @@
               "publication_name": {
                 "title": "",
                 "type": "string",
-                "description": "Publication name. Specify only for `\"updated_method\": \"WAL_PGOUTPUT\"`.",
+                "description": "Publication name. Specify only for `\"update_method\": \"WAL_PGOUTPUT\"`.",
                 "example": "string"
               },
               "replication_slot": {
                 "title": "",
                 "type": "string",
-                "description": "Replication slot name. Specify only for `\"updated_method\": \"WAL_PGOUTPUT\"`.",
+                "description": "Replication slot name. Specify only for `\"update_method\": \"WAL_PGOUTPUT\"`.",
                 "example": "test_replication_slot"
               },
               "ssh_algorithm": {
@@ -66585,7 +66663,7 @@
               "user": {
                 "title": "",
                 "type": "string",
-                "description": "For password authentication, enter the user name.<br>For Entra ID authentication, enter the registered app display name.",
+                "description": "For password authentication, enter the user name.<br>For Entra ID authentication, enter the registered app display name.<br>For IAM authentication, enter the database username from your IAM policy.",
                 "example": "test_user"
               }
             },
@@ -72366,7 +72444,7 @@
               "access_type": {
                 "title": "",
                 "type": "object",
-                "description": "Access Type",
+                "description": "Defines how Fivetran authenticates to SharePoint and which sites it can access. :\n- `ALL_SITES`: Quick setup. Fivetran uses its pre-registered Microsoft Entra app with delegated access.\n- `CUSTOM_APP`: Customer-registered app with a client secret. Use your own Microsoft Entra app, reuse it across multiple connections, and scope access to specific sites.\n- `CLIENT_CERTIFICATE`: Customer-registered app with a client certificate. Use your own Microsoft Entra app, reuse it across multiple connections, and scope access to specific sites.\n- `SPECIFIC_SITES`: **Deprecated.** Legacy method with restricted access that requires an admin to approve every connection. We recommend using one of the other access types for new connections.",
                 "example": "CUSTOM_APP | SPECIFIC_SITES | CLIENT_CERTIFICATE | ALL_SITES",
                 "enum": [
                   "CUSTOM_APP",
@@ -75731,7 +75809,7 @@
               "update_method": {
                 "title": "",
                 "type": "object",
-                "description": "(Optional) The incremental update method the connector will use. The possible values are `\"TELEPORT\"` or `\"NATIVE_UPDATE\"`. The type defaults to `\"NATIVE_UPDATE\"` if the value is set to `null` or not specified.",
+                "description": "(Optional) The incremental update method the connector will use. The only possible value is `\"DIRECT\"`. The type defaults to `\"DIRECT\"` if the value is set to `null` or not specified.",
                 "example": "DIRECT",
                 "enum": [
                   "DIRECT"
@@ -76098,7 +76176,7 @@
               "update_method": {
                 "title": "",
                 "type": "object",
-                "description": "(Optional) The incremental update method the connector will use. The possible values are `\"TELEPORT\"` or `\"NATIVE_UPDATE\"`. The type defaults to `\"NATIVE_UPDATE\"` if the value is set to `null` or not specified.",
+                "description": "(Optional) The incremental update method the connector will use. The only possible value is `\"DIRECT\"`. The type defaults to `\"DIRECT\"` if the value is set to `null` or not specified.",
                 "example": "DIRECT",
                 "enum": [
                   "DIRECT"
@@ -77612,7 +77690,7 @@
                     "aggregate": {
                       "title": "",
                       "type": "string",
-                      "description": "Time aggregation of report",
+                      "description": "Time aggregation of report. Possible values: `hourly`, `daily`, `rolling7d`, `rolling30d`, `lifetime`, `none`",
                       "example": "daily"
                     },
                     "dimensions": {

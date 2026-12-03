@@ -109,51 +109,81 @@
                       "description": "The failure reason if the sync did not complete successfully. Omitted if the sync completed without errors."
                     },
                     "stages": {
-                      "description": "The data volume processed in each stage of the sync pipeline.",
+                      "description": "Details of each stage of the sync pipeline. Can include metrics such as data volume, duration, and row count.",
                       "allOf": [
                         {
                           "type": "object",
                           "properties": {
                             "extract": {
-                              "description": "Data volume metrics for the extract stage, in which data is read from the source system.",
+                              "description": "Metrics for the extract stage, in which data is read from the source system.",
                               "allOf": [
                                 {
                                   "type": "object",
                                   "properties": {
                                     "volume": {
                                       "type": "number",
-                                      "description": "The volume of data processed in this stage, in megabytes. Null if volume data is not available for this stage.",
+                                      "description": "The volume of data processed in this stage, in bytes. Null if volume data is not available for this stage.",
                                       "format": "double"
+                                    },
+                                    "duration": {
+                                      "type": "number",
+                                      "description": "The total time spent in this stage, in seconds. Omitted while the sync is still in progress or if no timing was recorded for this stage.",
+                                      "format": "double"
+                                    },
+                                    "rows": {
+                                      "type": "integer",
+                                      "description": "The number of rows loaded into the staging tables in the destination. This may not represent the unique count of changed rows. Loaded rows can be fewer than extracted rows due to deduplication. Omitted if the row count is not available.",
+                                      "format": "int64"
                                     }
                                   }
                                 }
                               ]
                             },
                             "process": {
-                              "description": "Data volume metrics for the process stage, in which data is transformed and prepared for loading.",
+                              "description": "Metrics for the process stage, in which data is transformed and prepared for loading.",
                               "allOf": [
                                 {
                                   "type": "object",
                                   "properties": {
                                     "volume": {
                                       "type": "number",
-                                      "description": "The volume of data processed in this stage, in megabytes. Null if volume data is not available for this stage.",
+                                      "description": "The volume of data processed in this stage, in bytes. Null if volume data is not available for this stage.",
                                       "format": "double"
+                                    },
+                                    "duration": {
+                                      "type": "number",
+                                      "description": "The total time spent in this stage, in seconds. Omitted while the sync is still in progress or if no timing was recorded for this stage.",
+                                      "format": "double"
+                                    },
+                                    "rows": {
+                                      "type": "integer",
+                                      "description": "The number of rows loaded into the staging tables in the destination. This may not represent the unique count of changed rows. Loaded rows can be fewer than extracted rows due to deduplication. Omitted if the row count is not available.",
+                                      "format": "int64"
                                     }
                                   }
                                 }
                               ]
                             },
                             "load": {
-                              "description": "Data volume metrics for the load stage, in which data is written to the destination.",
+                              "description": "Metrics for the load stage, in which data is written to the destination.",
                               "allOf": [
                                 {
                                   "type": "object",
                                   "properties": {
                                     "volume": {
                                       "type": "number",
-                                      "description": "The volume of data processed in this stage, in megabytes. Null if volume data is not available for this stage.",
+                                      "description": "The volume of data processed in this stage, in bytes. Null if volume data is not available for this stage.",
                                       "format": "double"
+                                    },
+                                    "duration": {
+                                      "type": "number",
+                                      "description": "The total time spent in this stage, in seconds. Omitted while the sync is still in progress or if no timing was recorded for this stage.",
+                                      "format": "double"
+                                    },
+                                    "rows": {
+                                      "type": "integer",
+                                      "description": "The number of rows loaded into the staging tables in the destination. This may not represent the unique count of changed rows. Loaded rows can be fewer than extracted rows due to deduplication. Omitted if the row count is not available.",
+                                      "format": "int64"
                                     }
                                   }
                                 }

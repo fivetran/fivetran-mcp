@@ -372,7 +372,8 @@
               },
               "local_processing_agent_id": {
                 "type": "string",
-                "description": "(Deprecated) The unique identifier for the hybrid deployment agent within the Fivetran system"
+                "description": "(Deprecated) The unique identifier for the hybrid deployment agent within the Fivetran system",
+                "x-terraform-ignore": "deprecated alias of hybrid_deployment_agent_id, which fivetran_destination_v2 already covers"
               },
               "hybrid_deployment_agent_id": {
                 "type": "string",
@@ -384,7 +385,8 @@
               },
               "external_secrets_manager_id": {
                 "type": "string",
-                "description": "The unique identifier of the [External Secrets Manager](/docs/rest-api/api-reference/external-secrets-managers) instance. Destination service must [support](/docs/core-concepts/features/external-secret-managers#destinations) External Secrets Manager feature to use this field."
+                "description": "The unique identifier of the [External Secrets Manager](/docs/rest-api/api-reference/external-secrets-managers) instance. Destination service must [support](/docs/core-concepts/features/external-secret-managers#destinations) External Secrets Manager feature to use this field.",
+                "x-terraform-ignore": "not yet covered by the Terraform provider; review for future inclusion"
               },
               "setup_tests": {
                 "type": "array",
@@ -420,7 +422,8 @@
                       "description": "Additional diagnostic information about the setup test result. Populated when the status is FAILED and more context is available beyond the message."
                     }
                   }
-                }
+                },
+                "x-terraform-ignore": "setup_tests are execution results surfaced as Terraform diagnostics, not persisted desired state"
               }
             }
           }

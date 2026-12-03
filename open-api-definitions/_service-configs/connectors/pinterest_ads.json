@@ -107,6 +107,15 @@
                   "CAMPAIGN_TARGETING"
                 ]
               },
+              "reporting_timezone": {
+                "title": "",
+                "type": "object",
+                "description": "The time zone Pinterest uses for this report: PINTEREST_TIME_ZONE (UTC, default) or AD_ACCOUNT_TIME_ZONE (the time zone set on the Pinterest ad account). It cannot be changed after the report is added.",
+                "enum": [
+                  "AD_ACCOUNT_TIME_ZONE",
+                  "PINTEREST_TIME_ZONE"
+                ]
+              },
               "table_name": {
                 "title": "",
                 "type": "string",

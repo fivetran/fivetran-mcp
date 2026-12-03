@@ -22,6 +22,15 @@
       }
     },
     {
+      "name": "statuses",
+      "in": "query",
+      "required": false,
+      "description": "Filter the list to connections in any of these statuses, as shown in the Fivetran dashboard: `active`, `incomplete`, `paused`, `delayed`, `broken` (comma-separated). Statuses can change between requests, so following `next_cursor` can skip or repeat connections.",
+      "schema": {
+        "type": "string"
+      }
+    },
+    {
       "name": "cursor",
       "in": "query",
       "required": false,

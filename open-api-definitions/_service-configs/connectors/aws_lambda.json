@@ -55,7 +55,7 @@
         "region": {
           "title": "",
           "type": "object",
-          "description": "The AWS region code for the DynamoDB instance.",
+          "description": "The AWS region code for the Lambda function.",
           "enum": [
             "me-central-1",
             "aws-cn-global",

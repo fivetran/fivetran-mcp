@@ -56,11 +56,13 @@
               },
               "schema": {
                 "type": "string",
-                "description": "The name used both as the connection's name within the Fivetran system and as the source schema's name within your destination"
+                "description": "The name used both as the connection's name within the Fivetran system and as the source schema's name within your destination",
+                "x-terraform-ignore": "schema lives inside the dynamic config object on fivetran_connection_v2, not as a root attribute"
               },
               "paused": {
                 "type": "boolean",
-                "description": "Specifies whether the connection is paused"
+                "description": "Specifies whether the connection is paused",
+                "x-terraform-ignore": "paused is managed separately via fivetran_connection_v2_pause_state, not as a root attribute"
               },
               "status": {
                 "description": "The current operational state of the connection, including setup state, sync state, update state, and any active tasks or warnings.",
@@ -214,7 +216,8 @@
               },
               "created_by": {
                 "type": "string",
-                "description": "The unique identifier of the user who originally created this connection. Shown as **First connected by** on the connection's Settings page in the Fivetran dashboard. Unlike `connected_by`, this value doesn't change when the connection is edited. `null` if the creating user is unknown. Use this value with the [Retrieve User Details](https://fivetran.com/docs/rest-api/api-reference/users/user-details) endpoint."
+                "description": "The unique identifier of the user who originally created this connection. Shown as **First connected by** on the connection's Settings page in the Fivetran dashboard. Unlike `connected_by`, this value doesn't change when the connection is edited. `null` if the creating user is unknown. Use this value with the [Retrieve User Details](https://fivetran.com/docs/rest-api/api-reference/users/user-details) endpoint.",
+                "x-terraform-ignore": "Readonly audit field"
               },
               "created_at": {
                 "type": "string",
@@ -331,11 +334,13 @@
                       "description": "Additional diagnostic information about the setup test result. Populated when the status is FAILED and more context is available beyond the message."
                     }
                   }
-                }
+                },
+                "x-terraform-ignore": "setup_tests are execution results surfaced as Terraform diagnostics, not persisted desired state"
               },
               "source_sync_details": {
                 "type": "object",
-                "description": "Read-only, connector-specific sync state. Depending on the connector type, this object may include source scope identifiers such as accounts, profiles, or projects; per-entity cursors or checkpoints; or last-synced timestamps. This field is optional, and its schema varies by connector type."
+                "description": "Read-only, connector-specific sync state. Depending on the connector type, this object may include source scope identifiers such as accounts, profiles, or projects; per-entity cursors or checkpoints; or last-synced timestamps. This field is optional, and its schema varies by connector type.",
+                "x-terraform-ignore": "source_sync_details are source runtime state details, not user-managed connector configuration"
               },
               "connect_card": {
                 "type": "object",
@@ -395,7 +400,8 @@
               },
               "external_secrets_manager_id": {
                 "type": "string",
-                "description": "The unique identifier of the [External Secrets Manager](/docs/rest-api/api-reference/external-secrets-managers) instance. Connector service must [support](/docs/core-concepts/features/external-secret-managers#connectors) External Secrets Manager feature to use this field."
+                "description": "The unique identifier of the [External Secrets Manager](/docs/rest-api/api-reference/external-secrets-managers) instance. Connector service must [support](/docs/core-concepts/features/external-secret-managers#connectors) External Secrets Manager feature to use this field.",
+                "x-terraform-ignore": "not yet covered by the Terraform provider; review for future inclusion"
               },
               "data_checks": {
                 "type": "boolean",

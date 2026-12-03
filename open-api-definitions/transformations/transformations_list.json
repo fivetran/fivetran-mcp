@@ -210,12 +210,14 @@
                     "last_started_at": {
                       "type": "string",
                       "description": "The timestamp when the transformation was started last time",
-                      "format": "date-time"
+                      "format": "date-time",
+                      "x-terraform-ignore": "run timestamp reported by the server, not user-managed configuration"
                     },
                     "last_ended_at": {
                       "type": "string",
                       "description": "The timestamp when the transformation was ended last time",
-                      "format": "date-time"
+                      "format": "date-time",
+                      "x-terraform-ignore": "run timestamp reported by the server, not user-managed configuration"
                     },
                     "output_model_names": {
                       "uniqueItems": true,

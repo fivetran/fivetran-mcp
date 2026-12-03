@@ -61,24 +61,23 @@
                 "type": "string",
                 "description": "The unique identifier for the Connector SDK package."
               },
-              "connection_id": {
-                "type": "string",
-                "description": "Deprecated. The connection identifier associated with this package. Each package can only be associated with one connection at a time. Returns null if the package is not yet associated with any connection. Use `connection_ids` instead."
-              },
               "connection_ids": {
                 "type": "array",
                 "description": "The connection identifiers associated with this package. Empty if the package is not yet associated with any connection.",
                 "items": {
                   "type": "string"
-                }
+                },
+                "x-terraform-ignore": "connections that use the package; set on the connection, not on the package"
               },
               "created_by": {
                 "type": "string",
-                "description": "The unique identifier of the user who created the package."
+                "description": "The unique identifier of the user who created the package.",
+                "x-terraform-ignore": "Readonly audit field"
               },
               "last_updated_by": {
                 "type": "string",
-                "description": "The unique identifier of the user who last updated the package."
+                "description": "The unique identifier of the user who last updated the package.",
+                "x-terraform-ignore": "Readonly audit field"
               },
               "created_at": {
                 "type": "string",
@@ -96,7 +95,8 @@
               },
               "download_enabled": {
                 "type": "boolean",
-                "description": "Indicates whether the package code can be downloaded. Defaults to `true`. If `false`, the package author has disabled code download; the package can't be downloaded from the Fivetran dashboard, and the [Download Connector SDK package endpoint](/docs/developer-resources/rest-api/api-reference/connector-sdk/download-connector-sdk-package) returns an HTTP 403 error."
+                "description": "Indicates whether the package code can be downloaded. Defaults to `true`. If `false`, the package author has disabled code download; the package can't be downloaded from the Fivetran dashboard, and the [Download Connector SDK package endpoint](/docs/developer-resources/rest-api/api-reference/connector-sdk/download-connector-sdk-package) returns an HTTP 403 error.",
+                "x-terraform-ignore": "read from the uploaded package's pyproject metadata; Terraform manages the package file through file_path"
               }
             }
           }

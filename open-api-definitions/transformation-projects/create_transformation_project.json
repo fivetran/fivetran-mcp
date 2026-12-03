@@ -119,7 +119,8 @@
                       "description": "Additional diagnostic information about the setup test result. Populated when the status is FAILED and more context is available beyond the message."
                     }
                   }
-                }
+                },
+                "x-terraform-ignore": "setup_tests are execution results surfaced as Terraform diagnostics, not persisted desired state"
               }
             }
           }
