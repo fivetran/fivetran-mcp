@@ -30,16 +30,21 @@ We have plugins that use this MCP server to make complicated tasks easier, compa
 
 The `skills/` directory holds [Agent Skills](https://agentskills.io) for working with this server. Each one is a directory containing `SKILL.md` plus any scripts and assets it needs. See [`skills/README.md`](./skills/README.md) for more.
 
+- **[fivetran-account-info](./skills/fivetran-account-info/)**. A quick overview of the connected Fivetran account.
 - **[fivetran-mdls-aws](./skills/fivetran-mdls-aws/)**. Set up a Fivetran Managed Data Lake Service destination on AWS end to end: S3 bucket, IAM role, group, destination, source connection, and Athena verification.
+- **[lakehouse-explorer](./skills/lakehouse-explorer/)**. Explore and query a Managed Data Lake Service lake through its Polaris catalog and Iceberg tables.
+- Warehouse analysis over your Fivetran-synced data: [ad performance](./skills/ad-performance-analysis/), [customer support](./skills/customer-support-analysis/), [marketing automation](./skills/marketing-automation-analysis/), [sales pipeline](./skills/sales-pipeline-analysis/), and [store performance](./skills/store-performance-analysis/).
 
-To use one, copy its directory into `.claude/skills/` in your project, or into `~/.claude/skills/` to make it available everywhere:
+Each skill's `allowed-tools` frontmatter names what it runs. Several need a client with a shell.
+
+The server serves these over the [Skills over MCP extension](https://skills.extensions.modelcontextprotocol.io/specification/beta/skills), so a client that supports it picks them up on connecting and asks you to approve each one. Nothing to install.
+
+Extension support is in beta and not every client has it yet. In one that does not, copy the skill directory in by hand:
 
 ```bash
 mkdir -p .claude/skills
 cp -r skills/fivetran-mdls-aws .claude/skills/
 ```
-
-The layout follows the Agent Skills specification, which is the format the [Skills over MCP extension](https://skills.extensions.modelcontextprotocol.io/specification/beta/skills) serves. Once the Python MCP SDK supports that extension, this server will serve these skills directly to any connected client.
 
 ## Regenerating API Schema Files
 

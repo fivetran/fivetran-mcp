@@ -3,6 +3,7 @@
 fivetran-mcp is a two-stage pipeline: a build-time splitter that converts
 Fivetran's OpenAPI spec into a manifest, and a runtime server that generates
 MCP tools from that manifest and serves them over stdio or streamable-http.
+The same runtime also serves the Agent Skills in `skills/`.
 
 ```
 fivetran-open-api-definition.json  +  endpoint_overrides.json
@@ -42,6 +43,12 @@ fivetran-open-api-definition.json  +  endpoint_overrides.json
   tool generation, request handling, both transport entrypoints.
 - `auth.py` — OAuth 2.1 resource-server plumbing for streamable-http mode.
   Imported only when `FIVETRAN_AUTH_ISSUER` is set.
+- `skills_catalog.py`: the Agent Skills catalog. Walks `skills/`, derives each
+  skill's file manifest, and answers reads by `skill://` URI. No `mcp` import.
+- `skills/`: one directory per skill, each a `SKILL.md` plus its supporting
+  files. Served, not just documentation.
+- `sync_skills.py`, `skills_upstream.json`: vendoring for the skills copied
+  from another repository, and the commit they are pinned at.
 - `split_openapi_by_endpoint.py` — build-time script that turns the full
   OpenAPI spec into `open-api-definitions/`.
 - `endpoint_overrides.json` — flat `operationId → prepend text` map consumed
@@ -52,12 +59,14 @@ fivetran-open-api-definition.json  +  endpoint_overrides.json
   `_service-configs/` per-service connector/destination configs, the
   `endpoints.json` manifest, and `AVAILABLE_ACTIONS.md`.
 - `tests/` — pytest suite covering the grant model, credential resolvers,
-  the error contract, HTTP transport, OAuth, logging, and the splitter.
+  the error contract, HTTP transport, OAuth, logging, the skills catalog and
+  its wire shapes, and the splitter.
 - `.mcp.example.json`, `.codex/config.example.toml` — copy-paste stdio client
   configs the README's Setup section points users at.
 - `Dockerfile` — single-stage image for the streamable-http deployment.
 - `pyproject.toml` — package metadata, dependencies, and the wheel's file
-  list (`server.py`, `auth.py`, `open-api-definitions`).
+  list (`server.py`, `auth.py`, `skills_catalog.py`, `open-api-definitions`,
+  `skills`).
 
 ## Getting started
 
@@ -259,6 +268,97 @@ The tool name is a boundary: `connections_read(name="delete_connection")`
 returns an `ENDPOINT_TOOL_MISMATCH` error instead of executing. Without this
 check the tool namespace would be decorative.
 
+### Skills
+
+`skills/` holds Agent Skills, served over the
+[Skills over MCP extension](https://skills.extensions.modelcontextprotocol.io/specification/beta/skills)
+(`io.modelcontextprotocol/skills`). A client that supports the extension
+discovers them on connecting and offers them to the user, after its own
+approval step.
+
+**The split between `skills_catalog.py` and `server.py` is deliberate.** A
+skill is a directory of files, and everything the extension puts on the wire
+(the entry, the frontmatter, the per-file digest and size) is derived from
+those bytes. That derivation is the same work in any language, so it lives in
+a module with no `mcp` import, and `server.py` holds only the five handlers
+that put its output on the wire. The Fivetran remote MCP server is a separate
+codebase on a different stack; what transfers to it is the `skills/` directory
+and the derivation rules, not this code.
+
+**What the server serves:**
+
+- `skills/list`: every entry, in one page. Each carries its `SKILL.md` URI,
+  all frontmatter fields unchanged, and a manifest naming every file in the
+  skill with its SHA-256 digest and byte size. Not paginated: a handful of
+  skills is far short of anything worth paging, and an entry's manifest may
+  not be split across pages anyway.
+- `skills/get`: one entry by `SKILL.md` URI, same shape.
+- `resources/read`: the file bytes, addressed `skill://<name>/<relative path>`.
+- `resources/list`: the same files as ordinary resources.
+- `resources/directory/read`: a directory's direct children, answered from
+  the manifest rather than the filesystem, so it can never name a file the
+  host has not already approved.
+
+**Some skills are vendored.** `skills_upstream.json` pins an upstream
+repository at a commit and names the directories copied from it;
+`sync_skills.py` is the only thing that should write those. The files are
+committed rather than pulled in through a submodule because the wheel packages
+whatever is in `skills/` at build time, and a build with an uninitialized
+submodule would ship an empty catalog without failing. `sync_skills.py --check`
+compares the served manifests against upstream at the pinned ref, so CI
+notices a stale or hand-edited copy; it is a separate job from the test run
+because it is the one thing here that needs network.
+
+**Why the catalog is built once at import.** Digests are computed from the
+bytes read at startup. A file edited underneath a running server would be
+served with a digest that no longer describes it, and the host would reject
+it on verification. Restarting is the reload.
+
+**Why registration is gated on a non-empty catalog.** `_register_handlers()`
+binds the skills methods and sets `mcp_server.extensions` together, only when
+the catalog holds something. A client that sees the extension declared is
+entitled to call `skills/list`; declaring it and then answering empty is
+worse than not declaring it.
+
+**Discoverability is tied to the protocol revision.** The extension is
+declared in `server/discover`, which exists only in revision `2026-07-28` and
+later. A client that opens with `initialize` negotiates the legacy era, where
+the capability never appears, so a conforming client never calls the skills
+methods there. This is why the SDK floor is `mcp>=2.3`: the 1.x line tops out
+at `2025-11-25`.
+
+**Integrity is the contract.** The host verifies each file's size and digest
+against the manifest before use, and binds the user's approval to that exact
+set of URIs and digests. Changing any file revokes that approval. So the
+catalog's job is to publish a manifest that describes exactly what
+`resources/read` will return, and `tests/test_skills_serving.py` asserts that
+over the real wire rather than through the handlers.
+
+**Porting it.** Another server serving the same `skills/` directory has to
+agree on the derived values byte for byte, or a client that has approved a
+skill from one will reject it from the other. The rules:
+
+- URIs are `skill://<frontmatter name>/<path relative to the skill directory>`,
+  POSIX separators, no trailing slash on directories.
+- The skill directory's final path segment equals the frontmatter `name`.
+- Digests are `sha256:<lowercase hex>` over the raw file bytes, and `size` is
+  the raw byte count. Neither is computed over decoded text.
+- Manifests are sorted by URI. Order is part of what approval binds to.
+- Frontmatter is published exactly as parsed, every field, nothing normalized,
+  dropped, or reordered. A host compares it field by field with the file.
+- Files whose relative path has any dot-prefixed segment are excluded, so a
+  stray `.env` in a skill directory is never served.
+- A directory with no `SKILL.md` is not a skill and is skipped, which is what
+  lets `skills/README.md` live alongside them.
+- Unknown skill, file, or directory URIs return JSON-RPC `-32602`.
+- List and get results carry `resultType`, `ttlMs`, and `cacheScope`.
+
+**Skill content is untrusted input,** per the extension's own threat model: it
+is instructional text delivered to a model, so it is a prompt-injection
+surface the host tags with its originating server. Nothing in a skill
+directory should carry a secret, since every file is served to any client that
+can reach the server and the manifest lists them all by name and size.
+
 ### Credentials
 
 Fivetran credentials are resolved per tool invocation by a pluggable resolver.
@@ -450,14 +550,19 @@ Everything else — Fivetran 5xx responses (`do_call` re-raises rather than
 shaping them), transport-level failures (connection errors, timeouts), and
 the two `do_get_schema` validation `ValueError`s that aren't in the list
 above (bad `service` argument combination; unknown service name) — is not
-shaped. It propagates out of `call_tool` uncaught, and the MCP SDK's own
-`@mcp_server.call_tool()` decorator turns it into a genuine
-`CallToolResult(isError=True, ...)`. This is a deliberate split: shaped
+shaped. `call_tool`'s own catch-all turns it into a genuine
+`CallToolResult(isError=True, ...)` carrying the exception text. This is a deliberate split: shaped
 `isError=False` results are for outcomes an agent should read and act on
 programmatically; `isError=True` is for failures — the client shouldn't
 try to parse the text as structured data.
 
 ### Outbound HTTP client
+
+Note there are two HTTP client libraries in the environment. The `mcp` 2.x SDK
+depends on `httpx2` and uses it for its own client side; everything below is
+`httpx`, which this package depends on directly and which the error contract's
+`httpx.HTTPStatusError` handling is written against. Outbound calls to Fivetran
+stay on `httpx`.
 
 `_fivetran_request` shares one module-level `httpx.AsyncClient` across all
 calls rather than opening one per request:

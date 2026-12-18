@@ -1,6 +1,7 @@
 ---
 name: fivetran-mdls-aws
 description: Set up a Fivetran Managed Data Lake Service (MDLS) destination on AWS end to end — S3 bucket, IAM role, Fivetran group/destination/connection, sync, and Athena verification. Use when asked to set up MDLS, a Fivetran data lake destination, an Iceberg lake on S3 via Fivetran, or to connect a source into a Fivetran-managed S3 lake. AWS only (not Azure/GCP).
+allowed-tools: bash(aws, bash)
 ---
 
 # Fivetran Managed Data Lake Service on AWS

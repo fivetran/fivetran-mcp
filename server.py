@@ -39,12 +39,21 @@ from mcp.server.context import ServerRequestContext
 from mcp.server.stdio import stdio_server
 from mcp.server.streamable_http_manager import StreamableHTTPSessionManager
 from mcp.server.transport_security import TransportSecuritySettings
+from mcp.shared.exceptions import MCPError
 from mcp.types import (
+    INVALID_PARAMS,
+    BlobResourceContents,
     CallToolRequestParams,
     CallToolResult,
+    ListResourcesResult,
     ListToolsResult,
     PaginatedRequestParams,
+    ReadResourceRequestParams,
+    ReadResourceResult,
+    RequestParams,
+    Resource,
     TextContent,
+    TextResourceContents,
     Tool,
     ToolAnnotations,
 )
@@ -52,6 +61,8 @@ from starlette.applications import Starlette
 from starlette.requests import Request
 from starlette.responses import JSONResponse
 from starlette.routing import Mount, Route
+
+import skills_catalog
 
 load_dotenv()
 
@@ -1000,13 +1011,144 @@ async def call_tool(
         ))
 
 
+# ---------------------------------------------------------------------------
+# Skills
+# ---------------------------------------------------------------------------
+
+# The extension identifier declared in `server/discover` capabilities. Clients
+# issue skills/* only after seeing it, so declaring it is what turns the
+# handlers below from dead code into a served catalog.
+SKILLS_EXTENSION = "io.modelcontextprotocol/skills"
+
+# Freshness advertised on every skills/* and skill resources/read result. The
+# catalog is built once from files baked into the image and is identical for
+# every caller, so it is cacheable and shareable.
+_SKILL_TTL_MS = 300_000
+_SKILL_CACHE_SCOPE = "public"
+
+SKILLS_CATALOG = skills_catalog.load_catalog(SERVER_DIR / "skills")
+
+
+class GetSkillParams(RequestParams):
+    uri: str
+
+
+def _unknown_uri(uri: str) -> MCPError:
+    """The error the specification assigns to an unknown skill, file, or directory."""
+    return MCPError(INVALID_PARAMS, f"Unknown skill URI: {uri}")
+
+
+def _cache_fields() -> dict[str, Any]:
+    return {
+        "resultType": "complete",
+        "ttlMs": _SKILL_TTL_MS,
+        "cacheScope": _SKILL_CACHE_SCOPE,
+    }
+
+
+async def list_skills(
+    ctx: ServerRequestContext, params: PaginatedRequestParams | None
+) -> dict[str, Any]:
+    """Every skill, with frontmatter and a complete file manifest.
+
+    Returned in one page: a handful of skills is far short of anything worth
+    paginating, and each entry has to stay whole anyway since a manifest may
+    not be split across pages.
+    """
+    return {"skills": SKILLS_CATALOG.list_wire(), **_cache_fields()}
+
+
+async def get_skill(ctx: ServerRequestContext, params: GetSkillParams) -> dict[str, Any]:
+    """One skill by its SKILL.md URI, in the same shape listing returns."""
+    entry = SKILLS_CATALOG.get(params.uri)
+    if entry is None:
+        raise _unknown_uri(params.uri)
+    return {"skill": entry.to_wire(), **_cache_fields()}
+
+
+async def list_resources(
+    ctx: ServerRequestContext, params: PaginatedRequestParams | None
+) -> ListResourcesResult:
+    """The skill files, as ordinary resources.
+
+    Skill content travels over `resources/read`, so the files are real
+    resources and listing them keeps the two views consistent.
+    """
+    resources = []
+    for entry in SKILLS_CATALOG.entries:
+        for resource in entry.resources:
+            block = SKILLS_CATALOG.read(resource.uri)
+            resources.append(Resource(
+                uri=resource.uri,
+                name=resource.uri.rsplit("/", 1)[-1],
+                description=f"{entry.name} skill file",
+                mime_type=block["mimeType"] if block else None,
+                size=resource.size,
+            ))
+    return ListResourcesResult(resources=resources)
+
+
+async def read_resource(
+    ctx: ServerRequestContext, params: ReadResourceRequestParams
+) -> ReadResourceResult:
+    """Serve one skill file's bytes.
+
+    The host verifies what comes back against the digest and size it already
+    holds from the manifest, so this must return the file unmodified.
+    """
+    uri = str(params.uri)
+    block = SKILLS_CATALOG.read(uri)
+    if block is None:
+        raise _unknown_uri(uri)
+    if "text" in block:
+        contents = TextResourceContents(
+            uri=uri, mime_type=block["mimeType"], text=block["text"]
+        )
+    else:
+        contents = BlobResourceContents(
+            uri=uri, mime_type=block["mimeType"], blob=block["blob"]
+        )
+    return ReadResourceResult(
+        contents=[contents], ttl_ms=_SKILL_TTL_MS, cache_scope=_SKILL_CACHE_SCOPE
+    )
+
+
+async def read_directory(
+    ctx: ServerRequestContext, params: ReadResourceRequestParams
+) -> dict[str, Any]:
+    """Direct children of a directory inside a skill."""
+    uri = str(params.uri)
+    children = SKILLS_CATALOG.read_directory(uri)
+    if children is None:
+        raise _unknown_uri(uri)
+    return {"resources": children, **_cache_fields()}
+
+
 def _register_handlers() -> None:
     """Bind every served method on the low-level server.
 
-    Registration is what drives the advertised capabilities.
+    Registration is what drives the advertised capabilities, so the skills
+    methods and the extension declaration are gated together on the catalog
+    actually holding something: a deployment with no skills should not claim
+    the extension and then answer every listing empty.
     """
     mcp_server.add_request_handler("tools/list", PaginatedRequestParams, list_tools)
     mcp_server.add_request_handler("tools/call", CallToolRequestParams, call_tool)
+
+    if not SKILLS_CATALOG:
+        return
+
+    mcp_server.add_request_handler("resources/list", PaginatedRequestParams, list_resources)
+    mcp_server.add_request_handler("resources/read", ReadResourceRequestParams, read_resource)
+    mcp_server.add_request_handler("skills/list", PaginatedRequestParams, list_skills)
+    mcp_server.add_request_handler("skills/get", GetSkillParams, get_skill)
+    mcp_server.add_request_handler(
+        "resources/directory/read", ReadResourceRequestParams, read_directory
+    )
+    mcp_server.extensions[SKILLS_EXTENSION] = {"directoryRead": True}
+
+    for warning in SKILLS_CATALOG.validate():
+        print(f"Warning: {warning}", file=sys.stderr)
 
 
 _register_handlers()
