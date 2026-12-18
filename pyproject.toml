@@ -11,6 +11,7 @@ dependencies = [
     "mcp>=2.3.0,<3",
     "httpx>=0.28.0",
     "python-dotenv>=1.0.0",
+    "pyyaml>=6.0",
     "starlette>=0.47.0",
     "uvicorn>=0.31.0",
 ]
@@ -25,4 +26,4 @@ dev = [
 fivetran-mcp = "server:main"
 
 [tool.hatch.build.targets.wheel]
-only-include = ["server.py", "auth.py", "open-api-definitions", "skills"]
+only-include = ["server.py", "auth.py", "skills_catalog.py", "open-api-definitions", "skills"]
