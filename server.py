@@ -35,10 +35,19 @@ except PackageNotFoundError:
 
 from dotenv import load_dotenv
 from mcp.server import Server
+from mcp.server.context import ServerRequestContext
 from mcp.server.stdio import stdio_server
 from mcp.server.streamable_http_manager import StreamableHTTPSessionManager
 from mcp.server.transport_security import TransportSecuritySettings
-from mcp.types import Tool, TextContent, ToolAnnotations
+from mcp.types import (
+    CallToolRequestParams,
+    CallToolResult,
+    ListToolsResult,
+    PaginatedRequestParams,
+    TextContent,
+    Tool,
+    ToolAnnotations,
+)
 from starlette.applications import Starlette
 from starlette.requests import Request
 from starlette.responses import JSONResponse
@@ -81,6 +90,14 @@ class UpstreamTimeout(httpx.TimeoutException):
     """
 
 
+# The in-flight request's context, set by every request handler before it does
+# any work. Handlers receive it as an argument, but the credential resolvers and
+# the call logger run far below them and take no arguments, so they read it
+# here rather than threading it through every call site.
+_request_ctx: contextvars.ContextVar[ServerRequestContext | None] = contextvars.ContextVar(
+    "_request_ctx", default=None
+)
+
 _credentials_resolver: CredentialsResolver | None = None
 
 
@@ -116,10 +133,10 @@ def env_resolver() -> CredentialsResolver:
 
 async def _forward_authorization_header() -> Credentials:
     """Return the incoming HTTP Authorization header unchanged."""
-    try:
-        request = mcp_server.request_context.request
-    except LookupError as e:
-        raise CredentialsError("No request context available (running under stdio?)") from e
+    ctx = _request_ctx.get()
+    if ctx is None:
+        raise CredentialsError("No request context available (running under stdio?)")
+    request = ctx.request
     if request is None:
         raise CredentialsError("Transport did not attach an HTTP request to the context")
     auth = request.headers.get("Authorization", "")
@@ -134,16 +151,16 @@ def _raw_client_identifier() -> str | None:
     HTTP: the User-Agent header (stateless sessions never receive clientInfo).
     stdio: the session's clientInfo.name.
     """
-    try:
-        if MODE == "streamable-http":
-            request = mcp_server.request_context.request
-            if request is None:
-                return None
-            return request.headers.get("User-Agent") or None
-        client_params = mcp_server.request_context.session.client_params
-        return client_params.clientInfo.name if client_params else None
-    except LookupError:
+    ctx = _request_ctx.get()
+    if ctx is None:
         return None
+    if MODE == "streamable-http":
+        request = ctx.request
+        if request is None:
+            return None
+        return request.headers.get("User-Agent") or None
+    client_params = ctx.session.client_params
+    return client_params.clientInfo.name if client_params else None
 
 
 def _resolve_client_name() -> str:
@@ -710,9 +727,9 @@ async def do_call(
 # ---------------------------------------------------------------------------
 
 _TOOL_ANNOTATIONS: dict[str, ToolAnnotations] = {
-    "read":   ToolAnnotations(readOnlyHint=True,  destructiveHint=False, openWorldHint=False),
-    "write":  ToolAnnotations(readOnlyHint=False, destructiveHint=False, openWorldHint=False),
-    "delete": ToolAnnotations(readOnlyHint=False, destructiveHint=True,  openWorldHint=False),
+    "read":   ToolAnnotations(read_only_hint=True,  destructive_hint=False, open_world_hint=False),
+    "write":  ToolAnnotations(read_only_hint=False, destructive_hint=False, open_world_hint=False),
+    "delete": ToolAnnotations(read_only_hint=False, destructive_hint=True,  open_world_hint=False),
 }
 
 _TOOLS = [
@@ -744,7 +761,7 @@ _TOOLS = [
                 },
             },
         },
-        annotations=ToolAnnotations(readOnlyHint=True, destructiveHint=False, openWorldHint=False),
+        annotations=ToolAnnotations(read_only_hint=True, destructive_hint=False, open_world_hint=False),
     ),
     Tool(
         name="get_schema",
@@ -768,7 +785,7 @@ _TOOLS = [
             },
             "required": ["name"],
         },
-        annotations=ToolAnnotations(readOnlyHint=True, destructiveHint=False, openWorldHint=False),
+        annotations=ToolAnnotations(read_only_hint=True, destructive_hint=False, open_world_hint=False),
     ),
 ]
 
@@ -888,9 +905,10 @@ _SERVER_INSTRUCTIONS = (
 mcp_server = Server("fivetran", instructions=_SERVER_INSTRUCTIONS)
 
 
-@mcp_server.list_tools()
-async def list_tools() -> list[Tool]:
-    return _TOOLS
+async def list_tools(
+    ctx: ServerRequestContext, params: PaginatedRequestParams | None
+) -> ListToolsResult:
+    return ListToolsResult(tools=_TOOLS)
 
 
 def _build_call_record(
@@ -920,11 +938,22 @@ def _record_tool_call(record: dict[str, Any]) -> None:
     print(json.dumps(record), file=stream)
 
 
-@mcp_server.call_tool()
-async def call_tool(name: str, arguments: dict[str, Any]) -> list[TextContent]:
+def _tool_result(payload: dict[str, Any]) -> CallToolResult:
+    """Wrap a shaped payload as a non-error tool result."""
+    return CallToolResult(
+        content=[TextContent(type="text", text=json.dumps(payload, indent=2))]
+    )
+
+
+async def call_tool(
+    ctx: ServerRequestContext, params: CallToolRequestParams
+) -> CallToolResult:
+    name = params.name
+    arguments = params.arguments or {}
     request_id = uuid.uuid4().hex
     start = time.monotonic()
     _upstream_status.set(None)
+    ctx_token = _request_ctx.set(ctx)
     try:
         if name == "list_endpoints":
             result = do_list_endpoints(
@@ -949,14 +978,19 @@ async def call_tool(name: str, arguments: dict[str, Any]) -> list[TextContent]:
             )
         else:
             result = {"error": "UNKNOWN_TOOL", "message": f"Unknown tool: {name!r}"}
-        return [TextContent(type="text", text=json.dumps(result, indent=2))]
+        return _tool_result(result)
 
     except CredentialsError as e:
-        return [TextContent(
-            type="text",
-            text=json.dumps({"error": "CREDENTIALS_MISSING", "message": str(e)}, indent=2),
-        )]
+        return _tool_result({"error": "CREDENTIALS_MISSING", "message": str(e)})
+    except Exception as e:
+        # Everything the error contract does not shape stays a genuine failure.
+        # Shaped `isError=False` results are for outcomes an agent should parse;
+        # this is not one, so the client should not try.
+        return CallToolResult(
+            content=[TextContent(type="text", text=str(e))], is_error=True
+        )
     finally:
+        _request_ctx.reset(ctx_token)
         _record_tool_call(_build_call_record(
             request_id=request_id,
             tool=name,
@@ -964,6 +998,18 @@ async def call_tool(name: str, arguments: dict[str, Any]) -> list[TextContent]:
             upstream_status=_upstream_status.get(),
             latency_ms=round((time.monotonic() - start) * 1000, 1),
         ))
+
+
+def _register_handlers() -> None:
+    """Bind every served method on the low-level server.
+
+    Registration is what drives the advertised capabilities.
+    """
+    mcp_server.add_request_handler("tools/list", PaginatedRequestParams, list_tools)
+    mcp_server.add_request_handler("tools/call", CallToolRequestParams, call_tool)
+
+
+_register_handlers()
 
 
 # ---------------------------------------------------------------------------

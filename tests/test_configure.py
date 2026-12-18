@@ -124,7 +124,7 @@ def test_delete_tool_description_carries_warning_text():
 
 
 def test_tool_annotation_hints_match_action():
-    # destructiveHint defaults to true when omitted, so every tier sets it explicitly.
+    # destructive_hint defaults to true when omitted, so every tier sets it explicitly.
     configure(SCOPE_TIERS["read/write/delete"], set())
 
     expected = {
@@ -140,9 +140,9 @@ def test_tool_annotation_hints_match_action():
             else server.TOOLS_BY_NAME[tool.name][1]
         )
         read_only, destructive = expected[action]
-        assert tool.annotations.readOnlyHint is read_only, tool.name
-        assert tool.annotations.destructiveHint is destructive, tool.name
-        assert tool.annotations.openWorldHint is False, tool.name
+        assert tool.annotations.read_only_hint is read_only, tool.name
+        assert tool.annotations.destructive_hint is destructive, tool.name
+        assert tool.annotations.open_world_hint is False, tool.name
         seen.add(action)
 
     assert seen == set(expected)

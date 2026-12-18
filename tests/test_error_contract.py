@@ -3,7 +3,7 @@
 do_call/do_get_schema return shaped {"error": CODE, ..., "message": ...}
 dicts for caller-correctable failures instead of raising; call_tool shapes
 UNKNOWN_TOOL/CREDENTIALS_MISSING the same way. Upstream 5xx and transport
-errors still raise — the SDK's own @mcp_server.call_tool() decorator turns
+errors still surface as isError results — call_tool turns
 an uncaught exception into a proper isError=True result, so letting them
 propagate is not letting them go unhandled.
 
@@ -14,6 +14,7 @@ import httpx
 import pytest
 
 import server
+from conftest import invoke_tool
 from server import (
     SCOPE_TIERS,
     Credentials,
@@ -203,10 +204,10 @@ def test_do_get_schema_unknown_endpoint():
 
 @pytest.mark.asyncio
 async def test_call_tool_unknown_tool_name():
-    result = await call_tool("not_a_real_tool", {})
-    assert len(result) == 1
+    result = await invoke_tool("not_a_real_tool", {})
+    assert len(result.content) == 1
     import json
-    body = json.loads(result[0].text)
+    body = json.loads(result.content[0].text)
     assert body == {"error": "UNKNOWN_TOOL", "message": "Unknown tool: 'not_a_real_tool'"}
 
 
@@ -220,15 +221,15 @@ async def test_call_tool_credentials_missing(monkeypatch):
     set_credentials_resolver(_raise_creds_error)
 
     tool_name = next(n for n, pair in server.TOOLS_BY_NAME.items() if pair == ("connections", "write"))
-    result = await call_tool(tool_name, {"name": "sync_connection", "path_params": {"connectionId": "x"}})
+    result = await invoke_tool(tool_name, {"name": "sync_connection", "path_params": {"connectionId": "x"}})
 
     import json
-    body = json.loads(result[0].text)
+    body = json.loads(result.content[0].text)
     assert body == {"error": "CREDENTIALS_MISSING", "message": "no key configured"}
 
 
 @pytest.mark.asyncio
-async def test_call_tool_5xx_propagates_end_to_end(monkeypatch):
+async def test_call_tool_5xx_surfaces_as_an_error_result(monkeypatch):
     _grant_write()
 
     async def _resolver():
@@ -241,5 +242,10 @@ async def test_call_tool_5xx_propagates_end_to_end(monkeypatch):
     _install_fake_client(monkeypatch, resp)
 
     tool_name = next(n for n, pair in server.TOOLS_BY_NAME.items() if pair == ("connections", "write"))
-    with pytest.raises(httpx.HTTPStatusError):
-        await call_tool(tool_name, {"name": "sync_connection", "path_params": {"connectionId": "x"}})
+    result = await invoke_tool(
+        tool_name, {"name": "sync_connection", "path_params": {"connectionId": "x"}}
+    )
+
+    # Not a shaped payload: an agent should read isError, not parse the text.
+    assert result.is_error
+    assert "500" in result.content[0].text

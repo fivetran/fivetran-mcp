@@ -3,13 +3,16 @@
 Drives the real Starlette app + StreamableHTTPSessionManager stack end-to-end
 over an in-process ASGI transport, using the SDK's own client-side
 streamable_http_client + ClientSession rather than hand-rolled JSON-RPC frames
-or mocks. httpx.ASGITransport only handles the "http" scope, not lifespan, so
-each test enters `app.router.lifespan_context(app)` directly to start/stop
-the StreamableHTTPSessionManager and the shared outbound HTTP client.
+or mocks. ASGITransport only handles the "http" scope, not lifespan, so each
+test enters `app.router.lifespan_context(app)` directly to start/stop the
+StreamableHTTPSessionManager and the shared outbound HTTP client.
+
+The client side here is httpx2, which the MCP SDK takes its client from;
+server.py's own outbound calls to Fivetran stay on httpx.
 """
 import contextlib
 
-import httpx
+import httpx2
 import pytest
 from mcp import types
 from mcp.client.session import ClientSession
@@ -39,13 +42,9 @@ async def _running_app(headers: dict[str, str] | None = None):
     """Build the HTTP app, run its lifespan, and yield a connected ClientSession."""
     app = server.build_http_app()
     async with app.router.lifespan_context(app):
-        transport = httpx.ASGITransport(app=app)
-        async with httpx.AsyncClient(transport=transport, headers=headers) as http_client:
-            async with streamable_http_client(MCP_URL, http_client=http_client) as (
-                read,
-                write,
-                _get_session_id,
-            ):
+        transport = httpx2.ASGITransport(app=app)
+        async with httpx2.AsyncClient(transport=transport, headers=headers) as http_client:
+            async with streamable_http_client(MCP_URL, http_client=http_client) as (read, write):
                 async with ClientSession(read, write) as session:
                     await session.initialize()
                     yield session
@@ -126,15 +125,28 @@ async def test_request_context_request_populated_under_http(monkeypatch):
 async def test_disallowed_origin_rejected_with_configured_origins(monkeypatch):
     # allowed_hosts must also be configured, or the Host header ("testserver",
     # from the test URL) fails validation first (421) instead of Origin (403).
+    #
+    # Asserted with a direct POST rather than through ClientSession: the client
+    # reports any error response as a generic MCPError, which would pass just
+    # as well if the request had failed for some unrelated reason.
     monkeypatch.setenv("MCP_ALLOWED_ORIGINS", "https://allowed.example")
     monkeypatch.setenv("MCP_ALLOWED_HOSTS", "testserver")
-    with pytest.raises(BaseException) as exc_info:
-        async with _running_app(headers={"Origin": "https://evil.example"}) as session:
-            await session.list_tools()
+    app = server.build_http_app()
+    async with app.router.lifespan_context(app):
+        transport = httpx2.ASGITransport(app=app)
+        # Mount("/mcp") redirects to "/mcp/" before the security layer runs.
+        async with httpx2.AsyncClient(transport=transport, follow_redirects=True) as client:
+            response = await client.post(
+                MCP_URL,
+                headers={
+                    "Origin": "https://evil.example",
+                    "Content-Type": "application/json",
+                    "Accept": "application/json, text/event-stream",
+                },
+                json={"jsonrpc": "2.0", "id": 1, "method": "tools/list", "params": {}},
+            )
 
-    status_error = _find_exception(exc_info.value, httpx.HTTPStatusError)
-    assert status_error is not None
-    assert status_error.response.status_code == 403
+    assert response.status_code == 403
 
 
 @pytest.mark.asyncio

@@ -9,6 +9,7 @@ the outbound Fivetran call, exactly once.
 import asyncio
 
 import httpx
+import httpx2
 import pytest
 from mcp.client.session import ClientSession
 from mcp.client.streamable_http import streamable_http_client
@@ -82,9 +83,11 @@ async def test_concurrent_stateless_http_sessions_keep_credentials_isolated(monk
 
     async def _run_session(i):
         token = f"Bearer token-{i}"
-        transport = httpx.ASGITransport(app=app)
-        async with httpx.AsyncClient(transport=transport, headers={"Authorization": token}) as http_client:
-            async with streamable_http_client(MCP_URL, http_client=http_client) as (read, write, _sid):
+        transport = httpx2.ASGITransport(app=app)
+        async with httpx2.AsyncClient(
+            transport=transport, headers={"Authorization": token}
+        ) as http_client:
+            async with streamable_http_client(MCP_URL, http_client=http_client) as (read, write):
                 async with ClientSession(read, write) as session:
                     await session.initialize()
                     await session.call_tool(read_tool, {"name": endpoint})
