@@ -1,0 +1,14 @@
+{
+  "repository": "https://github.com/fivetran/skills.git",
+  "ref": "402f0cdba811fff824c2175d24848ab63485b8d3",
+  "source_path": "skills",
+  "skills": [
+    "ad-performance-analysis",
+    "customer-support-analysis",
+    "fivetran-account-info",
+    "lakehouse-explorer",
+    "marketing-automation-analysis",
+    "sales-pipeline-analysis",
+    "store-performance-analysis"
+  ]
+}
