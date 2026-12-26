@@ -12,7 +12,7 @@
         },
         "data_access_method": {
           "title": "",
-          "type": "object",
+          "type": "string",
           "description": "The source data access method. Supported values:<br>`ACCOUNT_KEY`- Data access method that uses account keys to authenticate to the source database. It comes in both read-write and read-only variants.<br>`RESOURCE_TOKEN`- Fine-grained permission model based on native Azure Cosmos DB users and permissions.<br> Learn more in our [Azure Cosmos DB Data Access Methods documentation](/docs/connectors/databases/cosmos#dataaccessmethods).",
           "enum": [
             "ACCOUNT_KEY",
@@ -27,7 +27,7 @@
         },
         "sync_pack_mode": {
           "title": "",
-          "type": "object",
+          "type": "string",
           "description": "The packing mode type. Supported values:<br>`STANDARD_UNPACKED_MODE`- Unpacks _one_ layer of nested fields and infers types.<br>`PACKED_MODE`- Delivers packed data as a single destination column value.<br>Learn more in our [Azure Cosmos DB pack modes documentation](/docs/connectors/databases/cosmos#packmodes).",
           "enum": [
             "STANDARD_UNPACKED_MODE",

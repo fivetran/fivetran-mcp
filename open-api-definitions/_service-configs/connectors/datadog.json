@@ -16,7 +16,7 @@
           "description": "Your Datadog application key."
         },
         "base_url": {
-          "type": "object",
+          "type": "string",
           "description": "Your Datadog base url.",
           "enum": [
             "",

@@ -18,7 +18,7 @@
         },
         "auth_type": {
           "title": "",
-          "type": "object",
+          "type": "string",
           "description": "Type of authentication being used by connector",
           "enum": [
             "STANDARD",
@@ -48,7 +48,7 @@
         },
         "directory_sync_mode": {
           "title": "",
-          "type": "object",
+          "type": "string",
           "description": "Sync mode to be used for fetching select directories. The Allowed Values are ALL and CUSTOM. If CUSTOM add the directories to be synced in the `directories` field.",
           "enum": [
             "ALL",

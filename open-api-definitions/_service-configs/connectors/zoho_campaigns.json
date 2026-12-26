@@ -16,7 +16,7 @@
           "format": "password"
         },
         "region": {
-          "type": "object",
+          "type": "string",
           "description": "Your Zoho Campaigns application host region.",
           "enum": [
             "com",

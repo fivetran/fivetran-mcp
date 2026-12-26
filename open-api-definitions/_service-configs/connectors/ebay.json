@@ -21,7 +21,7 @@
           "description": "Your eBay scopes."
         },
         "subdomain": {
-          "type": "object",
+          "type": "string",
           "description": "Your eBay environment.",
           "enum": [
             "ebay",

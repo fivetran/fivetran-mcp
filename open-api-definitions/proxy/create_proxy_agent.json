@@ -35,6 +35,7 @@
               "AWS_AP_NORTHEAST_2",
               "AWS_AP_SOUTHEAST_1",
               "AWS_AP_SOUTHEAST_2",
+              "AWS_AP_SOUTHEAST_3",
               "AWS_EU_CENTRAL_1",
               "AWS_EU_NORTH_1",
               "AWS_EU_WEST_1",
@@ -42,6 +43,7 @@
               "AWS_EU_WEST_3",
               "AWS_AP_SOUTH_1",
               "AWS_CA_CENTRAL_1",
+              "AWS_SA_EAST_1",
               "AWS_US_GOV_WEST_1",
               "AZURE_EASTUS2",
               "AZURE_AUSTRALIAEAST",
@@ -87,9 +89,7 @@
               "agent_id",
               "auth_token",
               "client_cert",
-              "client_private_key",
-              "orchestrator_host",
-              "orchestrator_port"
+              "client_private_key"
             ],
             "type": "object",
             "properties": {
@@ -109,13 +109,22 @@
                 "type": "string",
                 "description": "Client private key."
               },
+              "gateway_host": {
+                "type": "string",
+                "description": "The hostname that the Proxy Agent uses to connect to the Fivetran Platform Gateway. This field appears in the response only when regenerating secrets for an agent running version 1.2.11 or later."
+              },
+              "gateway_port": {
+                "type": "integer",
+                "description": "The port that the Proxy Agent uses to connect to the Fivetran Platform Gateway. This field appears in the response only when regenerating secrets for an agent running version 1.2.11 or later.",
+                "format": "int32"
+              },
               "orchestrator_host": {
                 "type": "string",
-                "description": "The hostname that the Proxy Agent uses to connect to the Fivetran orchestrator."
+                "description": "Deprecated. Use `gateway_host` for agents running version 1.2.11 or later. The hostname that the Proxy Agent uses to connect to the Fivetran Platform Gateway. This field appears in the response instead of `gateway_host` when creating an agent, or when regenerating secrets for an agent running a version earlier than 1.2.11 or whose version is unknown."
               },
               "orchestrator_port": {
                 "type": "integer",
-                "description": "The port that the Proxy Agent uses to connect to the Fivetran orchestrator.",
+                "description": "Deprecated. Use `gateway_port` for agents running version 1.2.11 or later. The port that the Proxy Agent uses to connect to the Fivetran Platform Gateway. This field appears in the response instead of `gateway_port` when creating an agent, or when regenerating secrets for an agent running a version earlier than 1.2.11 or whose version is unknown.",
                 "format": "int32"
               }
             }

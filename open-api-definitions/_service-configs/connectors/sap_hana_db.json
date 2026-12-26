@@ -7,17 +7,17 @@
         "always_encrypted": {
           "title": "",
           "type": "boolean",
-          "description": ""
+          "description": "Whether TLS encryption is required for the connection to the SAP HANA database. Used when `sap_hana_connection_mode` is `DIRECT`. Without Hybrid Deployment, it must be `true` when `connection_type` is `Directly`. With Hybrid Deployment, it is optional for every connection type. Default value: `false`."
         },
         "client": {
-          "title": "",
+          "title": "Client",
           "type": "string",
-          "description": ""
+          "description": "The three-digit SAP client number, between 000 and 999. Required when `sap_hana_connection_mode` is `NETWEAVER`."
         },
         "connection_type": {
           "title": "",
-          "type": "object",
-          "description": "",
+          "type": "string",
+          "description": "Possible values: `Directly`, `PrivateLink`, `SshTunnel`, `ProxyAgent`. `SshTunnel` is used if this parameter is omitted and any of these parameters is provided: `tunnel_host`, `tunnel_port`, or `tunnel_user`. If the parameter is omitted and none of those tunnel parameters are specified, `Directly` is used. Without Hybrid Deployment, `Directly` requires `snc_mode` to be `SncCertificate` or `SncUserPass` in `NETWEAVER` mode, and `always_encrypted` to be `true` in `DIRECT` mode.",
           "enum": [
             "PrivateLink",
             "SshTunnel",
@@ -25,62 +25,51 @@
           ]
         },
         "convert_dats_type_to_date": {
-          "title": "",
+          "title": "Convert DATS Type to Date",
           "type": "boolean",
-          "description": ""
-        },
-        "database": {
-          "title": "",
-          "type": "string",
-          "description": ""
+          "description": "(Immutable) Whether SAP DATS columns are synced as LOCALDATE instead of STRING. For primary key columns, the original column stays a STRING and an additional column with the `_DATE` suffix holds the converted value. Default value: `true`. It cannot be changed after the connection is created."
         },
         "group": {
           "title": "Logon Group",
           "type": "string",
-          "description": "SAP Logon Group name for load balancing"
+          "description": "The name of the SAP logon group. Required when `use_message_server` is `true`."
         },
         "hana_db_port": {
           "title": "HANA DB Port",
           "type": "integer",
-          "description": "Port number of the SAP HANA database",
+          "description": "The port number of the SAP HANA database. Required when `sap_hana_connection_mode` is `DIRECT`.",
           "format": "int32"
         },
         "host": {
           "title": "",
           "type": "string",
-          "description": ""
+          "description": "The host name or IP address of the SAP application server in `NETWEAVER` mode, or of the SAP HANA database in `DIRECT` mode."
         },
         "ms_host": {
           "title": "Message Server Host",
           "type": "string",
-          "description": "SAP Message Server host name"
+          "description": "The host name or IP address of the SAP Message Server. Required when `use_message_server` is `true`."
         },
         "ms_serv": {
           "title": "Message Server Port",
           "type": "string",
-          "description": "SAP Message Server service port number"
+          "description": "The service port of the SAP Message Server, usually `3600` plus the system number (for example, `3601` for `sysnr=01`). Required when `use_message_server` is `true`."
         },
         "password": {
           "title": "",
           "type": "string",
-          "description": "",
+          "description": "The user's password. Not required when `snc_mode` is `SncCertificate`.",
           "format": "password"
-        },
-        "port": {
-          "title": "",
-          "type": "integer",
-          "description": "",
-          "format": "int32"
         },
         "r3_name": {
           "title": "System ID",
           "type": "string",
-          "description": "SAP System ID (SID)"
+          "description": "The three-character SAP System ID (SID). Required when `use_message_server` is `true`."
         },
         "sap_hana_connection_mode": {
           "title": "SAP HANA Connection Mode",
-          "type": "object",
-          "description": "Connection mode for SAP HANA database (DIRECT or NETWEAVER)",
+          "type": "string",
+          "description": "(Immutable) The connection mode. Possible values: `NETWEAVER` - Fivetran connects to the SAP application server over RFC; `DIRECT` - Fivetran connects directly to the SAP HANA database. Default value: `NETWEAVER`. It cannot be changed after the connection is created.",
           "enum": [
             "NETWEAVER",
             "DIRECT"
@@ -89,23 +78,23 @@
         "sap_router": {
           "title": "SAP Router",
           "type": "string",
-          "description": "SAP Router connection string (format: /H/hostname/S/port)"
+          "description": "The SAP Router connection string, in the format `/H/<host>/S/<port>`. The default SAP Router port is `3299`. To route through multiple SAP Router nodes, chain the hops in sequence, for example `/H/router1/S/3299/H/router2/S/3299`. Required when `use_sap_router` is `true`."
         },
         "schema_name": {
-          "title": "schemaName",
+          "title": "Schema Name",
           "type": "string",
-          "description": "SAP schema name"
+          "description": "(Immutable) The name of the SAP HANA database schema to replicate. Required when `sap_hana_connection_mode` is `DIRECT`. It cannot be changed after the connection is created."
         },
         "snc_certificate_source": {
-          "title": "",
+          "title": "SAP Source Certificate",
           "type": "string",
-          "description": "",
+          "description": "The X.509 certificate of your SAP system. It can be base64-encoded, with or without the `BEGIN CERTIFICATE` and `END CERTIFICATE` lines, or the binary certificate in hexadecimal format. The value can be a single line or have line breaks. Required when `snc_mode` is `SncCertificate` or `SncUserPass`.",
           "format": "password"
         },
         "snc_mode": {
-          "title": "",
-          "type": "object",
-          "description": "",
+          "title": "SNC Mode",
+          "type": "string",
+          "description": "The Secure Network Communication (SNC) mode. Possible values: `NoSnc` - SNC is not used, in which case `connection_type` cannot be `Directly` unless the destination uses Hybrid Deployment; `SncCertificate` - authenticates with SNC certificate only, so the user and password are not required; `SncUserPass` - authenticates with both SNC certificates and the user and password. Default value: `NoSnc`.",
           "enum": [
             "SncUserPass",
             "NoSnc",
@@ -113,54 +102,63 @@
           ]
         },
         "snc_source_name": {
-          "title": "",
+          "title": "SNC Source Name",
           "type": "string",
-          "description": ""
+          "description": "The SNC name of your SAP system in extended format, including the prefix (for example, `p:`). Required when `snc_mode` is `SncCertificate` or `SncUserPass`."
         },
         "ssh_algorithm": {
           "title": "",
-          "type": "object",
+          "type": "string",
           "description": "SSH Key Type",
           "enum": [
             "RSA",
             "ECDSA"
           ]
         },
-        "sysnr": {
-          "title": "",
+        "sync_mechanism": {
+          "title": "Sync Mechanism",
           "type": "string",
-          "description": ""
+          "description": "(Immutable) The sync mechanism, which determines how Fivetran detects changes, including deletes. Possible values: `Default` - Fivetran creates delete triggers and shadow tables in your SAP system to capture deletes; `NoTrigger` - Fivetran uses a series of queries and doesn't create triggers or shadow tables. Default value: `Default`. It cannot be changed after the connection is created.",
+          "enum": [
+            "Default",
+            "NoTrigger"
+          ]
+        },
+        "sysnr": {
+          "title": "System Number",
+          "type": "string",
+          "description": "The two-digit SAP instance number, between 00 and 99. Required when `sap_hana_connection_mode` is `NETWEAVER`, unless `use_message_server` is `true`."
         },
         "tunnel_host": {
           "title": "",
           "type": "string",
-          "description": "SSH host, specify only to connect via an SSH tunnel (do not use a load balancer)."
+          "description": "SSH host, specify only to connect via an SSH tunnel (do not use a load balancer). Not supported with Hybrid Deployment."
         },
         "tunnel_port": {
           "title": "",
           "type": "integer",
-          "description": "SSH port, specify only to connect via an SSH tunnel.",
+          "description": "SSH port, specify only to connect via an SSH tunnel. Not supported with Hybrid Deployment.",
           "format": "int32"
         },
         "tunnel_user": {
           "title": "",
           "type": "string",
-          "description": "SSH user, specify only to connect via an SSH tunnel."
+          "description": "SSH user, specify only to connect via an SSH tunnel. Not supported with Hybrid Deployment."
         },
         "use_message_server": {
           "title": "Use Message Server",
           "type": "boolean",
-          "description": "Enable connection via SAP Message Server for load balancing"
+          "description": "Whether Fivetran connects through the SAP Message Server, which balances the logon load across the application servers of a logon group. When `true`, `ms_host`, `ms_serv`, `r3_name`, and `group` are used instead of `host` and `sysnr`. Default value: `false`."
         },
         "use_sap_router": {
           "title": "Use SAP Router",
           "type": "boolean",
-          "description": "Enable connection via SAP Router"
+          "description": "Whether Fivetran connects through an SAP Router. Default value: `false`. It is always enabled when `use_message_server` is `true`, unless the destination uses Hybrid Deployment."
         },
         "user": {
           "title": "",
           "type": "string",
-          "description": ""
+          "description": "The user name: the SAP user in `NETWEAVER` mode, or the SAP HANA database user in `DIRECT` mode. Not required when `snc_mode` is `SncCertificate`."
         },
         "schema_prefix": {
           "title": "Destination schema prefix",
@@ -179,12 +177,12 @@
         "password": {
           "title": "",
           "type": "string",
-          "description": ""
+          "description": "ESM key for the user's password"
         },
         "user": {
           "title": "",
           "type": "string",
-          "description": ""
+          "description": "ESM key for the user name: the SAP user in `NETWEAVER` mode, or the SAP HANA database user in `DIRECT` mode"
         }
       },
       "description": "A JSON object mapping configuration field names to their corresponding secret key names in your external secrets manager. Requires `external_secrets_manager_id` to be set."

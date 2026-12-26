@@ -11,7 +11,7 @@
         },
         "connection_type": {
           "title": "",
-          "type": "object",
+          "type": "string",
           "description": "Possible values:`Directly`, `PrivateLink`, `SshTunnel`. `SshTunnel` is used as a value if this parameter is omitted in the request and any of the following parameter's values is specified: `tunnel_host`, `tunnel_port`, `tunnel_user`. Otherwise, `Directly` is used as a value if the parameter is omitted.",
           "enum": [
             "Directly",
@@ -47,6 +47,15 @@
           "description": "The port number.",
           "format": "int32"
         },
+        "redo_log_source": {
+          "title": "",
+          "type": "string",
+          "description": "Default value: `ONLINE_AND_ARCHIVE`. Where Fivetran reads redo logs from. Supported values: - `ONLINE_AND_ARCHIVE` - Fivetran reads online redo logs, and archived redo logs when needed. - `ARCHIVE_FROM_ORACLE` - Fivetran reads only archived redo logs, through the Oracle database. Applies to the Binary Log Reader update method.",
+          "enum": [
+            "ONLINE_AND_ARCHIVE",
+            "ARCHIVE_FROM_ORACLE"
+          ]
+        },
         "tunnel_host": {
           "title": "",
           "type": "string",
@@ -65,7 +74,7 @@
         },
         "update_method": {
           "title": "",
-          "type": "object",
+          "type": "string",
           "description": "The method used to detect new or changed rows. Supported values: - `BINARY_LOG_READER` - Fivetran reads Oracle redo logs to detect modified rows in the source tables. - `TELEPORT` - Fivetran's proprietary replication method that uses compressed snapshots to detect and apply changes. - `XSTREAM_OUT` - Fivetran uses Oracle XStream Out to stream changes from the database.",
           "enum": [
             "BINARY_LOG_READER",

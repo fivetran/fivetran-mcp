@@ -11,7 +11,7 @@
         },
         "auth_type": {
           "title": "",
-          "type": "object",
+          "type": "string",
           "description": "Authentication type. Default value: `PASSWORD`.",
           "enum": [
             "PASSWORD",
@@ -51,7 +51,7 @@
         },
         "connection_type": {
           "title": "",
-          "type": "object",
+          "type": "string",
           "description": "Connection method. Default value: `Directly`.",
           "enum": [
             "Directly",
@@ -104,7 +104,7 @@
         },
         "s3_bucket_auth_type": {
           "title": "",
-          "type": "object",
+          "type": "string",
           "description": "Type of authentication configured for the S3 bucket you want to use to stage your data. Use this parameter only if you are using Hybrid Deployment",
           "enum": [
             "IAM_ROLE",
@@ -113,7 +113,7 @@
         },
         "ssh_algorithm": {
           "title": "",
-          "type": "object",
+          "type": "string",
           "description": "SSH Key Type",
           "enum": [
             "RSA",

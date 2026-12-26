@@ -16,7 +16,7 @@
           "format": "password"
         },
         "region": {
-          "type": "object",
+          "type": "string",
           "description": "Your Appcues region.",
           "enum": [
             "appcues.com",

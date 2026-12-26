@@ -25,7 +25,7 @@
               "minItems": 1,
               "uniqueItems": true,
               "type": "array",
-              "description": "Schema name",
+              "description": "Each property name is a schema name as stored in the connection schema config: the key under `schemas` in the [Retrieve Connection Schema Config](https://fivetran.com/docs/developer-resources/rest-api/api-reference/connection-schema/connection-schema-config) response. Its value is the list of table names to re-sync, as stored under that schema's `tables`. Do not use `name_in_destination`. Names are case-sensitive.",
               "items": {
                 "type": "string"
               }

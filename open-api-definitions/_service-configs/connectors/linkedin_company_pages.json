@@ -6,7 +6,7 @@
       "properties": {
         "social_data_sync_timeframe": {
           "title": "",
-          "type": "object",
+          "type": "string",
           "description": "The social data (UGCPosts, Shares, Comments) sync time frame in months. Default value: `SIX` .",
           "enum": [
             "SIX",

@@ -16,7 +16,7 @@
           "format": "password"
         },
         "environment": {
-          "type": "object",
+          "type": "string",
           "description": "Your Procore account environment.",
           "enum": [
             "sandbox",

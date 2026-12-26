@@ -20,7 +20,7 @@
             "properties": {
               "aggregation_level": {
                 "title": "",
-                "type": "object",
+                "type": "string",
                 "description": "The entity level the report's rows are aggregated at: AD_ACCOUNT, CAMPAIGN, AD_GROUP, or AD.",
                 "enum": [
                   "AD_ACCOUNT",
@@ -45,7 +45,7 @@
                 "description": "Use one segment at most to break the report out by: PRODUCT, COUNTRY, or DEVICE. Not allowed in combination with the hourly time granularity.",
                 "items": {
                   "title": "",
-                  "type": "object",
+                  "type": "string",
                   "description": "",
                   "enum": [
                     "COUNTRY",
@@ -62,7 +62,7 @@
               },
               "time_granularity": {
                 "title": "",
-                "type": "object",
+                "type": "string",
                 "description": "The time granularity for the report's rows: NONE, HOURLY, DAILY, or MONTHLY.",
                 "enum": [
                   "DAILY",

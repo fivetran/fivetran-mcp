@@ -4,6 +4,15 @@
   "method": "GET",
   "parameters": [
     {
+      "name": "name",
+      "in": "query",
+      "required": false,
+      "description": "Filter the list by group name. The value is matched against the `name` field of each group in the response of this endpoint, for example `my_group`. Without `*`, the match is exact. To match part of the name, use `*` for any sequence of characters: for example, `*sales*` returns groups whose `name` value contains `sales`. Matching is case-sensitive.",
+      "schema": {
+        "type": "string"
+      }
+    },
+    {
       "name": "cursor",
       "in": "query",
       "required": false,

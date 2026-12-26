@@ -6,7 +6,7 @@
       "properties": {
         "algorithm": {
           "title": "",
-          "type": "object",
+          "type": "string",
           "description": "HMAC algorithm used for generating the HMAC signature. Supported algorithms  INFER_FROM_HEADER, MD5, SHA_1, SHA_224, SHA_256, SHA_384, SHA_512. Default: SHA_256",
           "enum": [
             "SHA_512",
@@ -25,7 +25,7 @@
         },
         "auth_method": {
           "title": "",
-          "type": "object",
+          "type": "string",
           "description": "The authentication mechanism you want to use",
           "enum": [
             "HMAC",
@@ -47,7 +47,7 @@
         },
         "bucket_service": {
           "title": "",
-          "type": "object",
+          "type": "string",
           "description": "Whether to store the events in Fivetran's container service or your S3 bucket. Default value: `Fivetran`.",
           "enum": [
             "S3",
@@ -74,7 +74,7 @@
         },
         "signature_encoding": {
           "title": "",
-          "type": "object",
+          "type": "string",
           "description": "This is used in HMAC auth method to decode and verify the signature. Supported encodings BASE64 and HEXA_DECIMAL. Default: BASE64",
           "enum": [
             "BASE64",
@@ -83,7 +83,7 @@
         },
         "sync_format": {
           "title": "",
-          "type": "object",
+          "type": "string",
           "description": "The webhooks sync format.  Default value: `Unpacked`. Unpacked messages must be valid JSON.",
           "enum": [
             "Packed",

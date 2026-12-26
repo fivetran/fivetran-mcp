@@ -17,7 +17,7 @@
           "format": "password"
         },
         "plan_type": {
-          "type": "object",
+          "type": "string",
           "description": "Your JustCall Plan Type.",
           "enum": [
             "57",

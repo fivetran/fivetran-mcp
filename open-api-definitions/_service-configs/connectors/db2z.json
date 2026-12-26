@@ -16,7 +16,7 @@
         },
         "authentication_method": {
           "title": "",
-          "type": "object",
+          "type": "string",
           "description": "User authentication method. Supported values:<br>`PASSWORD`- Authenticate with the database server using an RACF user ID and password. If the parameter is omitted, `PASSWORD` is used by default. <br>`LEGACY_PASS_TICKET`- Authenticate with the database server using an RACF user ID and legacy PassTicket. <br>`ENHANCED_PASS_TICKET`- Authenticate with the database server using an RACF user ID and an enhanced PassTicket. Enhanced PassTickets are more secure than legacy PassTickets.",
           "enum": [
             "PASSWORD",
@@ -32,7 +32,7 @@
         },
         "connection_type": {
           "title": "",
-          "type": "object",
+          "type": "string",
           "description": "Possible values: `Directly`, `SshTunnel`. `SshTunnel` is used as a value if this parameter is omitted in the request and any of the following parameter's values is specified: `tunnel_host`, `tunnel_port`, `tunnel_user`. Otherwise, `Directly` is used as a value if the parameter is omitted.",
           "enum": [
             "Directly",
@@ -47,7 +47,7 @@
         },
         "enhanced_pass_ticket_type": {
           "title": "",
-          "type": "object",
+          "type": "string",
           "description": "Determines whether the Enhanced PassTicket is sent in mixed case or uppercase before authentication. Specify only when `authentication_method` is `ENHANCED_PASS_TICKET`. Supported values:<br>`UPPER`- The generated PassTicket consist of uppercase alphanumeric characters.<br>`MIXED`- The generated PassTicket consists of mixed-case alphanumeric characters and may include '-' and '_'.",
           "enum": [
             "UPPER",
@@ -79,7 +79,7 @@
         },
         "ssh_algorithm": {
           "title": "",
-          "type": "object",
+          "type": "string",
           "description": "SSH Key Type",
           "enum": [
             "RSA",

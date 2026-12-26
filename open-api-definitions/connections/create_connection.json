@@ -271,6 +271,7 @@
               "fireflies",
               "firehydrant",
               "fireworks_ai",
+              "five9",
               "fivetran_log",
               "flexport",
               "float",
@@ -580,6 +581,7 @@
               "refiner",
               "reltio",
               "replyio",
+              "resend",
               "resource_management_by_smartsheet",
               "retailnext",
               "retently",
@@ -829,20 +831,20 @@
           },
           "sync_frequency": {
             "type": "integer",
-            "description": "The connection sync frequency in minutes. `null` when the connection's schedule has no single cadence to report, such as a custom cron or multiple-time-of-day schedule. If set together with the `schedule` object, `schedule` takes effect instead; see our [Schedule and Networking Field Overrides](/docs/developer-resources/rest-api/troubleshooting/schedule-and-networking-overrides) documentation.",
+            "description": "The connection sync frequency in minutes. If you also specify a `schedule` object, `schedule` takes precedence. See [Schedule and Networking Field Overrides](/docs/developer-resources/rest-api/troubleshooting/schedule-and-networking-overrides).",
             "format": "int32",
             "enum": [
-              "1",
-              "5",
-              "15",
-              "30",
-              "60",
-              "120",
-              "180",
-              "360",
-              "480",
-              "720",
-              "1440"
+              1,
+              5,
+              15,
+              30,
+              60,
+              120,
+              180,
+              360,
+              480,
+              720,
+              1440
             ]
           },
           "data_delay_sensitivity": {
@@ -946,7 +948,7 @@
                   },
                   "interval": {
                     "type": "integer",
-                    "description": "The sync interval in minutes. Applies when `schedule_type` is `INTERVAL`. To run at a specific time on each configured day, use `schedule_type: TIME_OF_DAY` and `time_of_day` instead; this corresponds to the dashboard's 24-hour (1440-minute) Custom schedule.",
+                    "description": "The sync interval in minutes. Applies when `schedule_type` is `INTERVAL`. In create, copy, and update requests, it must be a positive integer. A response may report `0` for continuous sync when its cadence is less than one minute. To run at a specific time on each configured day, use `schedule_type: TIME_OF_DAY` and `time_of_day` instead; this corresponds to the dashboard's 24-hour (1440-minute) Custom schedule. For more information, see [continuous sync](/docs/core-concepts/syncoverview#continuoussync).",
                     "format": "int32"
                   },
                   "schedule_type": {
@@ -1079,7 +1081,8 @@
                             },
                             "details": {
                               "type": "string",
-                              "description": "Additional context about this condition beyond the message field."
+                              "description": "Additional context about this condition beyond the message field.",
+                              "x-terraform-ignore": "read-only diagnostic details reported by the server"
                             }
                           }
                         }
@@ -1100,7 +1103,8 @@
                             },
                             "details": {
                               "type": "string",
-                              "description": "Additional context about this condition beyond the message field."
+                              "description": "Additional context about this condition beyond the message field.",
+                              "x-terraform-ignore": "read-only diagnostic details reported by the server"
                             }
                           }
                         }
@@ -1111,7 +1115,8 @@
                       },
                       "schema_status": {
                         "type": "string",
-                        "description": "Schema status. Returned only for connectors that support [Universal Column Masking flow](https://fivetran.com/docs/rest-api/tutorials/schema-status)."
+                        "description": "Schema status. Returned only for connectors that support [Universal Column Masking flow](https://fivetran.com/docs/rest-api/tutorials/schema-status).",
+                        "x-terraform-ignore": "read-only status reported by the server, not user-managed configuration"
                       },
                       "sync_state": {
                         "type": "string",
@@ -1128,7 +1133,8 @@
                       "rescheduled_for": {
                         "type": "string",
                         "description": "The UTC timestamp of the next scheduled sync attempt. Non-null only when `sync_state` is `\"rescheduled\"`. If `schedule_type` is `manual`, the connection expects the sync to be triggered at the designated time through the [Sync Connection Data](https://fivetran.com/docs/rest-api/api-reference/connections/sync-connection) endpoint.",
-                        "format": "date-time"
+                        "format": "date-time",
+                        "x-terraform-ignore": "read-only status reported by the server, not user-managed configuration"
                       }
                     }
                   }
@@ -1146,7 +1152,7 @@
                       },
                       "interval": {
                         "type": "integer",
-                        "description": "The sync interval in minutes. Applies when `schedule_type` is `INTERVAL`. To run at a specific time on each configured day, use `schedule_type: TIME_OF_DAY` and `time_of_day` instead; this corresponds to the dashboard's 24-hour (1440-minute) Custom schedule.",
+                        "description": "The sync interval in minutes. Applies when `schedule_type` is `INTERVAL`. In create, copy, and update requests, it must be a positive integer. A response may report `0` for continuous sync when its cadence is less than one minute. To run at a specific time on each configured day, use `schedule_type: TIME_OF_DAY` and `time_of_day` instead; this corresponds to the dashboard's 24-hour (1440-minute) Custom schedule. For more information, see [continuous sync](/docs/core-concepts/syncoverview#continuoussync).",
                         "format": "int32"
                       },
                       "schedule_type": {
@@ -1227,20 +1233,21 @@
               },
               "sync_frequency": {
                 "type": "integer",
-                "description": "The connection sync frequency in minutes. `null` when the connection's schedule has no single cadence to report, such as a custom cron or multiple-time-of-day schedule. If set together with the `schedule` object, `schedule` takes effect instead; see our [Schedule and Networking Field Overrides](/docs/developer-resources/rest-api/troubleshooting/schedule-and-networking-overrides) documentation.",
+                "description": "The connection sync frequency in whole minutes. For continuous sync, a sub-minute cadence returns `0`. A schedule with no single cadence, such as a custom cron or multiple-time-of-day schedule, returns `null`. For more information, see [continuous sync](/docs/core-concepts/syncoverview#continuoussync).",
                 "format": "int32",
                 "enum": [
-                  "1",
-                  "5",
-                  "15",
-                  "30",
-                  "60",
-                  "120",
-                  "180",
-                  "360",
-                  "480",
-                  "720",
-                  "1440"
+                  0,
+                  1,
+                  5,
+                  15,
+                  30,
+                  60,
+                  120,
+                  180,
+                  360,
+                  480,
+                  720,
+                  1440
                 ]
               },
               "data_delay_threshold": {

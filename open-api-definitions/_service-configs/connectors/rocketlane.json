@@ -11,7 +11,7 @@
           "format": "password"
         },
         "sub_domain": {
-          "type": "object",
+          "type": "string",
           "description": "Your Rocketlane API server region.",
           "enum": [
             "api.eu.rocketlane.com",

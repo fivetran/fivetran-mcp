@@ -16,7 +16,7 @@
         },
         "ad_analytics": {
           "title": "",
-          "type": "object",
+          "type": "string",
           "description": "Whether to sync all analytic reports or specific. Default value: `AllReports`",
           "enum": [
             "SpecificReports",
@@ -25,7 +25,7 @@
         },
         "post_click_attribution_window_size": {
           "title": "",
-          "type": "object",
+          "type": "string",
           "description": "The time period to attribute conversions based on clicks. Default value: `DAY_30`",
           "enum": [
             "DAY_1",
@@ -44,9 +44,14 @@
             "description": ""
           }
         },
+        "resync_on_timeframe_change": {
+          "title": "",
+          "type": "boolean",
+          "description": "Parameter defining whether a change of `timeframe_months` updates the historical sync range of report tables during the next connector sync. When `false`, a longer time frame is applied only after a historical resync of the connector or of a table, while a shorter one still applies during the next connector sync. Default value: `TRUE`."
+        },
         "sync_mode": {
           "title": "",
-          "type": "object",
+          "type": "string",
           "description": "Whether to sync all accounts or specific accounts. Default value: `AllAccounts`",
           "enum": [
             "AllAccounts",
@@ -55,8 +60,8 @@
         },
         "timeframe_months": {
           "title": "",
-          "type": "object",
-          "description": "Number of months for which to query reporting data included in the initial sync. This number cannot be modified once the connector is created. Default value: `ALL_TIME`.",
+          "type": "string",
+          "description": "Number of months for which to query reporting data included in the initial sync. A change of this value will update the historical sync range of report tables during the next connector sync, unless `resync_on_timeframe_change` is `false`. Default value: `ALL_TIME`.",
           "enum": [
             "TWENTY_FOUR",
             "SIX",
@@ -67,7 +72,7 @@
         },
         "view_through_attribution_window_size": {
           "title": "",
-          "type": "object",
+          "type": "string",
           "description": "The time period to attribute conversions based on views. Default value: `DAY_7`",
           "enum": [
             "DAY_1",

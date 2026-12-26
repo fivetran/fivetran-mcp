@@ -10,7 +10,7 @@
           "description": "Your UKG Pro Workforce Management Auth base URL."
         },
         "auth_type": {
-          "type": "object",
+          "type": "string",
           "description": "The authentication method you want to use for your connection.",
           "enum": [
             "client_credentials",

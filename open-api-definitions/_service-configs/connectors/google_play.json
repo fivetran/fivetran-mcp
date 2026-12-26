@@ -25,7 +25,7 @@
       "properties": {
         "authentication_method": {
           "title": "",
-          "type": "object",
+          "type": "string",
           "description": "Authentication Method",
           "enum": [
             "FIVETRAN_SERVICE_ACCOUNT",
@@ -52,7 +52,7 @@
         "refresh_token": {
           "title": "",
           "type": "string",
-          "description": "The long-lived `Refresh token` along with the `client_id` and `client_secret` parameters carry the information necessary to get a new access token for API resources."
+          "description": "The long-lived `Refresh token` along with the `client_id` and `client_secret` parameters carry the information necessary to get a new access token for API resources. To sync Android vitals data, it must include the `https://www.googleapis.com/auth/playdeveloperreporting` scope, and with your own `client_access`, the Google Play Developer Reporting API must be enabled in its Google Cloud project."
         },
         "svc_acc_secret_key": {
           "title": "",

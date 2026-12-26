@@ -5,7 +5,7 @@
       "type": "object",
       "properties": {
         "plan": {
-          "type": "object",
+          "type": "string",
           "description": "Your Wrike Subscription Plan.",
           "enum": [
             "{\"folder_project\":\"[customColumnIds,superParentIds,customItemTypeId,metadata,attachmentCount,customFields,space]\",\"folder_task\":\"[authorIds,hasAttachments,attachmentCount,parentIds,superParentIds,sharedIds,responsibleIds,description,briefDescription,followerIds,recurrent,superTaskIds,subTaskIds,dependencyIds,metadata,customFields,customItemTypeId,effortAllocation]\",\"space_task\":\"[authorIds,hasAttachments,attachmentCount,parentIds,superParentIds,sharedIds,responsibleIds,description,briefDescription,followerIds,recurrent,superTaskIds,subTaskIds,dependencyIds,metadata,customFields,customItemTypeId,effortAllocation]\"}",
@@ -16,7 +16,7 @@
           ]
         },
         "sub_domain": {
-          "type": "object",
+          "type": "string",
           "description": "Your Wrike Subdomain.",
           "enum": [
             "app-us2.wrike.com",

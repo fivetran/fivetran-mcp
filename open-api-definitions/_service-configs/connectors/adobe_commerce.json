@@ -11,7 +11,7 @@
           "format": "password"
         },
         "auth_type": {
-          "type": "object",
+          "type": "string",
           "description": "Your Adobe Commerce auth type.",
           "enum": [
             "access_token",

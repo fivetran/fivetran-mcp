@@ -11,7 +11,7 @@
         },
         "auth_method": {
           "title": "",
-          "type": "object",
+          "type": "string",
           "description": "Authentication method. Default value: `PASSWORD`.",
           "enum": [
             "PASSWORD",
@@ -20,7 +20,7 @@
         },
         "aws_region_code": {
           "title": "",
-          "type": "object",
+          "type": "string",
           "description": "AWS region where the RDS instance is located. Required when `auth_method` is set to `AWS_IAM`.",
           "enum": [
             "me-central-1",
@@ -78,7 +78,7 @@
         },
         "connection_type": {
           "title": "",
-          "type": "object",
+          "type": "string",
           "description": "Connection method. Default value: `Directly`.",
           "enum": [
             "Directly",
@@ -121,7 +121,7 @@
         },
         "ssh_algorithm": {
           "title": "",
-          "type": "object",
+          "type": "string",
           "description": "SSH Key Type",
           "enum": [
             "RSA",

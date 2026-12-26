@@ -6,7 +6,7 @@
       "properties": {
         "auth_type": {
           "title": "",
-          "type": "object",
+          "type": "string",
           "description": "The `OAuth` value must be specified for this type of authorization.",
           "enum": [
             "ServiceAccount",

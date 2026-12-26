@@ -66,7 +66,8 @@
             "properties": {
               "id": {
                 "type": "string",
-                "description": "The unique identifier of the certificate (Base64URL encoded hash of the certificate)."
+                "description": "The unique identifier of the certificate (Base64URL encoded hash of the certificate).",
+                "x-terraform-ignore": "derived from hash (URL-safe Base64), which the certificate block covers"
               },
               "name": {
                 "type": "string",

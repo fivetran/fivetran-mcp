@@ -6,7 +6,7 @@
       "properties": {
         "connection_method": {
           "title": "",
-          "type": "object",
+          "type": "string",
           "description": "How Fivetran connects to your message brokers in the cluster",
           "enum": [
             "privatelink",
@@ -38,7 +38,7 @@
         },
         "message_type": {
           "title": "",
-          "type": "object",
+          "type": "string",
           "description": "The Message type.",
           "enum": [
             "Text",
@@ -55,7 +55,7 @@
         },
         "sasl_mechanism": {
           "title": "",
-          "type": "object",
+          "type": "string",
           "description": "If `security_protocol` is set to `SASL`, enter the SASL Mechanism",
           "enum": [
             "IAM",
@@ -103,7 +103,7 @@
         },
         "security_protocol": {
           "title": "",
-          "type": "object",
+          "type": "string",
           "description": "The security protocol for Kafka interaction.",
           "enum": [
             "SASL",
@@ -123,7 +123,7 @@
         },
         "ssh_algorithm": {
           "title": "",
-          "type": "object",
+          "type": "string",
           "description": "SSH Key Type",
           "enum": [
             "RSA",
@@ -132,7 +132,7 @@
         },
         "sync_type": {
           "title": "",
-          "type": "object",
+          "type": "string",
           "description": "The sync type.  Unpacked messages must be valid JSON.",
           "enum": [
             "Packed",

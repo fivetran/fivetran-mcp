@@ -5,7 +5,7 @@
       "type": "object",
       "properties": {
         "auth_type": {
-          "type": "object",
+          "type": "string",
           "description": "Your Impact Brand auth type.",
           "enum": [
             "oauth_2",

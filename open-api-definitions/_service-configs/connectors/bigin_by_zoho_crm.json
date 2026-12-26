@@ -16,7 +16,7 @@
           "format": "password"
         },
         "edition": {
-          "type": "object",
+          "type": "string",
           "description": "Your Bigin by Zoho CRM pricing plan",
           "enum": [
             "5000",
@@ -24,7 +24,7 @@
           ]
         },
         "region": {
-          "type": "object",
+          "type": "string",
           "description": "Your Bigin by Zoho CRM Region",
           "enum": [
             "com",

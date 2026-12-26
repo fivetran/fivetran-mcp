@@ -5,7 +5,7 @@
       "type": "object",
       "properties": {
         "region": {
-          "type": "object",
+          "type": "string",
           "description": "Your Medallia Agile region.",
           "enum": [
             "eu",

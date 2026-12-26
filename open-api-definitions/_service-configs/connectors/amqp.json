@@ -6,7 +6,7 @@
       "properties": {
         "auth_type": {
           "title": "",
-          "type": "object",
+          "type": "string",
           "description": "Authentication method (BasicAuth or MutualTLS).",
           "enum": [
             "BasicAuth",
@@ -32,7 +32,7 @@
         },
         "json_delivery_mode": {
           "title": "",
-          "type": "object",
+          "type": "string",
           "description": "JSON delivery mode (Packed or Unpacked).",
           "enum": [
             "Packed",
@@ -41,7 +41,7 @@
         },
         "message_type": {
           "title": "",
-          "type": "object",
+          "type": "string",
           "description": "Message type (Text or JSON).",
           "enum": [
             "Text",

@@ -2,312 +2,364 @@
   "tools": [
     {
       "name": "account_read",
+      "title": "Account Read",
       "resource": "account",
       "action": "read",
       "endpoints": 1
     },
     {
       "name": "check_read",
+      "title": "Check Read",
       "resource": "check",
       "action": "read",
       "endpoints": 1
     },
     {
       "name": "connections_delete",
+      "title": "Connections Delete",
       "resource": "connections",
       "action": "delete",
       "endpoints": 4
     },
     {
       "name": "connections_read",
+      "title": "Connections Read",
       "resource": "connections",
       "action": "read",
-      "endpoints": 13
+      "endpoints": 15
     },
     {
       "name": "connections_write",
+      "title": "Connections Write",
       "resource": "connections",
       "action": "write",
       "endpoints": 19
     },
     {
       "name": "connector_sdk_delete",
+      "title": "Connector SDK Delete",
       "resource": "connector-sdk",
       "action": "delete",
       "endpoints": 1
     },
     {
       "name": "connector_sdk_read",
+      "title": "Connector SDK Read",
       "resource": "connector-sdk",
       "action": "read",
       "endpoints": 3
     },
     {
       "name": "connector_sdk_write",
+      "title": "Connector SDK Write",
       "resource": "connector-sdk",
       "action": "write",
       "endpoints": 2
     },
     {
       "name": "destinations_delete",
+      "title": "Destinations Delete",
       "resource": "destinations",
       "action": "delete",
       "endpoints": 3
     },
     {
       "name": "destinations_read",
+      "title": "Destinations Read",
       "resource": "destinations",
       "action": "read",
       "endpoints": 6
     },
     {
       "name": "destinations_write",
+      "title": "Destinations Write",
       "resource": "destinations",
       "action": "write",
       "endpoints": 5
     },
     {
       "name": "external_logging_delete",
+      "title": "External Logging Delete",
       "resource": "external-logging",
       "action": "delete",
       "endpoints": 2
     },
     {
       "name": "external_logging_read",
+      "title": "External Logging Read",
       "resource": "external-logging",
       "action": "read",
       "endpoints": 3
     },
     {
       "name": "external_logging_write",
+      "title": "External Logging Write",
       "resource": "external-logging",
       "action": "write",
       "endpoints": 6
     },
     {
       "name": "external_secrets_managers_delete",
+      "title": "External Secrets Managers Delete",
       "resource": "external-secrets-managers",
       "action": "delete",
       "endpoints": 1
     },
     {
       "name": "external_secrets_managers_entities_read",
+      "title": "External Secrets Managers Entities Read",
       "resource": "external-secrets-managers-entities",
       "action": "read",
       "endpoints": 1
     },
     {
       "name": "external_secrets_managers_read",
+      "title": "External Secrets Managers Read",
       "resource": "external-secrets-managers",
       "action": "read",
       "endpoints": 3
     },
     {
       "name": "external_secrets_managers_write",
+      "title": "External Secrets Managers Write",
       "resource": "external-secrets-managers",
       "action": "write",
       "endpoints": 2
     },
     {
       "name": "groups_delete",
+      "title": "Groups Delete",
       "resource": "groups",
       "action": "delete",
       "endpoints": 2
     },
     {
       "name": "groups_read",
+      "title": "Groups Read",
       "resource": "groups",
       "action": "read",
       "endpoints": 6
     },
     {
       "name": "groups_write",
+      "title": "Groups Write",
       "resource": "groups",
       "action": "write",
       "endpoints": 3
     },
     {
       "name": "hvr_write",
+      "title": "HVR Write",
       "resource": "hvr",
       "action": "write",
       "endpoints": 1
     },
     {
       "name": "hybrid_deployment_agents_delete",
+      "title": "Hybrid Deployment Agents Delete",
       "resource": "hybrid-deployment-agents",
       "action": "delete",
       "endpoints": 1
     },
     {
       "name": "hybrid_deployment_agents_read",
+      "title": "Hybrid Deployment Agents Read",
       "resource": "hybrid-deployment-agents",
       "action": "read",
       "endpoints": 2
     },
     {
       "name": "hybrid_deployment_agents_write",
+      "title": "Hybrid Deployment Agents Write",
       "resource": "hybrid-deployment-agents",
       "action": "write",
       "endpoints": 3
     },
     {
       "name": "metadata_read",
+      "title": "Metadata Read",
       "resource": "metadata",
       "action": "read",
       "endpoints": 4
     },
     {
       "name": "private_links_delete",
+      "title": "Private Links Delete",
       "resource": "private-links",
       "action": "delete",
       "endpoints": 1
     },
     {
       "name": "private_links_read",
+      "title": "Private Links Read",
       "resource": "private-links",
       "action": "read",
       "endpoints": 2
     },
     {
       "name": "private_links_write",
+      "title": "Private Links Write",
       "resource": "private-links",
       "action": "write",
       "endpoints": 2
     },
     {
       "name": "proxy_delete",
+      "title": "Proxy Delete",
       "resource": "proxy",
       "action": "delete",
       "endpoints": 1
     },
     {
       "name": "proxy_read",
+      "title": "Proxy Read",
       "resource": "proxy",
       "action": "read",
       "endpoints": 3
     },
     {
       "name": "proxy_write",
+      "title": "Proxy Write",
       "resource": "proxy",
       "action": "write",
       "endpoints": 2
     },
     {
       "name": "public_read",
+      "title": "Public Read",
       "resource": "public",
       "action": "read",
       "endpoints": 1
     },
     {
       "name": "roles_read",
+      "title": "Roles Read",
       "resource": "roles",
       "action": "read",
       "endpoints": 1
     },
     {
       "name": "system_keys_delete",
+      "title": "System Keys Delete",
       "resource": "system-keys",
       "action": "delete",
       "endpoints": 1
     },
     {
       "name": "system_keys_read",
+      "title": "System Keys Read",
       "resource": "system-keys",
       "action": "read",
       "endpoints": 2
     },
     {
       "name": "system_keys_write",
+      "title": "System Keys Write",
       "resource": "system-keys",
       "action": "write",
       "endpoints": 3
     },
     {
       "name": "teams_delete",
+      "title": "Teams Delete",
       "resource": "teams",
       "action": "delete",
       "endpoints": 5
     },
     {
       "name": "teams_read",
+      "title": "Teams Read",
       "resource": "teams",
       "action": "read",
       "endpoints": 8
     },
     {
       "name": "teams_write",
+      "title": "Teams Write",
       "resource": "teams",
       "action": "write",
       "endpoints": 8
     },
     {
       "name": "transformation_projects_delete",
+      "title": "Transformation Projects Delete",
       "resource": "transformation-projects",
       "action": "delete",
       "endpoints": 1
     },
     {
       "name": "transformation_projects_read",
+      "title": "Transformation Projects Read",
       "resource": "transformation-projects",
       "action": "read",
       "endpoints": 2
     },
     {
       "name": "transformation_projects_write",
+      "title": "Transformation Projects Write",
       "resource": "transformation-projects",
       "action": "write",
       "endpoints": 3
     },
     {
       "name": "transformations_delete",
+      "title": "Transformations Delete",
       "resource": "transformations",
       "action": "delete",
       "endpoints": 1
     },
     {
       "name": "transformations_read",
+      "title": "Transformations Read",
       "resource": "transformations",
       "action": "read",
       "endpoints": 4
     },
     {
       "name": "transformations_write",
+      "title": "Transformations Write",
       "resource": "transformations",
       "action": "write",
       "endpoints": 5
     },
     {
       "name": "users_delete",
+      "title": "Users Delete",
       "resource": "users",
       "action": "delete",
       "endpoints": 5
     },
     {
       "name": "users_read",
+      "title": "Users Read",
       "resource": "users",
       "action": "read",
       "endpoints": 8
     },
     {
       "name": "users_write",
+      "title": "Users Write",
       "resource": "users",
       "action": "write",
       "endpoints": 8
     },
     {
       "name": "webhooks_delete",
+      "title": "Webhooks Delete",
       "resource": "webhooks",
       "action": "delete",
       "endpoints": 1
     },
     {
       "name": "webhooks_read",
+      "title": "Webhooks Read",
       "resource": "webhooks",
       "action": "read",
       "endpoints": 2
     },
     {
       "name": "webhooks_write",
+      "title": "Webhooks Write",
       "resource": "webhooks",
       "action": "write",
       "endpoints": 4
@@ -385,7 +437,7 @@
       "resource": "connections",
       "tool_prefix": "connections",
       "method": "GET",
-      "path": "/v1/connections/{connectionId}/schemas/{schema}/tables/{table}/columns",
+      "path": "/v1/connections/{connectionId}/schemas/{schemaName}/tables/{tableName}/columns",
       "summary": "Retrieve Source Table Columns Config",
       "schema_file": "connections/connection_column_config.json",
       "scope": "read",
@@ -532,6 +584,28 @@
       "summary": "WRITE OPERATION - Dismiss Connection Warnings",
       "schema_file": "connections/dismiss_connection_warnings.json",
       "scope": "write",
+      "deprecated": false
+    },
+    {
+      "name": "download_connector_sdk_sync_logs",
+      "resource": "connections",
+      "tool_prefix": "connections",
+      "method": "GET",
+      "path": "/v1/connections/{connectionId}/syncs/{syncId}/logs/download",
+      "summary": "Download Connector SDK Sync Logs",
+      "schema_file": "connections/download_connector_sdk_sync_logs.json",
+      "scope": "read",
+      "deprecated": false
+    },
+    {
+      "name": "download_connector_sdk_sync_profile",
+      "resource": "connections",
+      "tool_prefix": "connections",
+      "method": "GET",
+      "path": "/v1/connections/{connectionId}/syncs/{syncId}/profile/download",
+      "summary": "Download Connector SDK Sync Profile",
+      "schema_file": "connections/download_connector_sdk_sync_profile.json",
+      "scope": "read",
       "deprecated": false
     },
     {
@@ -2068,7 +2142,7 @@
       "resource": "users",
       "tool_prefix": "users",
       "method": "DELETE",
-      "path": "/v1/users/{id}",
+      "path": "/v1/users/{userId}",
       "summary": "DESTRUCTIVE - Delete a User",
       "schema_file": "users/delete_user.json",
       "scope": "delete",

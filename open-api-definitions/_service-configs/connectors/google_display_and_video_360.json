@@ -16,7 +16,7 @@
         },
         "auth_type": {
           "title": "",
-          "type": "object",
+          "type": "string",
           "description": "Authentication used by client to authenticate with google",
           "enum": [
             "OAUTH2",
@@ -53,7 +53,7 @@
               },
               "config_method": {
                 "title": "",
-                "type": "object",
+                "type": "string",
                 "description": "The report configuration method. Specifies whether a new configuration is defined manually or an existing configuration is reused. The default value is `CREATE_NEW`.",
                 "enum": [
                   "CREATE_NEW",
@@ -97,7 +97,7 @@
               },
               "report_type": {
                 "title": "",
-                "type": "object",
+                "type": "string",
                 "description": "The type of the report to create. This is a required parameter when `config_method` is set to `CREATE_NEW`.",
                 "enum": [
                   "REACH",
@@ -135,7 +135,7 @@
         },
         "timeframe_months": {
           "title": "",
-          "type": "object",
+          "type": "string",
           "description": "Number of months' worth of reporting data you'd like to include in your initial sync. A change of this value will trigger a re-sync for enabled reports during the next connector sync. <br> <strong>NOTE:</strong> The more months of reporting data you sync, the longer your initial sync will take.",
           "enum": [
             "TWENTY_FOUR",

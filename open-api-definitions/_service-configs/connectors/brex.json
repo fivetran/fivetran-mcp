@@ -11,7 +11,7 @@
           "format": "password"
         },
         "base_url": {
-          "type": "object",
+          "type": "string",
           "description": "Your Brex Base URL",
           "enum": [
             "platform.brexapis.com",

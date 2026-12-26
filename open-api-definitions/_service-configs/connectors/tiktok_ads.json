@@ -16,7 +16,7 @@
         },
         "attribution_window_size": {
           "title": "",
-          "type": "object",
+          "type": "string",
           "description": "Rollback sync duration to capture conversions. Set this to your configured attribution window in TikTok Ads. The default value is 7 days.",
           "enum": [
             "TWENTY_EIGHT",
@@ -72,9 +72,14 @@
             "description": "Title of Custom Report"
           }
         },
+        "resync_on_timeframe_change": {
+          "title": "",
+          "type": "boolean",
+          "description": "Parameter defining whether a change of `timeframe_months` updates the historical sync range of report tables during the next connector sync. When `false`, a longer time frame is applied only after a historical resync of the connector or of the table, while a shorter time frame is still applied during the next connector sync. Default value: `TRUE`."
+        },
         "sync_mode": {
           "title": "",
-          "type": "object",
+          "type": "string",
           "description": "Whether to sync all advertiser accounts or specific accounts.",
           "enum": [
             "AllAccounts",
@@ -83,8 +88,8 @@
         },
         "timeframe_months": {
           "title": "",
-          "type": "object",
-          "description": "Number of months' worth of reporting data you'd like to include in your initial sync. This cannot be modified once the connector is created. Default value: `THREE`.",
+          "type": "string",
+          "description": "Number of months' worth of reporting data you'd like to include in your initial sync. A change of this value will update the historical sync range of report tables during the next connector sync, unless `resync_on_timeframe_change` is `false`. Default value: `TWELVE`.",
           "enum": [
             "TWENTY_FOUR",
             "SIX",

@@ -16,7 +16,7 @@
         },
         "list_sync_mode": {
           "title": "",
-          "type": "object",
+          "type": "string",
           "description": "The Sync Mode",
           "enum": [
             "COLUMNS",
@@ -30,7 +30,7 @@
         },
         "sync_tables": {
           "title": "",
-          "type": "object",
+          "type": "string",
           "description": "Sync Table",
           "enum": [
             "DAILY_ONLY",

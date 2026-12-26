@@ -22,13 +22,23 @@
             "title": "",
             "type": "object",
             "properties": {
+              "aggregation": {
+                "title": "",
+                "type": "string",
+                "description": "The aggregation of the custom report. `DAILY` syncs one row per day. `ROLLING_7D` and `ROLLING_30D` sync one row per day with metrics aggregated over the trailing 7 or 30 days, and their metric columns get the `_7_d` or `_30_d` suffix. Cannot be changed after the report is added. Event conversions are available only for `DAILY`. Default value: `DAILY`. Possible values: `DAILY`, `ROLLING_7D`, `ROLLING_30D`",
+                "enum": [
+                  "ROLLING_7D",
+                  "DAILY",
+                  "ROLLING_30D"
+                ]
+              },
               "breakdowns": {
                 "title": "",
                 "type": "array",
                 "description": "Breakdowns are now used instead of level and segmentation. They provide a filter for report data.",
                 "items": {
                   "title": "",
-                  "type": "object",
+                  "type": "string",
                   "description": "",
                   "enum": [
                     "CAMPAIGN_ID",
@@ -70,7 +80,7 @@
               },
               "level": {
                 "title": "",
-                "type": "object",
+                "type": "string",
                 "description": "Level of custom report.",
                 "enum": [
                   "ACCOUNT",
@@ -98,7 +108,7 @@
               },
               "segmentation": {
                 "title": "",
-                "type": "object",
+                "type": "string",
                 "description": "Level of custom report.",
                 "enum": [
                   "PLACEMENT",
@@ -116,7 +126,7 @@
               },
               "time_zone_mode": {
                 "title": "",
-                "type": "object",
+                "type": "string",
                 "description": "When this parameter is set to `ACCOUNT`, connector will use account related time zone to sync report data. Default value: `ACCOUNT`. Possible values: `ACCOUNT`, `USER`",
                 "enum": [
                   "ACCOUNT",
@@ -134,7 +144,7 @@
         },
         "sync_mode": {
           "title": "",
-          "type": "object",
+          "type": "string",
           "description": "Whether to sync all accounts or specific accounts.",
           "enum": [
             "AllAccounts",
@@ -143,7 +153,7 @@
         },
         "timeframe_months": {
           "title": "",
-          "type": "object",
+          "type": "string",
           "description": "Number of months' worth of reporting data you'd like to include in your initial sync. A change of this value will update the historical sync range of report tables during the next connector sync, unless `resync_on_timeframe_change` is `false`. Default value: `TWELVE`.",
           "enum": [
             "TWENTY_FOUR",

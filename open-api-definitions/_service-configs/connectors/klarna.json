@@ -5,7 +5,7 @@
       "type": "object",
       "properties": {
         "csv_delimiter": {
-          "type": "object",
+          "type": "string",
           "description": "The CSV delimiter used in your Klarna settlement report.",
           "enum": [
             ":",
@@ -21,7 +21,7 @@
           "format": "password"
         },
         "subdomain": {
-          "type": "object",
+          "type": "string",
           "description": "Your Klarna subdomain.",
           "enum": [
             "api-na",

@@ -4,6 +4,23 @@
     "config": {
       "type": "object",
       "properties": {
+        "hpf_aws_access_key": {
+          "title": "",
+          "type": "string",
+          "description": "AWS access key for the Hourly Performance Feed S3 bucket. Required to sync the `hourly_performance_feed` table.",
+          "format": "password"
+        },
+        "hpf_aws_secret_key": {
+          "title": "",
+          "type": "string",
+          "description": "AWS secret key for the Hourly Performance Feed S3 bucket. Required to sync the `hourly_performance_feed` table.",
+          "format": "password"
+        },
+        "hpf_partner_id": {
+          "title": "",
+          "type": "string",
+          "description": "The Trade Desk Partner ID for Hourly Performance Feed access. Required to sync the `hourly_performance_feed` table."
+        },
         "login": {
           "title": "",
           "type": "string",
@@ -37,7 +54,7 @@
         },
         "sync_mode": {
           "title": "",
-          "type": "object",
+          "type": "string",
           "description": "Whether to sync all accounts or specific accounts.",
           "enum": [
             "AllAccounts",
@@ -46,7 +63,7 @@
         },
         "timeframe_months": {
           "title": "",
-          "type": "object",
+          "type": "string",
           "description": "Number of months' worth of data you'd like to include in your initial sync. Increasing this value does not automatically backfill older data for tables that have already synced; trigger a resync for those tables to apply the new time frame. Default value: `THREE`.",
           "enum": [
             "TWENTY_FOUR",

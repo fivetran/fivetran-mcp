@@ -6,7 +6,7 @@
       "properties": {
         "authentication_method": {
           "title": "",
-          "type": "object",
+          "type": "string",
           "description": "(Optional) Authentication type (default value is `Basic`)",
           "enum": [
             "Basic",

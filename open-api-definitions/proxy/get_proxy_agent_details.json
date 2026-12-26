@@ -24,7 +24,8 @@
           },
           "account_id": {
             "type": "string",
-            "description": "Fivetran Account ID."
+            "description": "Fivetran Account ID.",
+            "x-terraform-ignore": "owning account, derived from the API key, not user-managed configuration"
           },
           "registered_at": {
             "type": "string",
@@ -55,6 +56,7 @@
               "AWS_AP_NORTHEAST_2",
               "AWS_AP_SOUTHEAST_1",
               "AWS_AP_SOUTHEAST_2",
+              "AWS_AP_SOUTHEAST_3",
               "AWS_EU_CENTRAL_1",
               "AWS_EU_NORTH_1",
               "AWS_EU_WEST_1",
@@ -62,6 +64,7 @@
               "AWS_EU_WEST_3",
               "AWS_AP_SOUTH_1",
               "AWS_CA_CENTRAL_1",
+              "AWS_SA_EAST_1",
               "AWS_US_GOV_WEST_1",
               "AZURE_EASTUS2",
               "AZURE_AUSTRALIAEAST",
@@ -92,7 +95,8 @@
           },
           "version": {
             "type": "string",
-            "description": "The version of the proxy agent."
+            "description": "The version of the proxy agent.",
+            "x-terraform-ignore": "agent version reported by the running agent"
           },
           "status": {
             "type": "string",
@@ -101,7 +105,8 @@
               "NOT_FOUND",
               "CONNECTED",
               "NOT_CONNECTED"
-            ]
+            ],
+            "x-terraform-ignore": "agent connectivity state reported by the server"
           },
           "usage": {
             "type": "array",
@@ -122,7 +127,8 @@
                   "description": "Source connector service or connection destination type."
                 }
               }
-            }
+            },
+            "x-terraform-ignore": "connections that use the agent; set on those connections"
           }
         }
       }

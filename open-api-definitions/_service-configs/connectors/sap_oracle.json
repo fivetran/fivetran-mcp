@@ -37,7 +37,7 @@
         },
         "connection_type": {
           "title": "",
-          "type": "object",
+          "type": "string",
           "description": "Possible values:`Directly`, `PrivateLink`, `SshTunnel`. `SshTunnel` is used if this parameter is omitted and any of these parameters is provided: `tunnel_host`, `tunnel_port`, or `tunnel_user`. If the parameter is omitted  and none of those tunnel parameters are specified, `Directly` is used.",
           "enum": [
             "PrivateLink",
@@ -59,11 +59,6 @@
           "title": "",
           "type": "boolean",
           "description": "Default value: `false`. Set to `true` if the connector reads from an Active Data Guard physical standby database."
-        },
-        "enable_archive_log_only_mode": {
-          "title": "",
-          "type": "boolean",
-          "description": "Default value: `false`. Set to `true` to capture changes exclusively from archived redo logs, without reading from the online redo log."
         },
         "enable_asm": {
           "title": "",
@@ -113,7 +108,7 @@
         },
         "oracle2_update_method": {
           "title": "",
-          "type": "object",
+          "type": "string",
           "description": "The update method for Oracle. Supported values: `BINARY_LOG_READER`. Default value: `BINARY_LOG_READER`.",
           "enum": [
             "BINARY_LOG_READER",
@@ -156,7 +151,7 @@
         },
         "sap_connection_mode": {
           "title": "",
-          "type": "object",
+          "type": "string",
           "description": "The SAP Oracle connection mode. Supported values: `DIRECT`, `NETWEAVER`. Default value: `DIRECT`.",
           "enum": [
             "NETWEAVER",
@@ -170,7 +165,7 @@
         },
         "ssh_algorithm": {
           "title": "",
-          "type": "object",
+          "type": "string",
           "description": "SSH Key Type",
           "enum": [
             "RSA",

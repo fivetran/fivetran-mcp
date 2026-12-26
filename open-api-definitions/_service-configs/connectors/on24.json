@@ -10,7 +10,7 @@
           "description": "Your ON24 client ID."
         },
         "region": {
-          "type": "object",
+          "type": "string",
           "description": "Your ON24 region.",
           "enum": [
             "api.eu",

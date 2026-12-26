@@ -64,7 +64,7 @@
               },
               "sync_mode": {
                 "title": "",
-                "type": "object",
+                "type": "string",
                 "description": "Whether to sync all report suites or specific report suites. Default value: `AllReportSuites` .",
                 "enum": [
                   "SpecificReportSuites",
@@ -93,7 +93,7 @@
         },
         "date_granularity": {
           "title": "",
-          "type": "object",
+          "type": "string",
           "description": "The aggregation duration you want. Default value: `HOUR` .",
           "enum": [
             "MONTH",
@@ -111,8 +111,8 @@
         },
         "timeframe_months": {
           "title": "",
-          "type": "object",
-          "description": "Number of months' worth of reporting data you'd like to include in your initial sync. This cannot be modified once the connector has been created. Default value: `TWELVE` .",
+          "type": "string",
+          "description": "Number of months' worth of reporting data you'd like to include in your initial sync. A change of this value will update the historical sync range of report tables during the next connector sync, unless `resync_on_timeframe_change` is `false`. Default value: `TWELVE` .",
           "enum": [
             "TWENTY_FOUR",
             "SIX",

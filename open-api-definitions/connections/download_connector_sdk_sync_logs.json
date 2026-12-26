@@ -1,0 +1,33 @@
+{
+  "description": "Downloads the logs for a Connector SDK connection sync as a ZIP archive containing all sync log files in sequential order.\n",
+  "path": "/v1/connections/{connectionId}/syncs/{syncId}/logs/download",
+  "method": "GET",
+  "parameters": [
+    {
+      "name": "connectionId",
+      "in": "path",
+      "required": true,
+      "description": "The unique identifier of the connection. Retrieve it from the `id` field in the [List All Connections](https://fivetran.com/docs/rest-api/api-reference/connections/list-connections) response, or from the `id` field returned when you [Create a Connection](https://fivetran.com/docs/rest-api/api-reference/connections/create-connection).",
+      "schema": {
+        "type": "string"
+      }
+    },
+    {
+      "name": "syncId",
+      "in": "path",
+      "required": true,
+      "description": "The unique identifier of the sync to download logs for. Retrieve it from the `sync_id` field in the [Retrieve Connection Sync History](/docs/developer-resources/rest-api/api-reference/connections/retrieve-connection-sync-history) response.",
+      "schema": {
+        "type": "string"
+      }
+    }
+  ],
+  "response": {
+    "content": {
+      "application/json": {
+        "type": "object"
+      }
+    },
+    "description": "Zip archive of the log files downloaded successfully"
+  }
+}

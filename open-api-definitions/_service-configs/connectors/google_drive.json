@@ -6,7 +6,7 @@
       "properties": {
         "append_file_option": {
           "title": "",
-          "type": "object",
+          "type": "string",
           "description": "Defines how files are loaded and which primary key is used.\n\n- `upsert_file`: Use this option when each file contains only new data. Fivetran upserts rows using the composite primary key `_file` and `_line`.\n- `append_file`: Use this option when files contain both existing and new data or are updated periodically, and you want to retain file history. Fivetran upserts rows using the composite primary key `_file`, `_line`, and `_modified`.\n- `upsert_file_with_primary_keys`: Use this option when files contain a mix of old and new data or are updated periodically, and you want to keep only the latest version of each record. After creating the connection, choose the primary key columns. For more information, see our [custom primary key setup tutorial](/docs/developer-resources/rest-api/tutorials/primary-key-selection-file-connectors).",
           "enum": [
             "upsert_file_with_primary_keys",
@@ -14,10 +14,15 @@
             "append_file"
           ]
         },
+        "archive_pattern": {
+          "title": "",
+          "type": "string",
+          "description": "Files inside compressed archives with filenames matching this regular expression will be synced. This field is unavailable for connections created on or after December 8, 2026."
+        },
         "compression": {
           "title": "",
-          "type": "object",
-          "description": "The compression format is used to let Fivetran know that even files without a compression extension should be decompressed using the selected compression format.",
+          "type": "string",
+          "description": "Specifies your files' compression format. Use this option when files are compressed but don't have a compression extension. Supported values are `infer` (default, detects compression from the file extension), `uncompressed`, `bz2`, `gz`, `gzip`, `zip`, `tar`, `tar_bz2`, and `tar_gz`.",
           "enum": [
             "zip",
             "gz",
@@ -33,12 +38,12 @@
         "delimiter": {
           "title": "",
           "type": "string",
-          "description": "You can specify the delimiter that your CSVs use here. Fivetran generally tries to infer the delimiter, but in some cases this is impossible."
+          "description": "Specify the delimiter used in your CSV files."
         },
         "empty_header": {
           "title": "",
           "type": "boolean",
-          "description": "<strong>Optional.</strong> If your CSV generating software doesn't provide header line for the documents, Fivetran can generate the generic column names and sync data rows with them."
+          "description": "<strong>Optional.</strong> Set to `true` if your CSV files don't have a header row. Fivetran then generates the column names `column_0`, `column_1`, ... `column_n`. Default value: `false`."
         },
         "escape_char": {
           "title": "",
@@ -52,8 +57,8 @@
         },
         "file_handling": {
           "title": "",
-          "type": "object",
-          "description": "Files will be processed and synced according to the selected file handling option. Supported values:<br>`structured`- (Default) Extract structured data into destination tables for analysis. Commonly used.<br>`unstructured`- Replicate files in their original format. Best for PDFs, images, and other unstructured content.  Learn more about unstructured file replication in our [documentation.](/docs/using-fivetran/features/unstructured-file-replication).",
+          "type": "string",
+          "description": "How Fivetran processes and syncs your files. Supported values: `structured` (default) extracts structured data into destination tables for analysis, `unstructured` replicates files in their original format, which is best for PDFs, images, and other unstructured content. Learn more in our [unstructured file replication documentation](/docs/core-concepts/features/unstructured-file-replication).",
           "enum": [
             "unstructured",
             "structured"
@@ -61,8 +66,8 @@
         },
         "file_type": {
           "title": "",
-          "type": "object",
-          "description": "If your files are saved with improper extensions, you can force them to be synced as the selected filetype.",
+          "type": "string",
+          "description": "If your files are saved with improper extensions, you can force them to be synced as the selected file type.",
           "enum": [
             "tsv",
             "xml",
@@ -85,7 +90,7 @@
               "archive_pattern": {
                 "title": "",
                 "type": "string",
-                "description": "All Files inside of compressed archives with filenames matching this regular expression will be synced."
+                "description": "Files inside compressed archives with filenames matching this regular expression will be synced."
               },
               "file_pattern": {
                 "title": "",
@@ -95,7 +100,7 @@
               "selected_range": {
                 "title": "",
                 "type": "string",
-                "description": "Cell reference that will be used to sync all contiguous data starting from the top-left cell in all the spreadsheets matching the name. Cell reference is in the `'<sheetName>'!<startColumnName><startRowNumber>` format."
+                "description": "The cell reference from which Fivetran syncs all contiguous data, starting from the top-left cell, in every spreadsheet that matches this table's `file_pattern`. Used only when `file_type` is `spreadsheet`. Cell reference is in the `'<sheetName>'!<startColumnName><startRowNumber>` format."
               },
               "table_name": {
                 "title": "",
@@ -114,12 +119,12 @@
         "is_single_table_mode": {
           "title": "",
           "type": "boolean",
-          "description": "Allows the creation of connector using Merge Mode strategy."
+          "description": "The sync strategy. Set to `true` for Merge Mode, which merges files matching each pattern into a mapped table. Set to `false` for Magic Folder Mode, which syncs each file to a separate table. Excel worksheets are synced to separate tables named after the file and worksheet."
         },
         "json_delivery_mode": {
           "title": "",
-          "type": "object",
-          "description": "Control how your JSON data is delivered into your destination",
+          "type": "string",
+          "description": "How your JSON data is delivered to your destination. Supported values: `Packed`, `Unpacked`.",
           "enum": [
             "Packed",
             "Unpacked"
@@ -137,12 +142,17 @@
         },
         "on_error": {
           "title": "",
-          "type": "object",
-          "description": "If you know that your files contain some errors, you can choose to have poorly formatted lines skipped. We recommend leaving the value as fail unless you are certain that you have undesirable, malformed data.",
+          "type": "string",
+          "description": "How Fivetran handles improperly formatted data in your files. Supported values: `fail` (default) fails the sync, `skip` skips the improperly formatted data and syncs only valid data. We recommend `fail` unless you are certain that your files contain malformed data you don't need.",
           "enum": [
             "fail",
             "skip"
           ]
+        },
+        "pattern": {
+          "title": "",
+          "type": "string",
+          "description": "All files in your search path matching this regular expression will be synced. We have discontinued this field, and no longer support it on connections created from December 8, 2026."
         },
         "prefix": {
           "title": "",
@@ -162,13 +172,13 @@
         "skip_after": {
           "title": "",
           "type": "integer",
-          "description": "We will skip over the number of lines specified at the end so as to not introduce aberrant data into your destination.",
+          "description": "The number of lines to skip at the end of each file, so that trailing lines such as totals or footers aren't synced. Default value: `0`.",
           "format": "int32"
         },
         "skip_before": {
           "title": "",
           "type": "integer",
-          "description": "We will skip over the number of lines specified before syncing data.",
+          "description": "The number of lines to skip at the beginning of each file before syncing data. Default value: `0`.",
           "format": "int32"
         },
         "sync_inconsistent_rows": {
@@ -179,7 +189,7 @@
         "sync_nested_files": {
           "title": "",
           "type": "boolean",
-          "description": "<strong>Optional.</strong> Set to true to sync files from nested folders within the specified folder."
+          "description": "<strong>Optional.</strong> Set to `true` to sync files from nested folders within the specified folder. Applies only to Magic Folder Mode (`is_single_table_mode` is `false`)."
         },
         "sync_permissions": {
           "title": "",

@@ -22,7 +22,7 @@
           "format": "password"
         },
         "environment": {
-          "type": "object",
+          "type": "string",
           "description": "Your ServiceTitan environment.",
           "enum": [
             "-integration.",

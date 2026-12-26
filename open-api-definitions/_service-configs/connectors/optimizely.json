@@ -11,7 +11,7 @@
         },
         "packing_mode": {
           "title": "",
-          "type": "object",
+          "type": "string",
           "description": "Packing mode for conversion and decision tables.",
           "enum": [
             "Packed",

@@ -17,7 +17,7 @@
         },
         "currency": {
           "title": "",
-          "type": "object",
+          "type": "string",
           "description": "Currency",
           "enum": [
             "MXN",
@@ -199,7 +199,7 @@
         },
         "report_timezone": {
           "title": "",
-          "type": "object",
+          "type": "string",
           "description": "Report Timezone",
           "enum": [
             "Asia/Aden",
@@ -842,7 +842,7 @@
         },
         "timeframe_months": {
           "title": "",
-          "type": "object",
+          "type": "string",
           "description": "The number of months' worth of reporting data you'd like to include in your initial sync. This cannot be modified once the connector is created.  <br> <strong>NOTE:</strong> The greater number of months means the initial sync will take more time.",
           "enum": [
             "TWENTY_FOUR",

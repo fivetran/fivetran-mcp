@@ -6,7 +6,7 @@
       "properties": {
         "connection_method": {
           "title": "",
-          "type": "object",
+          "type": "string",
           "description": "Connection Method. Possible values:  `DIRECT`: Fivetran will connect directly to your function, `PRIVATE_LINK`: Fivetran will connect to your storage container using PrivateLink.",
           "enum": [
             "DIRECT",

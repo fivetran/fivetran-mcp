@@ -5,7 +5,7 @@
       "type": "object",
       "properties": {
         "calendly_plan": {
-          "type": "object",
+          "type": "string",
           "description": "Your Calendly Plan.",
           "enum": [
             "45",

@@ -1,0 +1,44 @@
+{
+  "type": "object",
+  "properties": {
+    "config": {
+      "type": "object",
+      "properties": {
+        "password": {
+          "title": "",
+          "type": "string",
+          "description": "Your Five9 password.",
+          "format": "password"
+        },
+        "sub_domain": {
+          "type": "string",
+          "description": "The subdomain environment for your Five9 region.",
+          "enum": [
+            "api.eu.five9.com",
+            "api.five9.com",
+            "api.five9.ca",
+            "api.five9.eu"
+          ]
+        },
+        "username": {
+          "title": "",
+          "type": "string",
+          "description": "Your Five9 username."
+        },
+        "schema": {
+          "title": "Destination schema name",
+          "type": "string",
+          "description": "Destination schema name. Schema name is permanent and cannot be changed after connection creation"
+        }
+      },
+      "description": "",
+      "required": [
+        "schema"
+      ]
+    }
+  },
+  "x-sources": [
+    "five9_config_V1",
+    "schema_format_schema"
+  ]
+}

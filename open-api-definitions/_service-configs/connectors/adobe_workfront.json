@@ -5,7 +5,7 @@
       "type": "object",
       "properties": {
         "auth_type": {
-          "type": "object",
+          "type": "string",
           "description": "The authentication method you want to use for your connection. Possible values: `workfront_oauth2`, `adobe_developer_console`.",
           "enum": [
             "workfront_oauth2",

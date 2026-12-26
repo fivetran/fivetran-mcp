@@ -11,7 +11,7 @@
         },
         "connection_type": {
           "title": "",
-          "type": "object",
+          "type": "string",
           "description": "Possible values: `Directly`, `PrivateLink`, `SshTunnel`. `SshTunnel` is used as a value if this parameter is omitted in the request and any of the following parameter's values is specified: `tunnel_host`, `tunnel_port`, `tunnel_user`. Otherwise, `Directly` is used as a value if the parameter is omitted.",
           "enum": [
             "Directly",
@@ -44,7 +44,7 @@
         },
         "ssh_algorithm": {
           "title": "",
-          "type": "object",
+          "type": "string",
           "description": "SSH Key Type",
           "enum": [
             "RSA",
@@ -69,7 +69,7 @@
         },
         "update_method": {
           "title": "",
-          "type": "object",
+          "type": "string",
           "description": "Required. The incremental update method the connector will use. The possible values are `\"MIXED_TELEPORT_CSA\"` for [CSA and Teleport](/docs/connectors/databases/epic_clarity#csaandteleport) and `\"EPIC_COGITO\"` for [Epic Cogito](/docs/connectors/databases/epic_clarity#epiccogito). There is no default; setup fails if the value is omitted or set to `null`.",
           "enum": [
             "BINARY_LOG_READER",

@@ -11,7 +11,7 @@
           "format": "password"
         },
         "region": {
-          "type": "object",
+          "type": "string",
           "description": "The region of your Pylon Support Platform account. If your account is in the EU (tokens generated at app.eu.usepylon.com), provide `api.eu`. Otherwise provide `api`.",
           "enum": [
             "api.eu",

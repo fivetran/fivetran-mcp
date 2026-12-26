@@ -11,7 +11,7 @@
           "format": "password"
         },
         "country": {
-          "type": "object",
+          "type": "string",
           "description": "Your SISTRIX country code.",
           "enum": [
             "de",

@@ -6,7 +6,7 @@
       "properties": {
         "connection_type": {
           "title": "",
-          "type": "object",
+          "type": "string",
           "description": "Direct or PrivateLink connection",
           "enum": [
             "Directly",

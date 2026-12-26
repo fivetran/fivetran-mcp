@@ -6,7 +6,7 @@
       "properties": {
         "auth_type": {
           "title": "",
-          "type": "object",
+          "type": "string",
           "description": "Authentication mechanism. Either one of `OAUTH2`, or `SERVICE_PRINCIPAL`. Default value `OAUTH2`",
           "enum": [
             "SERVICE_PRINCIPAL",

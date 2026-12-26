@@ -22,7 +22,7 @@
           "format": "password"
         },
         "auth_type": {
-          "type": "object",
+          "type": "string",
           "description": "The authentication method you want to use for your connection.",
           "enum": [
             "access_token",
@@ -30,7 +30,7 @@
           ]
         },
         "region": {
-          "type": "object",
+          "type": "string",
           "description": "The region of your Samsara account. For instance, if your region is `EUROPE`, provide `eu.samsara` in the `Region` field. If your region is not in Europe, provide `samsara`.",
           "enum": [
             "eu.samsara",

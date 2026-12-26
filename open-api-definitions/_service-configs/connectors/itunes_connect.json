@@ -6,7 +6,7 @@
       "properties": {
         "app_sync_mode": {
           "title": "",
-          "type": "object",
+          "type": "string",
           "description": "Whether to sync all apps or specific apps.",
           "enum": [
             "AllApps",
@@ -36,7 +36,7 @@
         },
         "key_type": {
           "title": "",
-          "type": "object",
+          "type": "string",
           "description": "Key Type",
           "enum": [
             "Individual",
@@ -51,7 +51,7 @@
         },
         "timeframe_months": {
           "title": "",
-          "type": "object",
+          "type": "string",
           "description": "Historical sync time frame in months.",
           "enum": [
             "TWENTY_FOUR",

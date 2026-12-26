@@ -16,7 +16,7 @@
       "name": "schemaName",
       "in": "path",
       "required": true,
-      "description": "The schema name as stored in the connection schema config. This value is case-sensitive; an incorrect case results in an HTTP 404 error.",
+      "description": "The schema name as stored in the connection schema config: the key under `schemas` in the [Retrieve Connection Schema Config](https://fivetran.com/docs/developer-resources/rest-api/api-reference/connection-schema/connection-schema-config) response. Do not use `name_in_destination`. This value is case-sensitive; an incorrect case results in an HTTP 404 error.",
       "schema": {
         "type": "string"
       }
@@ -25,7 +25,7 @@
       "name": "tableName",
       "in": "path",
       "required": true,
-      "description": "The table name as stored in the connection schema config. This value is case-sensitive; an incorrect case results in an HTTP 404 error.",
+      "description": "The table name as stored in the connection schema config: the key under `tables` in the [Retrieve Connection Schema Config](https://fivetran.com/docs/developer-resources/rest-api/api-reference/connection-schema/connection-schema-config) response. Do not use `name_in_destination`. This value is case-sensitive; an incorrect case results in an HTTP 404 error.",
       "schema": {
         "type": "string"
       }
@@ -34,7 +34,7 @@
       "name": "columnName",
       "in": "path",
       "required": true,
-      "description": "The column name as stored in the connection schema config. This value is case-sensitive; an incorrect case results in an HTTP 404 error.",
+      "description": "The column name as stored in the connection schema config: the key under `columns` in the [Retrieve Connection Schema Config](https://fivetran.com/docs/developer-resources/rest-api/api-reference/connection-schema/connection-schema-config) or Retrieve Source Table Columns Config response. Do not use `name_in_destination`. This value is case-sensitive; an incorrect case results in an HTTP 404 error.",
       "schema": {
         "type": "string"
       }
@@ -111,7 +111,8 @@
             "properties": {
               "enable_new_by_default": {
                 "type": "boolean",
-                "description": "The boolean value specifying whether to enable new schemas, tables, and columns by default"
+                "description": "The boolean value specifying whether to enable new schemas, tables, and columns by default",
+                "x-terraform-ignore": "legacy field derived from schema_change_handling (true for ALLOW_ALL), which the provider covers; only returned for config formats older than V2"
               },
               "schemas": {
                 "title": "Schemas",
@@ -127,7 +128,8 @@
                     "properties": {
                       "name_in_destination": {
                         "type": "string",
-                        "description": "The schema name within your destination in accordance with Fivetran conventional rules"
+                        "description": "The name of this schema, table, or column in your destination, in accordance with Fivetran naming conventions. Do not use this value as a path parameter; use the config key from the [Retrieve Connection Schema Config](https://fivetran.com/docs/developer-resources/rest-api/api-reference/connection-schema/connection-schema-config) response instead.",
+                        "x-terraform-ignore": "read-only: the name in effect in the destination, resolved by the server"
                       },
                       "enabled": {
                         "type": "boolean",
@@ -159,7 +161,8 @@
                               },
                               "name_in_destination": {
                                 "type": "string",
-                                "description": "The schema name within your destination in accordance with Fivetran conventional rules"
+                                "description": "The name of this schema, table, or column in your destination, in accordance with Fivetran naming conventions. Do not use this value as a path parameter; use the config key from the [Retrieve Connection Schema Config](https://fivetran.com/docs/developer-resources/rest-api/api-reference/connection-schema/connection-schema-config) response instead.",
+                                "x-terraform-ignore": "read-only: the name in effect in the destination, resolved by the server"
                               },
                               "enabled": {
                                 "type": "boolean",
@@ -180,7 +183,8 @@
                                     "properties": {
                                       "name_in_destination": {
                                         "type": "string",
-                                        "description": "The schema name within your destination in accordance with Fivetran conventional rules"
+                                        "description": "The name of this schema, table, or column in your destination, in accordance with Fivetran naming conventions. Do not use this value as a path parameter; use the config key from the [Retrieve Connection Schema Config](https://fivetran.com/docs/developer-resources/rest-api/api-reference/connection-schema/connection-schema-config) response instead.",
+                                        "x-terraform-ignore": "read-only: the name in effect in the destination, resolved by the server"
                                       },
                                       "enabled": {
                                         "type": "boolean",
@@ -221,12 +225,13 @@
                                       },
                                       "target_data_type": {
                                         "type": "string",
-                                        "description": "The target data type for this column in the destination. Overrides Fivetran's default type mapping. Available target types depend on the column's source data type and destination. Set to null to remove an existing mapping and revert to the default."
+                                        "description": "The target data type for this column in the destination. Overrides Fivetran's default type mapping. Available target types depend on the column's source data type and destination. Set to null to remove an existing mapping and revert to the default.",
+                                        "x-terraform-ignore": "not yet supported by the Terraform provider, see RD-1349069"
                                       }
                                     }
                                   }
                                 },
-                                "description": "The set of columns within your table schema config. Each key is the column name as stored in the connection schema config. Column names are case-sensitive; an incorrect case results in an HTTP 404 error. The `columns` object in the response contains the columns whose `enabled` value has been set by the user after the initial sync."
+                                "description": "The set of columns within your table schema config. Each key is the column name as stored in the connection schema config, not `name_in_destination`. Column names are case-sensitive. In a request body, a key that matches no existing column is saved as a new column config and the request still succeeds. The `columns` object in the response contains the columns whose `enabled` value has been set by the user after the initial sync."
                               },
                               "enabled_patch_settings": {
                                 "required": [
@@ -255,11 +260,13 @@
                               },
                               "supports_columns_config": {
                                 "type": "boolean",
-                                "description": "A boolean value that specifies if the table supports a column-level configuration."
+                                "description": "A boolean value that specifies if the table supports a column-level configuration.",
+                                "x-terraform-ignore": "read-only connector capability, not user-managed configuration"
                               },
                               "supports_history_mode": {
                                 "type": "boolean",
-                                "description": "The boolean value that specifies if the table supports history mode."
+                                "description": "The boolean value that specifies if the table supports history mode.",
+                                "x-terraform-ignore": "read-only connector capability, not user-managed configuration"
                               },
                               "row_filter": {
                                 "description": "The row filter configured for the table. Omitted when no row filter is configured for the table. The clauses are combined according to the `operator` field; `OR` is returned explicitly, while the default `AND` is represented by an omitted `operator` field. Row filtering must be available for the connection; see the `row_filtering_supported` response field.",
@@ -357,16 +364,17 @@
                             }
                           }
                         },
-                        "description": "The set of tables within your database schema config. Each key is the table name as stored in the connection schema config. Table names are case-sensitive; an incorrect case results in an HTTP 404 error."
+                        "description": "The set of tables within your database schema config. Each key is the table name as stored in the connection schema config, not `name_in_destination`. Table names are case-sensitive. In a request body, a key that matches no existing table is ignored and the request still succeeds, so check the response to confirm the change was applied."
                       }
                     }
                   }
                 },
-                "description": "The set of schemas within your connection schema config. Each key is the schema name as stored in the connection schema config. Schema names are case-sensitive; an incorrect case results in an HTTP 404 error."
+                "description": "The set of schemas within your connection schema config. Each key is the schema name as stored in the connection schema config, not `name_in_destination`. Schema names are case-sensitive. In a request body, a key that matches no existing schema is ignored and the request still succeeds, so check the response to confirm the change was applied."
               },
               "row_filtering_supported": {
                 "type": "boolean",
-                "description": "A boolean value that specifies whether row filtering is available for the tables in this connection. It is `true` only when the row filtering feature is enabled for the connection, the connector type supports row filtering. It is `false` when the connector type does not support row filtering. This field is omitted from the response when the row filtering feature is not enabled for the connection."
+                "description": "A boolean value that specifies whether row filtering is available for the tables in this connection. It is `true` only when the row filtering feature is enabled for the connection, the connector type supports row filtering. It is `false` when the connector type does not support row filtering. This field is omitted from the response when the row filtering feature is not enabled for the connection.",
+                "x-terraform-ignore": "read-only connector capability, not user-managed configuration"
               },
               "schema_change_handling": {
                 "type": "string",

@@ -216,3 +216,14 @@ def test_parse_scope_and_denies_from_env_disallowed_cascades(monkeypatch):
     assert ("connections", "delete") in pair_denies
     assert ("connections", "read") not in pair_denies
     assert endpoint_denies == set()
+
+
+def test_every_tool_exposes_a_title():
+    configure(SCOPE_TIERS["read/write/delete"], set())
+
+    titles = {t.name: t.title for t in server._TOOLS}
+    assert titles["list_endpoints"] == "List Endpoints"
+    assert titles["get_schema"] == "Get Schema"
+    assert titles["connections_read"] == "Connections Read"
+    assert titles["connector_sdk_write"] == "Connector SDK Write"
+    assert all(titles.values())

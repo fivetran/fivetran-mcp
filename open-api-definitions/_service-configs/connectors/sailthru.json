@@ -23,7 +23,7 @@
         },
         "historical_sync_limit": {
           "title": "",
-          "type": "object",
+          "type": "string",
           "description": "The time range for which historical data should be synced. Default value: `All Time`.",
           "enum": [
             "ALL_TIME",
@@ -42,7 +42,7 @@
         },
         "packing_mode": {
           "title": "",
-          "type": "object",
+          "type": "string",
           "description": "Packing mode for LIST_STATE and USER tables.",
           "enum": [
             "UNPACKED",

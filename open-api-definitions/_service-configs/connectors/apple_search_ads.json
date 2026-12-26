@@ -6,7 +6,7 @@
       "properties": {
         "auth_method": {
           "title": "",
-          "type": "object",
+          "type": "string",
           "description": "The authentication method to use. Can be either `ApiUser` or `OAuth`. If omitted, `ApiUser` is used by default. `OAuth` requires authorization with Sign in with Apple in the Fivetran dashboard or Connect Card.",
           "enum": [
             "ApiUser",
@@ -22,7 +22,7 @@
             "type": "object",
             "properties": {
               "base_report_type": {
-                "type": "object",
+                "type": "string",
                 "description": "The base report type. It determines the set of available dimensions for the `groupBy` field and the metrics that will be included in the custom report. Only one value is supported: `CAMPAIGN`.",
                 "enum": [
                   "CAMPAIGN"
@@ -62,7 +62,7 @@
         },
         "sync_mode": {
           "title": "",
-          "type": "object",
+          "type": "string",
           "description": "Sync Mode",
           "enum": [
             "SpecificOrganizations",
@@ -71,7 +71,7 @@
         },
         "timeframe_months": {
           "title": "",
-          "type": "object",
+          "type": "string",
           "description": "Number of months' worth of reporting data you'd like to include in your initial sync. This cannot be modified once connection is created. <br> <strong>NOTE:</strong> The more months of reporting data you sync, the longer your initial sync will take.",
           "enum": [
             "TWENTY_FOUR",
@@ -83,7 +83,7 @@
         },
         "timezone_mode": {
           "title": "",
-          "type": "object",
+          "type": "string",
           "description": "Determines whether to use UTC or the users timezone from the apple account",
           "enum": [
             "UserTimezone",

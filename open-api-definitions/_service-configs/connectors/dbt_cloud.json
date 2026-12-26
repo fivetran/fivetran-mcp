@@ -16,7 +16,7 @@
           "description": "Your dbt platform access url."
         },
         "sub_domain": {
-          "type": "object",
+          "type": "string",
           "description": "Your dbt platform API server region.",
           "enum": [
             "",

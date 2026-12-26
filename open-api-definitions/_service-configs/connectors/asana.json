@@ -6,7 +6,7 @@
       "properties": {
         "authentication_method": {
           "title": "",
-          "type": "object",
+          "type": "string",
           "description": "The authentication method to use. Can be either `OAUTH` or `PERSONAL_ACCESS_TOKEN`.",
           "enum": [
             "PERSONAL_ACCESS_TOKEN",
@@ -31,7 +31,7 @@
         },
         "sync_mode": {
           "title": "",
-          "type": "object",
+          "type": "string",
           "description": "Whether to sync all projects or specific projects.",
           "enum": [
             "AllProjects",

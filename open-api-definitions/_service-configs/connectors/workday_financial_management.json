@@ -6,7 +6,7 @@
       "properties": {
         "auth_mode": {
           "title": "",
-          "type": "object",
+          "type": "string",
           "description": "Authentication Mode",
           "enum": [
             "BASIC",

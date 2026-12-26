@@ -11,7 +11,7 @@
           "format": "password"
         },
         "sandbox_account": {
-          "type": "object",
+          "type": "string",
           "description": "Your GoCardless account type.",
           "enum": [
             "api",

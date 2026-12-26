@@ -95,3 +95,33 @@ def test_azure_sql_db_real_spec_has_schema_prefix_required():
     config = cfg["properties"]["config"]
     assert "schema_prefix" in config["properties"]
     assert config["required"] == ["schema_prefix"]
+
+
+def test_tool_title_title_cases_words_and_upper_cases_acronyms():
+    assert split_mod._tool_title("connections_read") == "Connections Read"
+    assert split_mod._tool_title("connector_sdk_write") == "Connector SDK Write"
+    assert split_mod._tool_title("hvr_write") == "HVR Write"
+    assert (
+        split_mod._tool_title("external_secrets_managers_entities_read")
+        == "External Secrets Managers Entities Read"
+    )
+
+
+def test_tools_index_rows_carry_a_title():
+    entries = [
+        {"name": "list_things", "resource": "connector-sdk", "scope": "read"},
+        {"name": "gone", "resource": "certificates", "scope": "write", "deprecated": True},
+    ]
+    tools = split_mod._build_tools_index(entries)
+    assert [(t["name"], t["title"]) for t in tools] == [
+        ("connector_sdk_read", "Connector SDK Read")
+    ]
+
+
+def test_manifest_tools_all_have_titles():
+    manifest = json.loads(
+        (REPO_ROOT / "open-api-definitions" / "endpoints.json").read_text(encoding="utf-8")
+    )
+    assert manifest["tools"]
+    for tool in manifest["tools"]:
+        assert tool["title"] == split_mod._tool_title(tool["name"])

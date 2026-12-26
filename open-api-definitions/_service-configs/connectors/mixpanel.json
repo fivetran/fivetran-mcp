@@ -10,7 +10,7 @@
           "description": "Date from which data needs to be synced."
         },
         "historical_sync_time_frame": {
-          "type": "object",
+          "type": "string",
           "description": "Should sync all data or adhere to `backward_sync_limit_date`",
           "enum": [
             "ALL_TIME",
@@ -23,7 +23,7 @@
           "description": "Project ID"
         },
         "region": {
-          "type": "object",
+          "type": "string",
           "description": "Data Region",
           "enum": [
             "{\"defaultUrl\":\"mixpanel.com\",\"exportUrl\":\"data.mixpanel.com\"}",

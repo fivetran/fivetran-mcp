@@ -21,7 +21,7 @@
           "format": "password"
         },
         "data_center": {
-          "type": "object",
+          "type": "string",
           "description": "Your Brightpearl data center.",
           "enum": [
             "euw1",

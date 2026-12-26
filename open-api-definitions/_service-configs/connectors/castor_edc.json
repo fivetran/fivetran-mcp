@@ -16,7 +16,7 @@
           "format": "password"
         },
         "server": {
-          "type": "object",
+          "type": "string",
           "description": "Your Castor EDC server.",
           "enum": [
             "data",

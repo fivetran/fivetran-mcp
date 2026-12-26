@@ -6,7 +6,7 @@
       "properties": {
         "auth": {
           "title": "",
-          "type": "object",
+          "type": "string",
           "description": "Authentication type (TOKEN or OAUTH2)",
           "enum": [
             "OAUTH2",

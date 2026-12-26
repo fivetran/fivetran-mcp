@@ -11,7 +11,7 @@
         },
         "binary_representation": {
           "title": "",
-          "type": "object",
+          "type": "string",
           "description": "How binary data is represented in the database. Possible values: 'Base64' (default), 'Uuid'.",
           "enum": [
             "Base64",
@@ -20,7 +20,7 @@
         },
         "connection_type": {
           "title": "",
-          "type": "object",
+          "type": "string",
           "description": "Possible values:`Directly`, `PrivateLink`. `Directly` is the default value",
           "enum": [
             "Directly",
@@ -54,7 +54,7 @@
         },
         "packing_mode": {
           "title": "",
-          "type": "object",
+          "type": "string",
           "description": "Indicates the desired sync pack mode. Accepted values are `UsePackedModeOnly` and `UseUnpackedModeOnly`. `SelectTablesForPackedMode` is deprecated. ",
           "enum": [
             "UsePackedModeOnly",
@@ -69,7 +69,7 @@
         },
         "ssh_algorithm": {
           "title": "",
-          "type": "object",
+          "type": "string",
           "description": "SSH Key Type",
           "enum": [
             "RSA",

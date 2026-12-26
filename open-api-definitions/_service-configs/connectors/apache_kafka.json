@@ -23,7 +23,7 @@
         },
         "message_type": {
           "title": "",
-          "type": "object",
+          "type": "string",
           "description": "Kafka message type.",
           "enum": [
             "Text",
@@ -34,7 +34,7 @@
         },
         "sasl_mechanism": {
           "title": "",
-          "type": "object",
+          "type": "string",
           "description": "SASL Mechanism",
           "enum": [
             "PLAIN",
@@ -107,7 +107,7 @@
         },
         "security_protocol": {
           "title": "",
-          "type": "object",
+          "type": "string",
           "description": "Security protocol for Kafka interaction.",
           "enum": [
             "SASL",
@@ -127,7 +127,7 @@
         },
         "ssh_algorithm": {
           "title": "",
-          "type": "object",
+          "type": "string",
           "description": "SSH Key Type",
           "enum": [
             "RSA",
@@ -136,7 +136,7 @@
         },
         "sync_type": {
           "title": "",
-          "type": "object",
+          "type": "string",
           "description": "Kafka sync type.  Unpacked messages must be valid JSON.",
           "enum": [
             "Packed",

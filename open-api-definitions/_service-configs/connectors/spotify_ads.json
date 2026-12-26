@@ -24,7 +24,7 @@
             "properties": {
               "dimension": {
                 "title": "",
-                "type": "object",
+                "type": "string",
                 "description": "The dimension (entity_type) to sync.",
                 "enum": [
                   "AD_ACCOUNT",
@@ -39,7 +39,7 @@
                 "description": "A list of the fields (metrics) to sync.",
                 "items": {
                   "title": "",
-                  "type": "object",
+                  "type": "string",
                   "description": "",
                   "enum": [
                     "CTR",
@@ -78,7 +78,7 @@
               },
               "granularity": {
                 "title": "",
-                "type": "object",
+                "type": "string",
                 "description": "The report granularity.",
                 "enum": [
                   "HOUR",
@@ -96,7 +96,7 @@
         },
         "sync_mode": {
           "title": "",
-          "type": "object",
+          "type": "string",
           "description": "Whether to sync all ad accounts or specific ad accounts.",
           "enum": [
             "ALL_ACCOUNTS",
@@ -105,7 +105,7 @@
         },
         "timeframe_months": {
           "title": "",
-          "type": "object",
+          "type": "string",
           "description": "The number of months' worth of reporting data you'd like to include in your initial sync. This cannot be modified once the connector is created. Default value: `SIX`.",
           "enum": [
             "TWENTY_FOUR",

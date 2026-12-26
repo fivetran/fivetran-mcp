@@ -41,6 +41,7 @@
               "AWS_AP_NORTHEAST_2",
               "AWS_AP_SOUTHEAST_1",
               "AWS_AP_SOUTHEAST_2",
+              "AWS_AP_SOUTHEAST_3",
               "AWS_EU_CENTRAL_1",
               "AWS_EU_NORTH_1",
               "AWS_EU_WEST_1",
@@ -48,6 +49,7 @@
               "AWS_EU_WEST_3",
               "AWS_AP_SOUTH_1",
               "AWS_CA_CENTRAL_1",
+              "AWS_SA_EAST_1",
               "AWS_US_GOV_WEST_1",
               "AZURE_EASTUS2",
               "AZURE_AUSTRALIAEAST",
@@ -154,6 +156,7 @@
                   "AWS_AP_NORTHEAST_2",
                   "AWS_AP_SOUTHEAST_1",
                   "AWS_AP_SOUTHEAST_2",
+                  "AWS_AP_SOUTHEAST_3",
                   "AWS_EU_CENTRAL_1",
                   "AWS_EU_NORTH_1",
                   "AWS_EU_WEST_1",
@@ -161,6 +164,7 @@
                   "AWS_EU_WEST_3",
                   "AWS_AP_SOUTH_1",
                   "AWS_CA_CENTRAL_1",
+                  "AWS_SA_EAST_1",
                   "AWS_US_GOV_WEST_1",
                   "AZURE_EASTUS2",
                   "AZURE_AUSTRALIAEAST",
@@ -216,7 +220,8 @@
                 "description": "The DNS name of the PrivateLink endpoint service."
               },
               "account_id": {
-                "type": "string"
+                "type": "string",
+                "x-terraform-ignore": "owning account, derived from the API key, not user-managed configuration"
               },
               "cloud_provider": {
                 "type": "string",
@@ -242,7 +247,8 @@
               },
               "resource_upstream_status": {
                 "type": "string",
-                "description": "The upstream status of the PrivateLink resource as reported by the cloud provider."
+                "description": "The upstream status of the PrivateLink resource as reported by the cloud provider.",
+                "x-terraform-ignore": "upstream resource status reported by the server"
               }
             }
           }

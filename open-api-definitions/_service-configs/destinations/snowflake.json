@@ -11,7 +11,7 @@
         },
         "auth": {
           "title": "",
-          "type": "object",
+          "type": "string",
           "description": "Password-based or key-based authentication type",
           "enum": [
             "PASSWORD",
@@ -27,7 +27,7 @@
         },
         "aws_bucket_auth_type": {
           "title": "",
-          "type": "object",
+          "type": "string",
           "description": "Type of authentication configured for the S3 bucket you want to use to stage your data. Use this parameter only if you are using Hybrid Deployment and want to use an S3 bucket to stage your data.",
           "enum": [
             "IAM_ROLE",
@@ -52,7 +52,7 @@
         },
         "connection_type": {
           "title": "",
-          "type": "object",
+          "type": "string",
           "description": "Connection method. Default value: `Directly`.",
           "enum": [
             "Directly",
@@ -83,7 +83,7 @@
         },
         "external_stage_storage_provider": {
           "title": "",
-          "type": "object",
+          "type": "string",
           "description": "External stage storage provider[Internal, S3, Azure,GCS]",
           "enum": [
             "S3",
@@ -94,7 +94,7 @@
         },
         "external_storage_cloud_provider": {
           "title": "",
-          "type": "object",
+          "type": "string",
           "description": "The cloud service provider you want to use for staging data. Use this parameter only if you are using Hybrid Deployment.",
           "enum": [
             "AZURE",
@@ -174,7 +174,7 @@
         },
         "table_type": {
           "title": "",
-          "type": "object",
+          "type": "string",
           "description": "Determines how tables are stored: `NATIVE` writes Snowflake Native Tables using Snowflake compute, while `LAKEHOUSE` writes Iceberg tables to a managed data lake to reduce Snowflake ingestion cost. `LAKEHOUSE` is not supported for Hybrid Deployment destinations.",
           "enum": [
             "NATIVE",

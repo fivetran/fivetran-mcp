@@ -16,7 +16,7 @@
         },
         "auth_type": {
           "title": "",
-          "type": "object",
+          "type": "string",
           "description": "Authentication used by client to authenticate with google",
           "enum": [
             "OAUTH2",
@@ -43,7 +43,7 @@
             "properties": {
               "config_type": {
                 "title": "",
-                "type": "object",
+                "type": "string",
                 "description": "Whether to use the Prebuilt Reports or Custom Reports.",
                 "enum": [
                   "CUSTOM",
@@ -67,7 +67,7 @@
               },
               "filter_type": {
                 "title": "",
-                "type": "object",
+                "type": "string",
                 "description": "Filter type for reports request. Possible values are INCLUDE and EXCLUDE",
                 "enum": [
                   "EXCLUDE",
@@ -93,7 +93,7 @@
                     },
                     "filter_type": {
                       "title": "",
-                      "type": "object",
+                      "type": "string",
                       "description": "Filter type for reports request. Possible values are INCLUDE and EXCLUDE",
                       "enum": [
                         "EXCLUDE",
@@ -117,7 +117,7 @@
                     },
                     "match_type": {
                       "title": "",
-                      "type": "object",
+                      "type": "string",
                       "description": "The filter match type.",
                       "enum": [
                         "EXACT",
@@ -140,7 +140,7 @@
               },
               "prebuilt_report": {
                 "title": "",
-                "type": "object",
+                "type": "string",
                 "description": "The name of the Prebuilt Report from which the connector will sync the data.",
                 "enum": [
                   "ECOMMERCE_PURCHASES_ITEM_CATEGORY_5_REPORT",
@@ -208,7 +208,7 @@
               },
               "time_aggregation_granularity": {
                 "title": "",
-                "type": "object",
+                "type": "string",
                 "description": "The report data aggregation time granularity.",
                 "enum": [
                   "YEARLY",
@@ -223,7 +223,7 @@
         },
         "sync_mode": {
           "title": "",
-          "type": "object",
+          "type": "string",
           "description": "Whether to sync all accounts or specific accounts.",
           "enum": [
             "ALL_ACCOUNTS",
@@ -232,7 +232,7 @@
         },
         "timeframe_months": {
           "title": "",
-          "type": "object",
+          "type": "string",
           "description": "The number of months' worth of reporting data you'd like to include in your initial sync. A change of this value will trigger a re-sync for enabled reports during the next connector sync. The default value: `TWELVE`.",
           "enum": [
             "TWENTY_FOUR",

@@ -6,7 +6,7 @@
       "properties": {
         "auth_type": {
           "title": "",
-          "type": "object",
+          "type": "string",
           "description": "Specifies the authentication types for Fivetran to connect to Databricks.",
           "enum": [
             "PERSONAL_ACCESS_TOKEN",
@@ -20,7 +20,7 @@
         },
         "bucket_owner": {
           "title": "",
-          "type": "object",
+          "type": "string",
           "description": "",
           "enum": [
             "FIVETRAN",
@@ -39,7 +39,7 @@
         },
         "connection_type": {
           "title": "",
-          "type": "object",
+          "type": "string",
           "description": "connection type",
           "enum": [
             "Directly",
@@ -55,7 +55,7 @@
         },
         "databricks_connection_type": {
           "title": "",
-          "type": "object",
+          "type": "string",
           "description": "Specifies how you want Fivetran to connect to the Databricks account associated with Unity Catalog. Default value: `Directly`.",
           "enum": [
             "Directly",
@@ -97,7 +97,7 @@
         },
         "one_lake_auth_type": {
           "title": "",
-          "type": "object",
+          "type": "string",
           "description": "(Immutable) Authentication type for OneLake. Default value: `ServicePrincipal`.",
           "enum": [
             "SERVICE_PRINCIPAL",
@@ -202,7 +202,7 @@
         },
         "snapshot_retention_period": {
           "title": "",
-          "type": "object",
+          "type": "string",
           "description": "Specifies how long you want us to retain your table snapshots. We delete the snapshots that are older than the retention period during our table maintenance operations. Default value: `ONE_WEEK`.",
           "enum": [
             "TWO_WEEKS",
@@ -219,7 +219,7 @@
         },
         "storage_provider": {
           "title": "",
-          "type": "object",
+          "type": "string",
           "description": "The cloud storage provider you want to use for your data lake.",
           "enum": [
             "ADLS",

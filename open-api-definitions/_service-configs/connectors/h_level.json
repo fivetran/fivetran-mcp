@@ -21,7 +21,7 @@
           "description": "Your HighLevel location ID."
         },
         "sub_domain": {
-          "type": "object",
+          "type": "string",
           "description": "Your HighLevel subdomain.",
           "enum": [
             "leadconnectorhq",

@@ -3,12 +3,11 @@
   "properties": {
     "config": {
       "type": "object",
+      "description": "",
+      "required": [
+        "schema"
+      ],
       "properties": {
-        "sub_domain": {
-          "title": "",
-          "type": "string",
-          "description": "Your WordPress subdomain."
-        },
         "schema": {
           "title": "Destination schema name",
           "type": "string",
@@ -19,11 +18,7 @@
           "type": "string",
           "description": "Destination table. Table is permanent and cannot be changed after connection creation"
         }
-      },
-      "description": "",
-      "required": [
-        "schema"
-      ]
+      }
     },
     "auth": {
       "type": "object",

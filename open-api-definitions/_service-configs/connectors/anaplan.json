@@ -6,7 +6,7 @@
       "properties": {
         "auth_mode": {
           "title": "",
-          "type": "object",
+          "type": "string",
           "description": "The Anaplan authentication method.",
           "enum": [
             "Basic",
@@ -33,7 +33,7 @@
         },
         "region": {
           "title": "",
-          "type": "object",
+          "type": "string",
           "description": "Your Anaplan account region",
           "enum": [
             "EU",
@@ -54,7 +54,7 @@
         },
         "sync_mode": {
           "title": "",
-          "type": "object",
+          "type": "string",
           "description": "Whether to sync all exports or specific exports.",
           "enum": [
             "SpecificExports",

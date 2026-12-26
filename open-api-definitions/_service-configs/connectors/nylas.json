@@ -11,7 +11,7 @@
           "format": "password"
         },
         "sub_domain": {
-          "type": "object",
+          "type": "string",
           "description": "Your Nylas subdomain.",
           "enum": [
             "ireland.api",

@@ -5,7 +5,7 @@
       "type": "object",
       "properties": {
         "api_environment": {
-          "type": "object",
+          "type": "string",
           "description": "Your Afterpay API environment.",
           "enum": [
             "global-api-sandbox",

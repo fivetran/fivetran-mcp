@@ -22,7 +22,7 @@
         },
         "sync_type": {
           "title": "",
-          "type": "object",
+          "type": "string",
           "description": "The Segment connector sync type.",
           "enum": [
             "S3",

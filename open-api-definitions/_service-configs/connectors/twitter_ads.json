@@ -19,9 +19,14 @@
           "type": "boolean",
           "description": "Custom API credentials"
         },
+        "resync_on_timeframe_change": {
+          "title": "",
+          "type": "boolean",
+          "description": "Parameter defining whether an increase of `timeframe_months` syncs the additional older data of report tables during the next connector sync. When `false`, the new time frame is applied only after a historical resync of the connector or of a table. Default value: `TRUE`."
+        },
         "sync_mode": {
           "title": "",
-          "type": "object",
+          "type": "string",
           "description": "Whether to sync all accounts or specific accounts.",
           "enum": [
             "AllAccounts",
@@ -30,7 +35,7 @@
         },
         "timeframe_months": {
           "title": "",
-          "type": "object",
+          "type": "string",
           "description": "Historical sync timeframe in months.",
           "enum": [
             "TWENTY_FOUR",

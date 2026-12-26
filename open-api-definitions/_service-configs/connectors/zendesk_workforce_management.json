@@ -10,6 +10,25 @@
           "description": "Your Zendesk Workforce Management API token.",
           "format": "password"
         },
+        "auth_type": {
+          "type": "string",
+          "description": "The authentication method you want to use for your connection: API token or OAuth 2.0",
+          "enum": [
+            "api_token",
+            "oauth_2"
+          ]
+        },
+        "client_id": {
+          "title": "",
+          "type": "string",
+          "description": "Your Zendesk Workforce Management client ID."
+        },
+        "client_secret": {
+          "title": "",
+          "type": "string",
+          "description": "Your Zendesk Workforce Management client secret.",
+          "format": "password"
+        },
         "email_id": {
           "title": "",
           "type": "string",

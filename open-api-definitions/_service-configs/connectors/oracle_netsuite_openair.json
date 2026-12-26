@@ -21,7 +21,7 @@
           "description": "Your NetSuite SuiteProjects Pro company ID."
         },
         "environment": {
-          "type": "object",
+          "type": "string",
           "description": "Your NetSuite SuiteProjects Pro environment.",
           "enum": [
             "sandbox.netsuitesuiteprojectspro.com",

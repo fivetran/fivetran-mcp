@@ -5,7 +5,7 @@
       "type": "object",
       "properties": {
         "auth_type": {
-          "type": "object",
+          "type": "string",
           "description": "Your ShipHero authentication method. Defaults to `username_password`. Use `refresh_token` to provide a token generated in ShipHero.",
           "enum": [
             "refresh_token",

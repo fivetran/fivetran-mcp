@@ -16,7 +16,7 @@
       "name": "schemaName",
       "in": "path",
       "required": true,
-      "description": "The schema name as stored in the connection schema config. This value is case-sensitive; an incorrect case results in an HTTP 404 error.",
+      "description": "The schema name as stored in the connection schema config: the key under `schemas` in the [Retrieve Connection Schema Config](https://fivetran.com/docs/developer-resources/rest-api/api-reference/connection-schema/connection-schema-config) response. Do not use `name_in_destination`. This value is case-sensitive; an incorrect case results in an HTTP 404 error.",
       "schema": {
         "type": "string"
       }
@@ -25,7 +25,7 @@
       "name": "tableName",
       "in": "path",
       "required": true,
-      "description": "The table name as stored in the connection schema config. This value is case-sensitive; an incorrect case results in an HTTP 404 error.",
+      "description": "The table name as stored in the connection schema config: the key under `tables` in the [Retrieve Connection Schema Config](https://fivetran.com/docs/developer-resources/rest-api/api-reference/connection-schema/connection-schema-config) response. Do not use `name_in_destination`. This value is case-sensitive; an incorrect case results in an HTTP 404 error.",
       "schema": {
         "type": "string"
       }
@@ -34,7 +34,7 @@
       "name": "columnName",
       "in": "path",
       "required": true,
-      "description": "The column name as stored in the connection schema config. This value is case-sensitive; an incorrect case results in an HTTP 404 error.",
+      "description": "The column name as stored in the connection schema config: the key under `columns` in the [Retrieve Connection Schema Config](https://fivetran.com/docs/developer-resources/rest-api/api-reference/connection-schema/connection-schema-config) or Retrieve Source Table Columns Config response. Do not use `name_in_destination`. This value is case-sensitive; an incorrect case results in an HTTP 404 error.",
       "schema": {
         "type": "string"
       }

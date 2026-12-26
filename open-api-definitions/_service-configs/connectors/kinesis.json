@@ -11,7 +11,7 @@
         },
         "json_delivery_mode": {
           "title": "",
-          "type": "object",
+          "type": "string",
           "description": "Control how your JSON data is delivered into your destination",
           "enum": [
             "Packed",

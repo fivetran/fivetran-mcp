@@ -176,7 +176,8 @@
                               "description": "The list of the transformation identifiers to be used for the integrated schedule or custom scheduling with smart syncing enabled",
                               "items": {
                                 "type": "string"
-                              }
+                              },
+                              "x-terraform-ignore": "not yet supported by the Terraform provider, see RD-1349069"
                             },
                             "smart_syncing": {
                               "type": "boolean",

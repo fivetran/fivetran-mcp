@@ -5,7 +5,7 @@
       "type": "object",
       "properties": {
         "account_status": {
-          "type": "object",
+          "type": "string",
           "description": "Your Fireworks AI account plan, either Free tier (no active credits) or Paid tier (active credits). Fireworks applies request limits across the entire account.",
           "enum": [
             "8",

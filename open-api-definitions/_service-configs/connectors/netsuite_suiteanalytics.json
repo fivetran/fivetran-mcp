@@ -35,7 +35,7 @@
         },
         "datasource": {
           "title": "",
-          "type": "object",
+          "type": "string",
           "description": "The NetSuite data source value: `NetSuite.com`.",
           "enum": [
             "NetSuite2.com",

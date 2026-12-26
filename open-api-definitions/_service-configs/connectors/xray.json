@@ -16,7 +16,7 @@
           "format": "password"
         },
         "region": {
-          "type": "object",
+          "type": "string",
           "description": "Your Xray region.",
           "enum": [
             "au.xray.cloud.getxray.app",

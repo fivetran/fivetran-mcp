@@ -6,7 +6,7 @@
       "properties": {
         "abs_connection_method": {
           "title": "",
-          "type": "object",
+          "type": "string",
           "description": "Azure Blob Storage connection method",
           "enum": [
             "SSH_TUNNEL",
@@ -112,7 +112,7 @@
         },
         "source": {
           "title": "",
-          "type": "object",
+          "type": "string",
           "description": "The data source.",
           "enum": [
             "S3",
@@ -123,7 +123,7 @@
         },
         "ssh_algorithm": {
           "title": "",
-          "type": "object",
+          "type": "string",
           "description": "SSH Key Type",
           "enum": [
             "RSA",

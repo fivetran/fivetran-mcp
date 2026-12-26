@@ -5,7 +5,7 @@
       "type": "object",
       "properties": {
         "blockchain": {
-          "type": "object",
+          "type": "string",
           "description": "Your Rarible Blockchain.",
           "enum": [
             "POLYGON",

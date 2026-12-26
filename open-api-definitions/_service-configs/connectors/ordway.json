@@ -5,7 +5,7 @@
       "type": "object",
       "properties": {
         "account": {
-          "type": "object",
+          "type": "string",
           "description": "Your Ordway account type.",
           "enum": [
             "https://api.ordwaylabs.com",

@@ -12,7 +12,7 @@
         },
         "historical_sync_limit": {
           "title": "",
-          "type": "object",
+          "type": "string",
           "description": "The time range for which historical data should be synced. Default value: `ALL_TIME`.",
           "enum": [
             "ALL_TIME",
@@ -26,7 +26,7 @@
         },
         "packing_mode": {
           "title": "",
-          "type": "object",
+          "type": "string",
           "description": "Packing mode for EVENT and PERSON tables.",
           "enum": [
             "UNPACKED",
@@ -43,7 +43,7 @@
             "properties": {
               "breakdown": {
                 "title": "",
-                "type": "object",
+                "type": "string",
                 "description": "Optional breakdown for Form Series reports. Select Form version ID to group data by individual form versions, or Form ID to group data by form only.",
                 "enum": [
                   "form_version_id",
@@ -57,7 +57,7 @@
               },
               "interval": {
                 "title": "",
-                "type": "object",
+                "type": "string",
                 "description": "The interval used in the API calls to retrieve the reports.",
                 "enum": [
                   "WEEKLY",
@@ -89,7 +89,7 @@
               },
               "type": {
                 "title": "",
-                "type": "object",
+                "type": "string",
                 "description": "The type of the custom report.",
                 "enum": [
                   "SEGMENT",

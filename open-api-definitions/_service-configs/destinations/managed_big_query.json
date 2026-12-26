@@ -11,7 +11,7 @@
         },
         "data_set_location": {
           "title": "",
-          "type": "object",
+          "type": "string",
           "description": "",
           "enum": [
             "EU",

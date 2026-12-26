@@ -12,7 +12,7 @@
         },
         "auth_mode": {
           "title": "",
-          "type": "object",
+          "type": "string",
           "description": "Authorization type.",
           "enum": [
             "OAuth2",
@@ -21,7 +21,7 @@
         },
         "region": {
           "title": "",
-          "type": "object",
+          "type": "string",
           "description": "The Smartsheet data region for your account. Can be COM, EU, or AU.",
           "enum": [
             "COM",

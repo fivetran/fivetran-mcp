@@ -17,7 +17,7 @@
         },
         "historical_sync_time_frame": {
           "title": "",
-          "type": "object",
+          "type": "string",
           "description": "Used to configure Historical sync timeframe for selected tables.",
           "enum": [
             "ALL_TIME",

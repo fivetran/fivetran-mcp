@@ -5,7 +5,7 @@
       "type": "object",
       "properties": {
         "api_environment": {
-          "type": "object",
+          "type": "string",
           "description": "Your TikTok Organic API environment.",
           "enum": [
             "business-api.tiktok.com",

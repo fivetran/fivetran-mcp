@@ -746,6 +746,7 @@ _TOOL_ANNOTATIONS: dict[str, ToolAnnotations] = {
 _TOOLS = [
     Tool(
         name="list_endpoints",
+        title="List Endpoints",
         description=(
             "Discover Fivetran API endpoints. With no arguments, returns "
             "{categories: {category: count}, callable_counts: {category: n}, total: N}. "
@@ -776,6 +777,7 @@ _TOOLS = [
     ),
     Tool(
         name="get_schema",
+        title="Get Schema",
         description=(
             "Return the full schema for a Fivetran endpoint — description, parameters, "
             "request body schema, response schema. Provide `service` (e.g. 'postgres') "
@@ -886,6 +888,7 @@ def configure(
     for _t in GENERATED_TOOLS:
         kwargs: dict[str, Any] = {
             "name": _t["name"],
+            "title": _t["title"],
             "description": _tool_description(_t),
             "inputSchema": _RESOURCE_ACTION_INPUT_SCHEMA,
             "annotations": _TOOL_ANNOTATIONS[_t["action"]],

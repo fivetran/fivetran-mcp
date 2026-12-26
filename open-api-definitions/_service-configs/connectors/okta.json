@@ -11,7 +11,7 @@
           "format": "password"
         },
         "domain": {
-          "type": "object",
+          "type": "string",
           "description": "Your Okta domain.",
           "enum": [
             "",

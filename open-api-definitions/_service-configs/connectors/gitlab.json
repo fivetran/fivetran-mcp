@@ -5,7 +5,7 @@
       "type": "object",
       "properties": {
         "auth": {
-          "type": "object",
+          "type": "string",
           "description": "Your GitLab auth type.",
           "enum": [
             "oauth_2",
@@ -13,7 +13,7 @@
           ]
         },
         "base_url": {
-          "type": "object",
+          "type": "string",
           "description": "Your GitLab base URL.",
           "enum": [
             "",
@@ -47,6 +47,19 @@
           "type": "string",
           "description": "Your GitLab personal access token.",
           "format": "password"
+        },
+        "project_visibility": {
+          "type": "array",
+          "description": "The visibility levels of the GitLab projects to sync. You cannot change this value after you set up the connection. Possible values: `private`, `internal`, `public`.",
+          "items": {
+            "type": "string",
+            "description": "The visibility levels of the GitLab projects to sync. You cannot change this value after you set up the connection. Possible values: `private`, `internal`, `public`.",
+            "enum": [
+              "private",
+              "internal",
+              "public"
+            ]
+          }
         },
         "schema": {
           "title": "Destination schema name",

@@ -5,7 +5,7 @@
       "type": "object",
       "properties": {
         "base_url": {
-          "type": "object",
+          "type": "string",
           "description": "Your 360Learning base URL.",
           "enum": [
             "us.360learning",

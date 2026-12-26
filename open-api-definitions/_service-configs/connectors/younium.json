@@ -5,7 +5,7 @@
       "type": "object",
       "properties": {
         "auth_environment": {
-          "type": "object",
+          "type": "string",
           "description": "Your Younium auth environment. Use this parameter only if you want the connection to authenticate using OAuth 2.0.",
           "enum": [
             "younium-identity-server-sandbox.azurewebsites.net",
@@ -13,7 +13,7 @@
           ]
         },
         "auth_type": {
-          "type": "object",
+          "type": "string",
           "description": "The authentication method you want to use for your connection.",
           "enum": [
             "jwt_auth",
@@ -32,7 +32,7 @@
           "format": "password"
         },
         "environment": {
-          "type": "object",
+          "type": "string",
           "description": "Your Younium API environment. Use this parameter only if you want the connection to authenticate using OAuth 2.0.",
           "enum": [
             "apisanbox",
@@ -42,7 +42,7 @@
           ]
         },
         "jwt_environment": {
-          "type": "object",
+          "type": "string",
           "description": "Your Younium API environment. Use this parameter only if you want the connection to authenticate using a JWT token.",
           "enum": [
             "api.us",

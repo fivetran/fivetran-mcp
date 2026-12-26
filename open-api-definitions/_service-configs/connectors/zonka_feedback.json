@@ -11,7 +11,7 @@
           "format": "password"
         },
         "data_center_id": {
-          "type": "object",
+          "type": "string",
           "description": "Your Zonka Feedback data center ID.",
           "enum": [
             "us1",

@@ -11,7 +11,7 @@
           "format": "password"
         },
         "product": {
-          "type": "object",
+          "type": "string",
           "description": "Your Webconnex product.",
           "enum": [
             "redpodium.com",

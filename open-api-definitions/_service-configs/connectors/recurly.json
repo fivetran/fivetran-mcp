@@ -11,7 +11,7 @@
           "format": "password"
         },
         "region": {
-          "type": "object",
+          "type": "string",
           "description": "Your Recurly region.",
           "enum": [
             "v3.eu",

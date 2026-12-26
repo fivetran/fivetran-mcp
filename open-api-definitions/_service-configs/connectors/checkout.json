@@ -21,7 +21,7 @@
           "description": "Your Checkout.com entity ID."
         },
         "environment": {
-          "type": "object",
+          "type": "string",
           "description": "Your Checkout.com environment.",
           "enum": [
             "sandbox.checkout",

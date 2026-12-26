@@ -488,13 +488,26 @@ def _summary_with_prefix(method: str, summary: str, description: str) -> str:
     return summary
 
 
+# Words that read as acronyms in a tool title and so get upper-cased whole.
+_TITLE_ACRONYMS = {'hvr', 'sdk'}
+
+
+def _tool_title(name: str) -> str:
+    """Display title for a tool name: `connector_sdk_read` -> `Connector SDK Read`."""
+    return ' '.join(
+        word.upper() if word in _TITLE_ACRONYMS else word.capitalize()
+        for word in name.split('_')
+    )
+
+
 def _build_tools_index(entries: list[dict]) -> list[dict]:
     """One row per (resource, action) pair that has ≥1 non-deprecated endpoint.
 
     A pair whose every endpoint is deprecated (today: `certificates:write` — only
     `approve_certificate`, deprecated) gets no tool: it would exist solely to expose
     a dead endpoint. Tool name normalizes `-` to `_` so `system-keys` becomes
-    `system_keys_delete` rather than `system-keys_delete`.
+    `system_keys_delete` rather than `system-keys_delete`. Each row also carries a
+    `title`, the human-readable display name the server hands clients.
     """
     groups: dict[tuple[str, str], list[dict]] = defaultdict(list)
     for e in entries:
@@ -505,8 +518,10 @@ def _build_tools_index(entries: list[dict]) -> list[dict]:
         if not live:
             continue
         prefix = resource.replace('-', '_')
+        name = f'{prefix}_{action}'
         tools.append({
-            'name': f'{prefix}_{action}',
+            'name': name,
+            'title': _tool_title(name),
             'resource': resource,
             'action': action,
             'endpoints': len(live),

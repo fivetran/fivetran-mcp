@@ -1,5 +1,5 @@
 {
-  "description": "⚠️ WRITE OPERATION - Confirm with user before calling. Creates a new user in your Fivetran account.\n\nFor a regular user, an invitation email is sent, and the user must accept it before gaining access; their details are accessible through the API in the meantime.\n\nFor a service account, the user gets created immediately with no invitation or email validation required.\n\n> Note: A service account user can't create another service account user.\n",
+  "description": "⚠️ WRITE OPERATION - Confirm with user before calling. Creates a new user in your Fivetran account.\n\nFor a regular user, an invitation email is sent, and the user must accept it before gaining access; their details are accessible through the API in the meantime.\n\nFor a service account, the user gets created immediately with no invitation or email validation required.\n\n> Note: A service account user can't create another service account user.\n\n> Note: If your account limits allowed email domains, the user's email must be in one of the allowed domains. Otherwise, the request fails with a `400` response that lists the rejected email address.\n",
   "path": "/v1/users",
   "method": "POST",
   "request_body": {
@@ -102,7 +102,8 @@
               },
               "active": {
                 "type": "boolean",
-                "description": "The field indicates if the user is an active Fivetran account user."
+                "description": "The field indicates if the user is an active Fivetran account user.",
+                "x-terraform-ignore": "set through SCIM provisioning, not the REST API"
               },
               "given_name": {
                 "type": "string",
@@ -128,11 +129,13 @@
                 "enum": [
                   "REGULAR_USER",
                   "SERVICE_ACCOUNT"
-                ]
+                ],
+                "x-terraform-ignore": "user_type is not a public input yet (hidden on create); review for inclusion when it is"
               },
               "has_api_key": {
                 "type": "boolean",
-                "description": "Indicates whether the user has an assigned API key, including expired keys. Accepted values: `true` or `false`."
+                "description": "Indicates whether the user has an assigned API key, including expired keys. Accepted values: `true` or `false`.",
+                "x-terraform-ignore": "reported by the server, not user-managed configuration"
               }
             }
           }

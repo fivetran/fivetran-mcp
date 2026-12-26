@@ -17,7 +17,7 @@
           "format": "password"
         },
         "sub_domain": {
-          "type": "object",
+          "type": "string",
           "description": "Your Absorb LMS subdomain.",
           "enum": [
             "rest.sandbox.myabsorb.eu",

@@ -6,7 +6,7 @@
       "properties": {
         "account_region": {
           "title": "",
-          "type": "object",
+          "type": "string",
           "description": "If your Iterable account URL starts with `https://app.eu.iterable.com` then provide `EU` else `US`",
           "enum": [
             "EU",
@@ -21,7 +21,7 @@
         },
         "custom_event_sync_mode": {
           "title": "",
-          "type": "object",
+          "type": "string",
           "description": "Custom Events Sync Mode.",
           "enum": [
             "SelectedEvents",
@@ -51,7 +51,7 @@
         },
         "historical_sync_limit": {
           "title": "",
-          "type": "object",
+          "type": "string",
           "description": "The time range for which historical data should be synced. Default value: `All Time`.",
           "enum": [
             "ALL_TIME",
@@ -65,7 +65,7 @@
         },
         "sync_mode": {
           "title": "",
-          "type": "object",
+          "type": "string",
           "description": "Events Sync Mode.",
           "enum": [
             "SelectedEvents",
@@ -74,7 +74,7 @@
         },
         "webhook_auth_type": {
           "title": "",
-          "type": "object",
+          "type": "string",
           "description": "The authentication method for the Iterable webhook. Accepted values: `NoAuth`, `Basic`, `OAuth2`.",
           "enum": [
             "Basic",

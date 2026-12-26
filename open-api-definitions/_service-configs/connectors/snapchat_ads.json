@@ -6,7 +6,7 @@
       "properties": {
         "account_sync_mode": {
           "title": "",
-          "type": "object",
+          "type": "string",
           "description": "Whether to sync all accounts or specific accounts. Default value: `AllAccounts`.",
           "enum": [
             "AllAccounts",
@@ -33,7 +33,7 @@
             "properties": {
               "action_report_time": {
                 "title": "",
-                "type": "object",
+                "type": "string",
                 "description": "[Determines if reports will be based on impression or conversion time](/docs/connectors/applications/snapchat-ads/custom-reports)",
                 "enum": [
                   "impression",
@@ -51,7 +51,7 @@
                 "description": "[List of Core, Additional and Conversion Metrics Stats Fields](/docs/connectors/applications/snapchat-ads/custom-reports#basemetricsfields).",
                 "items": {
                   "title": "",
-                  "type": "object",
+                  "type": "string",
                   "description": "",
                   "enum": [
                     "quartile_2",
@@ -61,6 +61,7 @@
                     "play_time_millis",
                     "conversion_login",
                     "avg_screen_time_millis",
+                    "conversion_promotion_card_view",
                     "conversion_page_views",
                     "saves",
                     "video_views",
@@ -73,12 +74,14 @@
                     "attachment_total_view_time_millis",
                     "conversion_add_to_wishlist",
                     "avg_position_screen_time_millis",
+                    "conversion_promotion_view_value",
                     "conversion_visit_value",
                     "story_completes",
                     "conversion_complete_tutorial_value",
                     "conversion_start_trial",
                     "conversion_start_trial_value",
                     "uniques",
+                    "conversion_reinstall_value",
                     "conversion_subscribe",
                     "conversion_save",
                     "conversion_add_cart_value",
@@ -109,15 +112,18 @@
                     "position_screen_time_millis",
                     "custom_event_2",
                     "conversion_visit",
+                    "conversion_promotion_card_add",
                     "conversion_spend_credits_value",
                     "conversion_add_billing",
                     "paid_impressions",
                     "conversion_purchases",
                     "android_installs",
                     "swipes",
+                    "conversion_reinstall",
                     "conversion_start_checkout",
                     "conversion_view_content_value",
                     "conversion_achievement_unlocked",
+                    "conversion_promotion_card_view_value",
                     "position_swipe_up_percent",
                     "conversion_rate_value",
                     "frequency",
@@ -153,8 +159,10 @@
                     "spend",
                     "attachment_quartile_2",
                     "custom_event_4_value",
+                    "conversion_promotion_view",
                     "conversion_add_cart",
                     "conversion_searches",
+                    "conversion_promotion_card_add_value",
                     "attachment_view_completion",
                     "view_time_millis",
                     "attachment_frequency",
@@ -167,7 +175,7 @@
               },
               "breakdown": {
                 "title": "",
-                "type": "object",
+                "type": "string",
                 "description": "[Sets Breakdown on custom report](/docs/connectors/applications/snapchat-ads/custom-reports#breakdown).",
                 "enum": [
                   "AD",
@@ -177,7 +185,7 @@
               },
               "breakout": {
                 "title": "",
-                "type": "object",
+                "type": "string",
                 "description": "[Sets Breakout on custom report](/docs/connectors/applications/snapchat-ads/custom-reports#breakout).",
                 "enum": [
                   "app",
@@ -190,7 +198,7 @@
               },
               "dimension": {
                 "title": "",
-                "type": "object",
+                "type": "string",
                 "description": "[Sets Dimension on custom report](/docs/connectors/applications/snapchat-ads/custom-reports#dimension).",
                 "enum": [
                   "COUNTRY",
@@ -205,7 +213,7 @@
               },
               "granularity": {
                 "title": "",
-                "type": "object",
+                "type": "string",
                 "description": "[Sets Granularity on custom report](/docs/connectors/applications/snapchat-ads/custom-reports#granularity).",
                 "enum": [
                   "HOUR",
@@ -217,13 +225,22 @@
                 "type": "string",
                 "description": "Custom report name (must be unique)"
               },
+              "rolling_window": {
+                "title": "",
+                "type": "string",
+                "description": "[Sets the rolling window of 7 or 30 days on custom report. Requires the DAY granularity. You can't change it after you create the report](/docs/connectors/applications/snapchat-ads/custom-reports#rollingwindow).",
+                "enum": [
+                  "DAYS_30",
+                  "DAYS_7"
+                ]
+              },
               "sk_ad_metrics_fields": {
                 "title": "",
                 "type": "array",
                 "description": "[List of SKAd  Metrics fields in custom report](/docs/connectors/applications/snapchat-ads/custom-reports#skadmetricsfields).",
                 "items": {
                   "title": "",
-                  "type": "object",
+                  "type": "string",
                   "description": "",
                   "enum": [
                     "custom_event_2_sk_ad_network_view",
@@ -350,7 +367,7 @@
         },
         "swipe_attribution_window": {
           "title": "",
-          "type": "object",
+          "type": "string",
           "description": "The time period to attribute conversions based on swipes. Default value: `DAY_28`",
           "enum": [
             "DAY_1",
@@ -360,7 +377,7 @@
         },
         "sync_mode": {
           "title": "",
-          "type": "object",
+          "type": "string",
           "description": "Whether to sync all organizations or specific organizations. Default value: `AllOrganizations`.",
           "enum": [
             "SpecificOrganizations",
@@ -369,7 +386,7 @@
         },
         "timeframe_months": {
           "title": "",
-          "type": "object",
+          "type": "string",
           "description": "Number of months' worth of reporting data you'd like to include in your initial sync. This cannot be modified once the connector is created. Default value: `TWELVE`.",
           "enum": [
             "TWENTY_FOUR",
@@ -381,7 +398,7 @@
         },
         "view_attribution_window": {
           "title": "",
-          "type": "object",
+          "type": "string",
           "description": "The time period to attribute conversions based on views. Default value: `DAY_1`",
           "enum": [
             "DAY_1",

@@ -16,7 +16,7 @@
           "description": "Your Fountain subdomain."
         },
         "url_format": {
-          "type": "object",
+          "type": "string",
           "description": "Your Fountain URL format.",
           "enum": [
             "api/v2",

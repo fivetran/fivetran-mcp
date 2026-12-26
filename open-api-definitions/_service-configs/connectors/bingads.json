@@ -22,7 +22,7 @@
         },
         "sync_mode": {
           "title": "",
-          "type": "object",
+          "type": "string",
           "description": "Whether to sync all accounts or specific accounts. Default value: `AllAccounts`.",
           "enum": [
             "AllAccounts",
@@ -31,7 +31,7 @@
         },
         "timeframe_months": {
           "title": "",
-          "type": "object",
+          "type": "string",
           "description": "Number of months' worth of reporting data you'd like to include in your initial sync. This cannot be modified once the connector is created. Default value: `SIX`.",
           "enum": [
             "TWENTY_FOUR",

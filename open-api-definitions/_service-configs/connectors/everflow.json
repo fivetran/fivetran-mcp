@@ -11,7 +11,7 @@
           "format": "password"
         },
         "region": {
-          "type": "object",
+          "type": "string",
           "description": "Your Everflow region.",
           "enum": [
             "api-eu",

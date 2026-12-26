@@ -17,7 +17,7 @@
         },
         "event_extract_mode": {
           "title": "",
-          "type": "object",
+          "type": "string",
           "description": "Event sync method. This is how Fivetran gets data for the event objects,  can be selected only during the connector creation.  TRACKING_EXTRACT - Salesforce exports a file, which we download and extract event  data from. This is the faster for large volumes, and requires SFTP.  SOAP  - We sync data using the SOAP API event object endpoints. This syncs the  latest events faster, but is slow for large volumes.",
           "enum": [
             "TRACKING_EXTRACT",
@@ -26,7 +26,7 @@
         },
         "historical_sync_limit": {
           "title": "",
-          "type": "object",
+          "type": "string",
           "description": "The time range for which historical data should be synced. Default value: `All Time`.",
           "enum": [
             "ALL_TIME",
@@ -40,7 +40,7 @@
         },
         "instance": {
           "title": "",
-          "type": "object",
+          "type": "string",
           "description": "The Salesforce Marketing Cloud instance ID",
           "enum": [
             "s4",
@@ -105,7 +105,7 @@
         },
         "ssh_algorithm": {
           "title": "",
-          "type": "object",
+          "type": "string",
           "description": "SSH Key Type",
           "enum": [
             "RSA",
@@ -114,7 +114,7 @@
         },
         "sync_mode": {
           "title": "",
-          "type": "object",
+          "type": "string",
           "description": "Filter event types.",
           "enum": [
             "SelectedEvents",

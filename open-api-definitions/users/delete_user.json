@@ -1,10 +1,10 @@
 {
   "description": "⚠️ DESTRUCTIVE - Confirm with user before calling. Deletes a user from your Fivetran account. You will be unable to delete an account owner user if there is only one remaining.",
-  "path": "/v1/users/{id}",
+  "path": "/v1/users/{userId}",
   "method": "DELETE",
   "parameters": [
     {
-      "name": "id",
+      "name": "userId",
       "in": "path",
       "required": true,
       "description": "The unique identifier for the user within the account.",

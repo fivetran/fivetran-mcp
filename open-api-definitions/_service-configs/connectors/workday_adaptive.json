@@ -6,7 +6,7 @@
       "properties": {
         "auth_mode": {
           "title": "",
-          "type": "object",
+          "type": "string",
           "description": "Authentication mode: PASSWORD (username/password) or TOKEN (key-based authentication)",
           "enum": [
             "PASSWORD",
@@ -60,7 +60,7 @@
             "properties": {
               "account_sync_mode": {
                 "title": "",
-                "type": "object",
+                "type": "string",
                 "description": "Account sync mode for the table. Options: `SYNC_ALL_ACCOUNTS` (sync all accounts) or `SELECT_SPECIFIC_ACCOUNTS` (sync selected accounts only).",
                 "enum": [
                   "SELECT_SPECIFIC_ACCOUNTS",
@@ -89,7 +89,7 @@
               },
               "level_sync_mode": {
                 "title": "",
-                "type": "object",
+                "type": "string",
                 "description": "Level sync mode for the table. Options: `SYNC_ALL_LEVELS` (sync all levels) or `SELECT_SPECIFIC_LEVELS` (sync selected levels only).",
                 "enum": [
                   "SELECT_SPECIFIC_LEVELS",
@@ -133,7 +133,7 @@
               },
               "version_sync_strategy": {
                 "title": "",
-                "type": "object",
+                "type": "string",
                 "description": "Version sync strategy for the table, `SYNC_ALL_AND_NEW_VERSIONS` or `SYNC_SELECT_VERSIONS`.",
                 "enum": [
                   "SYNC_SELECT_VERSIONS",

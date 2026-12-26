@@ -5,7 +5,7 @@
       "type": "object",
       "properties": {
         "api_integration_type": {
-          "type": "object",
+          "type": "string",
           "description": "Your OneTrust API integration type.",
           "enum": [
             "consentmanager/v1/datasubjects/profiles",

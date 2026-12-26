@@ -6,7 +6,7 @@
       "properties": {
         "api_version": {
           "title": "",
-          "type": "object",
+          "type": "string",
           "description": "API Version",
           "enum": [
             "V3",
@@ -15,7 +15,7 @@
         },
         "auth_type": {
           "title": "",
-          "type": "object",
+          "type": "string",
           "description": "Authenticate using OAuth, HTTP Basic, or External Client App",
           "enum": [
             "ECA",
@@ -40,7 +40,7 @@
         },
         "historical_sync_limit_time_frame": {
           "title": "Historical sync time frame",
-          "type": "object",
+          "type": "string",
           "description": "The options for time range for which historical data should be synced. Default value: `All Time`.",
           "enum": [
             "ALL_TIME",
@@ -83,7 +83,7 @@
         },
         "time_zone": {
           "title": "",
-          "type": "object",
+          "type": "string",
           "description": "The time zone configured in your Pardot instance. An empty value defaults to `UTC+00:00`.",
           "enum": [
             "GMT+00:00",

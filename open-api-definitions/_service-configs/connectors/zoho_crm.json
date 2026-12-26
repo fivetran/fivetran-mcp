@@ -6,7 +6,7 @@
       "properties": {
         "data_center": {
           "title": "",
-          "type": "object",
+          "type": "string",
           "description": "Data Center, depending on the Domain name",
           "enum": [
             "EU",

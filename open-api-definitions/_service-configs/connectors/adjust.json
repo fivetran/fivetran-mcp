@@ -16,7 +16,7 @@
         },
         "export_storage_type": {
           "title": "",
-          "type": "object",
+          "type": "string",
           "description": "Your cloud storage.",
           "enum": [
             "GCS",

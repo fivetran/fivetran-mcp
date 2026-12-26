@@ -79,7 +79,7 @@
         },
         "connection_type": {
           "title": "",
-          "type": "object",
+          "type": "string",
           "description": "Possible values:`Directly`, `PrivateLink`, `SshTunnel`. `SshTunnel` is used as a value if this parameter is omitted in the request and any of the following parameter's values is specified: `tunnel_host`, `tunnel_port`, `tunnel_user`. Otherwise, `Directly` is used as a value if the parameter is omitted.",
           "enum": [
             "Directly",
@@ -95,7 +95,7 @@
         },
         "direct_capture_method": {
           "title": "",
-          "type": "object",
+          "type": "string",
           "description": "Possible values:`DIRECT`, `BFILE`, `ASM`, `ARCHIVE_ONLY`",
           "enum": [
             "ARCHIVE_ONLY",
@@ -165,7 +165,7 @@
         },
         "update_method": {
           "title": "",
-          "type": "object",
+          "type": "string",
           "description": "The method used to detect new or changed rows. Supported values: - `LOGMINER` - Fivetran uses LogMiner, a utility that is part of Oracle Database, to detect modified rows in the source tables. - `TELEPORT` - Fivetran's proprietary replication method that uses compressed snapshots to detect and apply changes.",
           "enum": [
             "BINARY_LOG_READER",

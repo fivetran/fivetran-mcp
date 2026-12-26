@@ -5,7 +5,7 @@
       "type": "object",
       "properties": {
         "region_api_url": {
-          "type": "object",
+          "type": "string",
           "description": "Your Amazon Attribution API URL region.",
           "enum": [
             "api-fe",
@@ -14,7 +14,7 @@
           ]
         },
         "region_auth_url": {
-          "type": "object",
+          "type": "string",
           "description": "Your Amazon Attribution auth URL region.",
           "enum": [
             "apac.account",
@@ -23,7 +23,7 @@
           ]
         },
         "region_token_url": {
-          "type": "object",
+          "type": "string",
           "description": "Your Amazon Attribution token URL region.",
           "enum": [
             "com",

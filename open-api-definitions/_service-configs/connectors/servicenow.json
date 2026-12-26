@@ -15,6 +15,20 @@
           "description": "ServiceNow Client Secret.",
           "format": "password"
         },
+        "historical_sync_limit": {
+          "title": "",
+          "type": "string",
+          "description": "The date to start the historical sync from when `historical_sync_time_frame` is `DATE_LIMIT`. The format should be YYYY-MM-DD."
+        },
+        "historical_sync_time_frame": {
+          "title": "",
+          "type": "string",
+          "description": "The time frame for the historical sync: `ALL_TIME` syncs all historical data, `DATE_LIMIT` syncs data starting from `historical_sync_limit`. The default is `ALL_TIME`.",
+          "enum": [
+            "ALL_TIME",
+            "DATE_LIMIT"
+          ]
+        },
         "include_inherited_columns": {
           "title": "",
           "type": "boolean",
@@ -33,7 +47,7 @@
         },
         "rollback_strategy": {
           "title": "",
-          "type": "object",
+          "type": "string",
           "description": "When to apply the rollback window: `EVERY_SYNC` applies it on every incremental sync, `DAILY` applies it once a day. The default is `DAILY`.",
           "enum": [
             "DAILY",
@@ -48,7 +62,7 @@
         },
         "rollback_window_unit": {
           "title": "",
-          "type": "object",
+          "type": "string",
           "description": "The unit of the rollback window: `MINUTES`, `HOURS`, or `DAYS`. The default is `DAYS`.",
           "enum": [
             "HOURS",

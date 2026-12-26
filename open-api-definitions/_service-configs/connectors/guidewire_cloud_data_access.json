@@ -89,7 +89,7 @@
         },
         "archive_storage_option": {
           "title": "",
-          "type": "object",
+          "type": "string",
           "description": "Where the archive bucket lives. Supported values: S3, AZURE, GCS. Default value: `S3`.",
           "enum": [
             "S3",
@@ -99,7 +99,7 @@
         },
         "auth_type": {
           "title": "",
-          "type": "object",
+          "type": "string",
           "description": "Access approach. Supported values: ACCESS_KEY, IAM_ROLE. Default value: `ACCESS_KEY`.",
           "enum": [
             "IAM_ROLE",
@@ -113,7 +113,7 @@
         },
         "connection_type": {
           "title": "",
-          "type": "object",
+          "type": "string",
           "description": "Connection method. Default value: `Directly`.",
           "enum": [
             "Directly",

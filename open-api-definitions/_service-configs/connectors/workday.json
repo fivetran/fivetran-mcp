@@ -6,7 +6,7 @@
       "properties": {
         "auth_mode": {
           "title": "",
-          "type": "object",
+          "type": "string",
           "description": "Authentication Mode",
           "enum": [
             "BASIC",
@@ -64,7 +64,7 @@
               },
               "report_format_type": {
                 "title": "",
-                "type": "object",
+                "type": "string",
                 "description": "This is to select report format from JSON and CSV. By default, report format is JSON.",
                 "enum": [
                   "csv",
@@ -93,7 +93,7 @@
               },
               "sync_strategy": {
                 "title": "",
-                "type": "object",
+                "type": "string",
                 "description": "Dynamic report parameters sync strategy",
                 "enum": [
                   "FROM_START_DATE",

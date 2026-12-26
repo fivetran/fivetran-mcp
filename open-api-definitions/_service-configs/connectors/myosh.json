@@ -22,7 +22,7 @@
           "description": "Your myosh server variable."
         },
         "sub_domain": {
-          "type": "object",
+          "type": "string",
           "description": "Your myosh subdomain.",
           "enum": [
             "oteapi",

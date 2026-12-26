@@ -67,7 +67,7 @@
         },
         "export_storage_type": {
           "title": "",
-          "type": "object",
+          "type": "string",
           "description": "Denotes which storage option is chosen",
           "enum": [
             "AZURE",
@@ -94,7 +94,7 @@
         },
         "historical_sync_time_frame": {
           "title": "",
-          "type": "object",
+          "type": "string",
           "description": "The time range for which historical data should be synced. Default value: `All Time`.",
           "enum": [
             "ALL_TIME",
@@ -109,7 +109,7 @@
         },
         "region": {
           "title": "",
-          "type": "object",
+          "type": "string",
           "description": "The Pendo account region.",
           "enum": [
             "EU",
@@ -121,7 +121,7 @@
         },
         "sync_mode": {
           "title": "",
-          "type": "object",
+          "type": "string",
           "description": "Whether to sync all App IDs or specific App IDs. Default value: `AllAppIds`.",
           "enum": [
             "AllAppIds",

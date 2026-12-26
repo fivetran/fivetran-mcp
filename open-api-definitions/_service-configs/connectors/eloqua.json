@@ -6,7 +6,7 @@
       "properties": {
         "historical_sync_limit": {
           "title": "",
-          "type": "object",
+          "type": "string",
           "description": "Range of data in history you would like to include in the initial sync. Default value: `ALL_TIME`.",
           "enum": [
             "ONE_YEAR",

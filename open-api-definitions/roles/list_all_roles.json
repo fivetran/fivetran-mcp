@@ -70,14 +70,14 @@
                       "type": "array",
                       "description": "Defines the list of resources the role manages",
                       "items": {
-                        "type": "string"
-                      },
-                      "enum": [
-                        "ACCOUNT",
-                        "DESTINATION",
-                        "CONNECTOR",
-                        "TEAM"
-                      ]
+                        "type": "string",
+                        "enum": [
+                          "ACCOUNT",
+                          "DESTINATION",
+                          "CONNECTOR",
+                          "TEAM"
+                        ]
+                      }
                     },
                     "is_custom": {
                       "type": "boolean",

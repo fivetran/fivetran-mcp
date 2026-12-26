@@ -5,7 +5,7 @@
       "type": "object",
       "properties": {
         "domain": {
-          "type": "object",
+          "type": "string",
           "description": "Your SolarWinds Service Desk domain.",
           "enum": [
             "https://api.samanage.com",

@@ -16,7 +16,7 @@
           "format": "password"
         },
         "region": {
-          "type": "object",
+          "type": "string",
           "description": "The region where the application that is registered in your Zoho People developer account is hosted.",
           "enum": [
             "com",

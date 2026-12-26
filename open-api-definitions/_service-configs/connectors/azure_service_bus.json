@@ -11,7 +11,7 @@
         },
         "auth_type": {
           "title": "auth_type",
-          "type": "object",
+          "type": "string",
           "description": "The authentication mode to access the topic",
           "enum": [
             "ConnectionString",
@@ -20,7 +20,7 @@
         },
         "connection_method": {
           "title": "connection_method",
-          "type": "object",
+          "type": "string",
           "description": "The connection method",
           "enum": [
             "SSH_TUNNEL",
@@ -51,7 +51,7 @@
         },
         "message_type": {
           "title": "message_type",
-          "type": "object",
+          "type": "string",
           "description": "The format of messages in the topic",
           "enum": [
             "Xml",
@@ -88,7 +88,7 @@
         },
         "ssh_algorithm": {
           "title": "",
-          "type": "object",
+          "type": "string",
           "description": "SSH Key Type",
           "enum": [
             "RSA",
@@ -102,7 +102,7 @@
         },
         "sync_type": {
           "title": "sync_type",
-          "type": "object",
+          "type": "string",
           "description": "The sync type, which is based on the message type. For `text` and `xml`, `packed` is supported. For `protobuf` and `avro`, `unpacked` is supported. For `json`, both `packed` and `unpacked` are supported",
           "enum": [
             "Packed",

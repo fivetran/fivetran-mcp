@@ -12,7 +12,7 @@
         },
         "authentication_method": {
           "title": "",
-          "type": "object",
+          "type": "string",
           "description": "(Optional) Authentication type (default value = `STANDARD`)",
           "enum": [
             "STANDARD",
@@ -32,7 +32,7 @@
         },
         "grant_type": {
           "title": "",
-          "type": "object",
+          "type": "string",
           "description": "(Optional) Grant type used to authenticate with your external client app. Supported values: `CLIENT_CREDENTIALS`, `JWT_BEARER` (default value = `CLIENT_CREDENTIALS`).",
           "enum": [
             "JWT_BEARER",

@@ -15,7 +15,7 @@
           "description": "Your Deposco custom base URL."
         },
         "environment": {
-          "type": "object",
+          "type": "string",
           "description": "Your Deposco environment.",
           "enum": [
             "",

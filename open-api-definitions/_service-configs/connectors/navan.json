@@ -16,7 +16,7 @@
           "format": "password"
         },
         "url": {
-          "type": "object",
+          "type": "string",
           "description": "Your Navan url.",
           "enum": [
             "{\"header\":\"US\",\"host\":\"https:\\/\\/api.tripactions.com\"}",

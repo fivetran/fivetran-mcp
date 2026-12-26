@@ -67,15 +67,18 @@
               },
               "version": {
                 "type": "string",
-                "description": "Version of the Hybrid Deployment Agent"
+                "description": "Version of the Hybrid Deployment Agent",
+                "x-terraform-ignore": "agent version reported by the running agent"
               },
               "enabled": {
                 "type": "boolean",
-                "description": "The boolean value specifying whether the Hybrid Deployment Agent is enabled."
+                "description": "The boolean value specifying whether the Hybrid Deployment Agent is enabled.",
+                "x-terraform-ignore": "agent state managed by Fivetran, not set through the create request"
               },
               "online": {
                 "type": "boolean",
-                "description": "The boolean value specifying whether the Hybrid Deployment Agent is online."
+                "description": "The boolean value specifying whether the Hybrid Deployment Agent is online.",
+                "x-terraform-ignore": "agent connectivity state reported by the server"
               },
               "files": {
                 "required": [
@@ -121,7 +124,8 @@
               },
               "created_by": {
                 "type": "string",
-                "description": "The actor who created the Hybrid Deployment Agent"
+                "description": "The actor who created the Hybrid Deployment Agent",
+                "x-terraform-ignore": "Readonly audit field"
               },
               "deployment_type": {
                 "type": "string",
@@ -136,12 +140,14 @@
               "updated_at": {
                 "type": "string",
                 "description": "Time when this Hybrid Deployment Agent was updated.",
-                "format": "date-time"
+                "format": "date-time",
+                "x-terraform-ignore": "timestamp reported by the server, not user-managed configuration"
               },
               "last_used_at": {
                 "type": "string",
                 "description": "The time this Hybrid Deployment Agent was last used.",
-                "format": "date-time"
+                "format": "date-time",
+                "x-terraform-ignore": "timestamp reported by the server, not user-managed configuration"
               }
             }
           }

@@ -11,7 +11,7 @@
           "format": "password"
         },
         "environment": {
-          "type": "object",
+          "type": "string",
           "description": "Your SmartHR environment.",
           "enum": [
             "daruma.space",

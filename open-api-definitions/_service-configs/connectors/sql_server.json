@@ -9,6 +9,11 @@
           "type": "boolean",
           "description": "Require TLS."
         },
+        "auto_enable_cdc": {
+          "title": "",
+          "type": "boolean",
+          "description": "Automatically enable CDC for existing and new tables included in the sync that don\u2019t already have CT or CDC enabled. Learn more in [our documentation](https://fivetran.com/docs/connectors/databases/sql-server#automaticallyenablecdcfortables)"
+        },
         "backup_log_format": {
           "title": "",
           "type": "string",
@@ -21,7 +26,7 @@
         },
         "backup_storage_type": {
           "title": "",
-          "type": "object",
+          "type": "string",
           "description": "Location of transaction log backup files when using BACKUP binary log type. Possible values: `\"AZURE\"`, `\"ALTERNATE_LOCATION\"`, `\"AWS\"`, `\"GCS\"`, `\"MSDB\"`.",
           "enum": [
             "MSDB",
@@ -33,7 +38,7 @@
         },
         "binary_log_truncater": {
           "title": "",
-          "type": "object",
+          "type": "string",
           "description": "Determine who is responsible for truncating the online transaction log. Possible values: `\"FIVETRAN\"`, `\"USER_MANAGED\"`, `\"SQL_SERVER_AGENT\"`. Default value is `\"FIVETRAN\"`.",
           "enum": [
             "FIVETRAN",
@@ -43,7 +48,7 @@
         },
         "binary_log_type": {
           "title": "",
-          "type": "object",
+          "type": "string",
           "description": "Source of transaction log data when using Binary Log Reader. Possible values: `\"ONLINE\"`, `\"BACKUP\"`. Default value is `\"ONLINE\"`.",
           "enum": [
             "BACKUP",
@@ -63,7 +68,7 @@
         },
         "connection_type": {
           "title": "",
-          "type": "object",
+          "type": "string",
           "description": "Possible values: `Directly`, `PrivateLink`, `SshTunnel`. `SshTunnel` is used as a value if this parameter is omitted in the request and any of the following parameter's values is specified: `tunnel_host`, `tunnel_port`, `tunnel_user`. Otherwise, `Directly` is used as a value if the parameter is omitted.",
           "enum": [
             "Directly",
@@ -123,7 +128,7 @@
         },
         "ssh_algorithm": {
           "title": "",
-          "type": "object",
+          "type": "string",
           "description": "SSH Key Type",
           "enum": [
             "RSA",
@@ -162,7 +167,7 @@
         },
         "tde_setting": {
           "title": "",
-          "type": "object",
+          "type": "string",
           "description": "Transparent Data Encryption (TDE) setting. Possible values: `\"OFF\"`, `\"CERTIFICATE\"`. Default value is `\"OFF\"`.",
           "enum": [
             "CERTIFICATE",
@@ -187,7 +192,7 @@
         },
         "update_method": {
           "title": "",
-          "type": "object",
+          "type": "string",
           "description": "(Optional) The incremental update method the connector will use. The possible values are `\"TELEPORT\"` or `\"NATIVE_UPDATE\"`. The type defaults to `\"NATIVE_UPDATE\"` if the value is set to `null` or not specified.",
           "enum": [
             "BINARY_LOG_READER",

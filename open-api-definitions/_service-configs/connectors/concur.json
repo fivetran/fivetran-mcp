@@ -6,7 +6,7 @@
       "properties": {
         "auth_mode": {
           "title": "",
-          "type": "object",
+          "type": "string",
           "description": "The Authentication Mode used by SAP Concur. It can be PasswordGrant or CompanyLevel auth mode",
           "enum": [
             "CompanyLevel",

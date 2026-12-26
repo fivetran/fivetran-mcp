@@ -11,7 +11,7 @@
           "format": "password"
         },
         "sub_domain": {
-          "type": "object",
+          "type": "string",
           "description": "Your Customer.io region-specific Subdomain.",
           "enum": [
             "api-eu",

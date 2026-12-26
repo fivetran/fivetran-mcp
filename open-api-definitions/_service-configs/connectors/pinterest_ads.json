@@ -16,7 +16,7 @@
         },
         "click_attribution_window": {
           "title": "",
-          "type": "object",
+          "type": "string",
           "description": "The number of days to use as the conversion attribution window for a 'click' action.",
           "enum": [
             "ZERO",
@@ -29,7 +29,7 @@
         },
         "conversion_report_time": {
           "title": "",
-          "type": "object",
+          "type": "string",
           "description": "The date that the user interacted with the ad OR completed a conversion event.",
           "enum": [
             "CONVERSION_EVENT",
@@ -46,7 +46,7 @@
             "properties": {
               "click_attribution_window": {
                 "title": "",
-                "type": "object",
+                "type": "string",
                 "description": "Overrides the connector-level click attribution window for this report.",
                 "enum": [
                   "ZERO",
@@ -59,7 +59,7 @@
               },
               "conversion_report_time": {
                 "title": "",
-                "type": "object",
+                "type": "string",
                 "description": "Overrides the connector-level conversion report time for this report.",
                 "enum": [
                   "CONVERSION_EVENT",
@@ -68,12 +68,14 @@
               },
               "granularity": {
                 "title": "",
-                "type": "object",
+                "type": "string",
                 "description": "Time granularity for the report: DAY, HOUR, WEEK, MONTH, or TOTAL.",
                 "enum": [
                   "TOTAL",
                   "MONTH",
+                  "ROLLING_30_D",
                   "HOUR",
+                  "ROLLING_7_D",
                   "WEEK",
                   "DAY"
                 ]
@@ -90,7 +92,7 @@
               },
               "report_type": {
                 "title": "",
-                "type": "object",
+                "type": "string",
                 "description": "The breakdown level for the report (e.g. ADVERTISER, CAMPAIGN, AD_GROUP, PIN_PROMOTION, KEYWORD, PRODUCT_GROUP, ADVERTISER_TARGETING, CAMPAIGN_TARGETING, AD_GROUP_TARGETING, PIN_PROMOTION_TARGETING, PRODUCT_GROUP_TARGETING, PRODUCT_ITEM_TARGETING).",
                 "enum": [
                   "PRODUCT_GROUP",
@@ -109,7 +111,7 @@
               },
               "reporting_timezone": {
                 "title": "",
-                "type": "object",
+                "type": "string",
                 "description": "The time zone Pinterest uses for this report: PINTEREST_TIME_ZONE (UTC, default) or AD_ACCOUNT_TIME_ZONE (the time zone set on the Pinterest ad account). It cannot be changed after the report is added.",
                 "enum": [
                   "AD_ACCOUNT_TIME_ZONE",
@@ -123,7 +125,7 @@
               },
               "targeting_type": {
                 "title": "",
-                "type": "object",
+                "type": "string",
                 "description": "The single targeting type to report on. Required for HOUR granularity on targeting breakdown levels and for the PRODUCT_ITEM_TARGETING level at any granularity; ignored otherwise. PRODUCT_ITEM_TARGETING supports only MEDIA_TYPE, APPTYPE, PLACEMENT, AGE_BUCKET, and GENDER.",
                 "enum": [
                   "LOCATION",
@@ -147,7 +149,7 @@
               },
               "view_attribution_window": {
                 "title": "",
-                "type": "object",
+                "type": "string",
                 "description": "Overrides the connector-level view attribution window for this report.",
                 "enum": [
                   "ZERO",
@@ -170,16 +172,21 @@
         },
         "report_granularity": {
           "title": "",
-          "type": "object",
+          "type": "string",
           "description": "Granularity at which reports will be ",
           "enum": [
             "HOUR",
             "DAY"
           ]
         },
+        "resync_on_timeframe_change": {
+          "title": "",
+          "type": "boolean",
+          "description": "Parameter defining whether a change of `timeframe_months` updates the historical sync range of report tables during the next connector sync. When `false`, a longer time frame is applied only after a historical resync of the connector or of the table, while a shorter time frame is still applied during the next connector sync. Default value: `TRUE`."
+        },
         "sync_mode": {
           "title": "",
-          "type": "object",
+          "type": "string",
           "description": "Whether to sync all advertisers or specific advertisers.",
           "enum": [
             "SpecificAdvertisers",
@@ -188,8 +195,8 @@
         },
         "timeframe_months": {
           "title": "",
-          "type": "object",
-          "description": "Number of months' worth of reporting data you'd like to include in your initial sync. This cannot be modified once the connector is created. Default value: `THREE`.",
+          "type": "string",
+          "description": "Number of months' worth of reporting data you'd like to include in your initial sync. A change of this value will update the historical sync range of report tables during the next connector sync, unless `resync_on_timeframe_change` is `false`. Default value: `THREE`.",
           "enum": [
             "TWENTY_FOUR",
             "SIX",
@@ -200,7 +207,7 @@
         },
         "view_attribution_window": {
           "title": "",
-          "type": "object",
+          "type": "string",
           "description": "The number of days to use as the conversion attribution window for a 'view' action.",
           "enum": [
             "ZERO",

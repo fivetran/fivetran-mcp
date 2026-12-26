@@ -5,7 +5,7 @@
       "type": "object",
       "properties": {
         "base_url": {
-          "type": "object",
+          "type": "string",
           "description": "Your Culture Amp base URL.",
           "enum": [
             "sandbox.public-api.development.cultureamp.net",
@@ -40,7 +40,7 @@
           "description": "Optional. The email address of the Culture Amp user who generated the Reporting API token. To sync survey data, you must set `reportingApiHost`, `reportingApiUsername`, and `reportingApiToken`."
         },
         "target_entity_id": {
-          "type": "object",
+          "type": "string",
           "description": "Your Culture Amp Target entity ID.",
           "enum": [
             "79040b4d-3e2b-4480-a061-2e230eeb83b2",

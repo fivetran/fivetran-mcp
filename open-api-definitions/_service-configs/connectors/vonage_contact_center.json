@@ -16,7 +16,7 @@
           "format": "password"
         },
         "region": {
-          "type": "object",
+          "type": "string",
           "description": "Your Vonage Contact Center region.",
           "enum": [
             "emea",

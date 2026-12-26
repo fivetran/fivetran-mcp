@@ -11,7 +11,7 @@
         },
         "connection_type": {
           "title": "",
-          "type": "object",
+          "type": "string",
           "description": "Possible values: `SshTunnel`, `PrivateLink`, `ProxyAgent`. `SshTunnel` is used as a value if this parameter is omitted in the request and the following parameter's values are specified: `tunnel_host`, `tunnel_port`, `tunnel_user`.",
           "enum": [
             "PrivateLink",
@@ -26,7 +26,7 @@
         },
         "packing_mode": {
           "title": "",
-          "type": "object",
+          "type": "string",
           "description": "Whether to sync all tables in unpacked mode only or all tables in packed mode only. Default value: `UseUnpackedModeOnly`.",
           "enum": [
             "UsePackedModeOnly",
@@ -47,7 +47,7 @@
         },
         "ssh_algorithm": {
           "title": "",
-          "type": "object",
+          "type": "string",
           "description": "SSH Key Type",
           "enum": [
             "RSA",
@@ -56,7 +56,7 @@
         },
         "sync_pack_mode": {
           "title": "",
-          "type": "object",
+          "type": "string",
           "description": "Legacy alias for `packing_mode`. Indicates whether synced data will be packed into a single entry(column), or unpacked with one layer of nested fields.",
           "enum": [
             "UNPACKED_MODE",

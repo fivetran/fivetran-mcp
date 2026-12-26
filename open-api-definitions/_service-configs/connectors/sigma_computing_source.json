@@ -5,7 +5,7 @@
       "type": "object",
       "properties": {
         "api_server": {
-          "type": "object",
+          "type": "string",
           "description": "Your Sigma Computing api server.",
           "enum": [
             "api.us-a.aws",
@@ -33,7 +33,7 @@
           "format": "password"
         },
         "environment": {
-          "type": "object",
+          "type": "string",
           "description": "Your Sigma Computing environment.",
           "enum": [
             "sigmacomputing.com",

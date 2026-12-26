@@ -11,7 +11,7 @@
           "format": "password"
         },
         "server_region": {
-          "type": "object",
+          "type": "string",
           "description": "Your Clockify server region.",
           "enum": [
             "euc1",

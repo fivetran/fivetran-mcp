@@ -16,7 +16,7 @@
           "description": "Your LearnUpon custom region."
         },
         "region": {
-          "type": "object",
+          "type": "string",
           "description": "Your LearnUpon region.",
           "enum": [
             "learnuponau.com",

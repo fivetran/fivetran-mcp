@@ -32,7 +32,7 @@
         },
         "sync_mode": {
           "title": "",
-          "type": "object",
+          "type": "string",
           "description": "Which packed mode setting to use. Default value: `UsePackedModeOnly`.",
           "enum": [
             "UsePackedModeOnly",

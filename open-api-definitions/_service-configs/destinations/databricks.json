@@ -6,7 +6,7 @@
       "properties": {
         "auth_type": {
           "title": "",
-          "type": "object",
+          "type": "string",
           "description": "Authentication type",
           "enum": [
             "PERSONAL_ACCESS_TOKEN",
@@ -62,7 +62,7 @@
         },
         "cloud_provider": {
           "title": "",
-          "type": "object",
+          "type": "string",
           "description": "Databricks deployment cloud",
           "enum": [
             "AZURE",
@@ -72,7 +72,7 @@
         },
         "connection_type": {
           "title": "",
-          "type": "object",
+          "type": "string",
           "description": "",
           "enum": [
             "Directly",
@@ -101,7 +101,7 @@
         },
         "external_storage_cloud_provider": {
           "title": "",
-          "type": "object",
+          "type": "string",
           "description": "",
           "enum": [
             "AZURE",
@@ -144,7 +144,7 @@
         },
         "s3_bucket_auth_type": {
           "title": "",
-          "type": "object",
+          "type": "string",
           "description": "Authentication method for the S3 bucket you want to use as the external staging for Hybrid Deployment.",
           "enum": [
             "IAM_ROLE",
@@ -169,7 +169,7 @@
         },
         "vacuum_day": {
           "title": "",
-          "type": "object",
+          "type": "string",
           "description": "The day of the weekend on which Fivetran runs VACUUM operations on Delta tables.",
           "enum": [
             "SUNDAY",

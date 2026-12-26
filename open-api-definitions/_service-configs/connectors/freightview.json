@@ -5,7 +5,7 @@
       "type": "object",
       "properties": {
         "account_type": {
-          "type": "object",
+          "type": "string",
           "description": "Your Freightview account type.",
           "enum": [
             "freightview.com",

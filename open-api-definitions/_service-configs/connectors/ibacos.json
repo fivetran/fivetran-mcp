@@ -16,7 +16,7 @@
           "format": "password"
         },
         "subdomain": {
-          "type": "object",
+          "type": "string",
           "description": "Your IBACOS server.",
           "enum": [
             "perform-api-stg.ibacos.org",

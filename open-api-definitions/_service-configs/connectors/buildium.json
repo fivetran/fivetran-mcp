@@ -10,7 +10,7 @@
           "description": "Your Buildium API client ID."
         },
         "environment": {
-          "type": "object",
+          "type": "string",
           "description": "Your Buildium environment.",
           "enum": [
             "apisandbox",

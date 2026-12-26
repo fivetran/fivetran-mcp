@@ -16,7 +16,7 @@
           "format": "password"
         },
         "sub_domain": {
-          "type": "object",
+          "type": "string",
           "description": "Your iLevel Environment.",
           "enum": [
             "api.ilevelsolutions.com",

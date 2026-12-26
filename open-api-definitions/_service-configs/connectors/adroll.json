@@ -36,7 +36,7 @@
         },
         "report_type": {
           "title": "",
-          "type": "object",
+          "type": "string",
           "description": "The report type you want. Default value: `ALL_ADS`.",
           "enum": [
             "ALL_ADS",
@@ -49,7 +49,7 @@
         },
         "sync_mode": {
           "title": "",
-          "type": "object",
+          "type": "string",
           "description": "Whether to sync all advertisables or specific advertisables. Default value: `AllAdvertisables`.",
           "enum": [
             "AllAdvertisables",
@@ -58,7 +58,7 @@
         },
         "timeframe_months": {
           "title": "",
-          "type": "object",
+          "type": "string",
           "description": "Number of months' worth of reporting data you'd like to include in your initial sync. This cannot be modified once the connector is created. Default value: `TWELVE`.",
           "enum": [
             "TWENTY_FOUR",

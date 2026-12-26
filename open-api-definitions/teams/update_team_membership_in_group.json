@@ -32,7 +32,7 @@
         "properties": {
           "role": {
             "type": "string",
-            "description": "The user's role within the team"
+            "description": "The team's role"
           }
         }
       }

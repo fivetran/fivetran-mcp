@@ -4,21 +4,36 @@
     "config": {
       "type": "object",
       "properties": {
-        "data_set_name": {
+        "data_set_names": {
           "title": "",
-          "type": "string",
-          "description": "Name of the dataset that Cloud Billing exports to"
+          "type": "array",
+          "description": "Names of the datasets that Cloud Billing exports to. The connector syncs the export tables of every dataset.",
+          "items": {
+            "title": "",
+            "type": "string",
+            "description": ""
+          }
         },
         "project_id": {
           "title": "",
           "type": "string",
           "description": "ID of the project that contains the Cloud Billing export dataset"
         },
+        "quota_project_id": {
+          "title": "",
+          "type": "string",
+          "description": "ID of the project to read the data through. The service account needs the BigQuery Read Session User and Service Usage Consumer roles on it. Required when `useQuotaProject` is true."
+        },
         "secret_key": {
           "title": "",
           "type": "string",
           "description": "Private key of the customer service account. If specified, your service account will be used to read the data instead of the Fivetran-managed service account.",
           "format": "password"
+        },
+        "use_quota_project": {
+          "title": "",
+          "type": "boolean",
+          "description": "Read the data through a different project: the BigQuery read sessions are created and the API usage is counted in it; default is false."
         },
         "use_service_account": {
           "title": "",

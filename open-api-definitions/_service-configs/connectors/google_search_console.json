@@ -6,7 +6,7 @@
       "properties": {
         "auth_type": {
           "title": "",
-          "type": "object",
+          "type": "string",
           "description": "Authentication used by client to authenticate with google",
           "enum": [
             "OAUTH2",
@@ -23,7 +23,7 @@
             "properties": {
               "aggregation": {
                 "title": "",
-                "type": "object",
+                "type": "string",
                 "description": "(Optional) Aggregation type. Supported only for the `SEARCH_RESULTS` report type",
                 "enum": [
                   "BY_PROPERTY",
@@ -36,7 +36,7 @@
                 "description": "The report dimensions included to sync.",
                 "items": {
                   "title": "",
-                  "type": "object",
+                  "type": "string",
                   "description": "",
                   "enum": [
                     "DATE",
@@ -59,7 +59,7 @@
                   "properties": {
                     "dimension": {
                       "title": "",
-                      "type": "object",
+                      "type": "string",
                       "description": "",
                       "enum": [
                         "COUNTRY",
@@ -76,7 +76,7 @@
                     },
                     "filter_type": {
                       "title": "",
-                      "type": "object",
+                      "type": "string",
                       "description": "",
                       "enum": [
                         "EXCLUDE",
@@ -85,7 +85,7 @@
                     },
                     "match_type": {
                       "title": "",
-                      "type": "object",
+                      "type": "string",
                       "description": "",
                       "enum": [
                         "EQUALS",
@@ -98,7 +98,7 @@
               },
               "report_type": {
                 "title": "",
-                "type": "object",
+                "type": "string",
                 "description": "The type of report",
                 "enum": [
                   "DISCOVER",
@@ -112,7 +112,7 @@
                 "description": "Search types included to sync. Supported only for the `SEARCH_RESULTS` report type",
                 "items": {
                   "title": "",
-                  "type": "object",
+                  "type": "string",
                   "description": "",
                   "enum": [
                     "IMAGE",
@@ -145,7 +145,7 @@
         },
         "sync_mode": {
           "title": "",
-          "type": "object",
+          "type": "string",
           "description": "Whether to sync all sites or specific sites.",
           "enum": [
             "AllSites",
@@ -154,7 +154,7 @@
         },
         "timeframe_months": {
           "title": "",
-          "type": "object",
+          "type": "string",
           "description": "Number of months' worth of reporting data you'd like to include in your initial sync. A change of this value will trigger a re-sync for enabled reports during the next connector sync.",
           "enum": [
             "SIX",

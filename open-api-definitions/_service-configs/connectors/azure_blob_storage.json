@@ -6,7 +6,7 @@
       "properties": {
         "append_file_option": {
           "title": "",
-          "type": "object",
+          "type": "string",
           "description": "Defines how files are loaded and which primary key is used.\n\n- `upsert_file`: Use this option when each file contains only new data. Fivetran upserts rows using the composite primary key `_file` and `_line`.\n- `append_file`: Use this option when files contain both existing and new data or are updated periodically, and you want to retain file history. Fivetran upserts rows using the composite primary key `_file`, `_line`, and `_modified`.\n- `upsert_file_with_primary_keys`: Use this option when files contain a mix of old and new data or are updated periodically, and you want to keep only the latest version of each record. After creating the connection, choose the primary key columns. For more information, see our [custom primary key setup tutorial](/docs/developer-resources/rest-api/tutorials/primary-key-selection-file-connectors).",
           "enum": [
             "upsert_file_with_primary_keys",
@@ -14,9 +14,14 @@
             "append_file"
           ]
         },
+        "archive_pattern": {
+          "title": "",
+          "type": "string",
+          "description": "Files inside compressed archives with filenames matching this regular expression will be synced. This field is unavailable for connections created on or after December 8, 2026."
+        },
         "auth_method": {
           "title": "",
-          "type": "object",
+          "type": "string",
           "description": "Authentication Method",
           "enum": [
             "CONNECTION_STRING",
@@ -26,8 +31,8 @@
         },
         "compression": {
           "title": "",
-          "type": "object",
-          "description": "The secrets that should be passed to the function at runtime.",
+          "type": "string",
+          "description": "Specifies your files' compression format. Use this option when files are compressed but don't have a compression extension. Supported values are `infer` (default, detects compression from the file extension), `uncompressed`, `bz2`, `gz`, `gzip`, `zip`, `tar`, `tar_bz2`, and `tar_gz`.",
           "enum": [
             "zip",
             "gz",
@@ -42,7 +47,7 @@
         },
         "connection_method": {
           "title": "",
-          "type": "object",
+          "type": "string",
           "description": "Connection Method. Possible values:  `DIRECT`: Fivetran will connect directly to your storage container, `SSH_TUNNEL`: Fivetran will connect to your storage container using a host machine (commonly used for VPN connections), `PRIVATE_LINK`: Fivetran will connect to your storage container using PrivateLink.",
           "enum": [
             "SSH_TUNNEL",
@@ -53,7 +58,7 @@
         "connection_string": {
           "title": "",
           "type": "string",
-          "description": "Connect using a SAS URL or connection string. The SAS determines whether Fivetran can access the storage account or only the specified container",
+          "description": "Connect using a SAS URL or connection string. The SAS determines whether Fivetran can access the whole storage account or only the specified container.",
           "format": "password"
         },
         "container_address": {
@@ -69,12 +74,12 @@
         "delimiter": {
           "title": "",
           "type": "string",
-          "description": "You can specify your the delimiter that your CSVs use here. Fivetran generally tries to infer the delimiter, but in some cases this is impossible."
+          "description": "Specify the delimiter used in your CSV files."
         },
         "empty_header": {
           "title": "",
           "type": "boolean",
-          "description": "<strong>Optional.</strong> If your CSV generating software doesn't provide header line for the documents, Fivetran can generate the generic column names and sync data rows with them."
+          "description": "<strong>Optional.</strong> Set to `true` if your CSV files don't have a header row. Fivetran then generates the column names `column_0`, `column_1`, ... `column_n`. Default value: `false`."
         },
         "escape_char": {
           "title": "",
@@ -88,7 +93,7 @@
         },
         "file_mapping_method": {
           "title": "",
-          "type": "object",
+          "type": "string",
           "description": "The method used to map files to destination tables. Use `DEFINE_PER_TABLE` to manually configure each table with its own file pattern, or `EXTRACT_TABLES` to automatically discover tables based on a single extraction pattern.",
           "enum": [
             "EXTRACT_TABLES",
@@ -97,8 +102,8 @@
         },
         "file_type": {
           "title": "",
-          "type": "object",
-          "description": "If your files are saved with improper extensions, you can force them to by synced as the selected file type.",
+          "type": "string",
+          "description": "If your files are saved with improper extensions, you can force them to be synced as the selected file type.",
           "enum": [
             "tsv",
             "xml",
@@ -121,7 +126,7 @@
               "archive_pattern": {
                 "title": "",
                 "type": "string",
-                "description": "All Files inside of compressed archives with filenames matching this regular expression will be synced."
+                "description": "Files inside compressed archives with filenames matching this regular expression will be synced."
               },
               "file_pattern": {
                 "title": "",
@@ -131,7 +136,7 @@
               "selected_range": {
                 "title": "",
                 "type": "string",
-                "description": "Cell reference that will be used to sync all contiguous data starting from the top-left cell in all the spreadsheets matching the name. Cell reference is in the `'<sheetName>'!<startColumnName><startRowNumber>` format."
+                "description": "The cell reference from which Fivetran syncs all contiguous data, starting from the top-left cell, in every spreadsheet that matches this table's `file_pattern`. Used only when `file_type` is `spreadsheet`. Cell reference is in the `'<sheetName>'!<startColumnName><startRowNumber>` format."
               },
               "table_name": {
                 "title": "",
@@ -154,8 +159,8 @@
         },
         "json_delivery_mode": {
           "title": "",
-          "type": "object",
-          "description": "Control how your JSON data is delivered into your destination",
+          "type": "string",
+          "description": "How your JSON data is delivered to your destination. Supported values: `Packed`, `Unpacked`.",
           "enum": [
             "Packed",
             "Unpacked"
@@ -173,12 +178,17 @@
         },
         "on_error": {
           "title": "",
-          "type": "object",
-          "description": "If you know that your files contain some errors, you can choose to have poorly formatted lines skipped. We recommend leaving the value as fail unless you are certain that you have undesirable, malformed data.",
+          "type": "string",
+          "description": "How Fivetran handles improperly formatted data in your files. Supported values: `fail` (default) fails the sync, `skip` skips the improperly formatted data and syncs only valid data. We recommend `fail` unless you are certain that your files contain malformed data you don't need.",
           "enum": [
             "fail",
             "skip"
           ]
+        },
+        "pattern": {
+          "title": "",
+          "type": "string",
+          "description": "All files in your search path matching this regular expression will be synced. We have discontinued this field, and no longer support it on connections created from December 8, 2026."
         },
         "pgp_pass_phrase": {
           "title": "",
@@ -210,7 +220,7 @@
         "selected_range": {
           "title": "",
           "type": "string",
-          "description": "Cell reference that will be used to sync all contiguous data starting from the top-left cell in all the spreadsheets matching the name. Cell reference is in the `'<sheetName>'!<startColumnName><startRowName>` format."
+          "description": "Legacy field. Use the `selected_range` field in each `files` entry instead. If set, Fivetran uses this cell reference for every `files` entry that doesn't have its own `selected_range`. Used only when `file_type` is `spreadsheet`. Cell reference is in the `'<sheetName>'!<startColumnName><startRowNumber>` format."
         },
         "signer_public_key": {
           "title": "",
@@ -220,18 +230,18 @@
         "skip_after": {
           "title": "",
           "type": "integer",
-          "description": "We will skip over the number of lines specified at the end so as to not introduce aberrant data into your destination.",
+          "description": "The number of lines to skip at the end of each file, so that trailing lines such as totals or footers aren't synced. Default value: `0`.",
           "format": "int32"
         },
         "skip_before": {
           "title": "",
           "type": "integer",
-          "description": "We will skip over the number of lines specified before syncing data.",
+          "description": "The number of lines to skip at the beginning of each file before syncing data. Default value: `0`.",
           "format": "int32"
         },
         "ssh_algorithm": {
           "title": "",
-          "type": "object",
+          "type": "string",
           "description": "SSH Key Type",
           "enum": [
             "RSA",

@@ -21,7 +21,7 @@
           "description": "Your Zoho Inventory organization ID."
         },
         "region": {
-          "type": "object",
+          "type": "string",
           "description": "Your Zoho Inventory application host region.",
           "enum": [
             "com",

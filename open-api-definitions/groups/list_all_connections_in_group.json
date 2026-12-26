@@ -16,7 +16,7 @@
       "name": "schema",
       "in": "query",
       "required": false,
-      "description": "The name used both as the connection's name within the Fivetran system and as the source schema's name within your destination.",
+      "description": "Filter the list by connection name. The value is matched against the `schema` field of each connection in the response of this endpoint, for example `hubspot` or `gsheets.sales`. Without `*`, the match is exact. To match part of the name, use `*` for any sequence of characters: for example, `*sales*` returns connections whose `schema` value contains `sales`. Matching is case-sensitive.",
       "schema": {
         "type": "string"
       }
@@ -125,7 +125,8 @@
                                   },
                                   "details": {
                                     "type": "string",
-                                    "description": "Additional context about this condition beyond the message field."
+                                    "description": "Additional context about this condition beyond the message field.",
+                                    "x-terraform-ignore": "read-only diagnostic details reported by the server"
                                   }
                                 }
                               }
@@ -146,7 +147,8 @@
                                   },
                                   "details": {
                                     "type": "string",
-                                    "description": "Additional context about this condition beyond the message field."
+                                    "description": "Additional context about this condition beyond the message field.",
+                                    "x-terraform-ignore": "read-only diagnostic details reported by the server"
                                   }
                                 }
                               }
@@ -157,7 +159,8 @@
                             },
                             "schema_status": {
                               "type": "string",
-                              "description": "Schema status. Returned only for connectors that support [Universal Column Masking flow](https://fivetran.com/docs/rest-api/tutorials/schema-status)."
+                              "description": "Schema status. Returned only for connectors that support [Universal Column Masking flow](https://fivetran.com/docs/rest-api/tutorials/schema-status).",
+                              "x-terraform-ignore": "read-only status reported by the server, not user-managed configuration"
                             },
                             "sync_state": {
                               "type": "string",
@@ -174,7 +177,8 @@
                             "rescheduled_for": {
                               "type": "string",
                               "description": "The UTC timestamp of the next scheduled sync attempt. Non-null only when `sync_state` is `\"rescheduled\"`. If `schedule_type` is `manual`, the connection expects the sync to be triggered at the designated time through the [Sync Connection Data](https://fivetran.com/docs/rest-api/api-reference/connections/sync-connection) endpoint.",
-                              "format": "date-time"
+                              "format": "date-time",
+                              "x-terraform-ignore": "read-only status reported by the server, not user-managed configuration"
                             }
                           }
                         }
@@ -189,7 +193,7 @@
                         },
                         "interval": {
                           "type": "integer",
-                          "description": "The sync interval in minutes. Applies when `schedule_type` is `INTERVAL`. To run at a specific time on each configured day, use `schedule_type: TIME_OF_DAY` and `time_of_day` instead; this corresponds to the dashboard's 24-hour (1440-minute) Custom schedule.",
+                          "description": "The sync interval in minutes. Applies when `schedule_type` is `INTERVAL`. In create, copy, and update requests, it must be a positive integer. A response may report `0` for continuous sync when its cadence is less than one minute. To run at a specific time on each configured day, use `schedule_type: TIME_OF_DAY` and `time_of_day` instead; this corresponds to the dashboard's 24-hour (1440-minute) Custom schedule. For more information, see [continuous sync](/docs/core-concepts/syncoverview#continuoussync).",
                           "format": "int32"
                         },
                         "schedule_type": {

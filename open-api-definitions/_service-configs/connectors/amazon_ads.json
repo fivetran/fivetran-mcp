@@ -6,7 +6,7 @@
       "properties": {
         "attribution_window": {
           "title": "",
-          "type": "object",
+          "type": "string",
           "description": "Time period used to attribute conversions based on clicks.",
           "enum": [
             "DAY_14",
@@ -28,7 +28,7 @@
         },
         "region": {
           "title": "",
-          "type": "object",
+          "type": "string",
           "description": "The region used by the Amazon Ads profile.",
           "enum": [
             "NORTH_AMERICA",
@@ -38,7 +38,7 @@
         },
         "sync_mode": {
           "title": "",
-          "type": "object",
+          "type": "string",
           "description": "Option to select connector should sync all profiles or specific profiles.",
           "enum": [
             "AllProfiles",

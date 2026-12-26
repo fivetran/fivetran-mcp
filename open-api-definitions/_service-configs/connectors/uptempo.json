@@ -11,7 +11,7 @@
           "format": "password"
         },
         "subdomain": {
-          "type": "object",
+          "type": "string",
           "description": "Your Uptempo subdomain.",
           "enum": [
             "api-eu",

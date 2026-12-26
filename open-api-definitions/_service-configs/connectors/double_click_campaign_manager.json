@@ -6,7 +6,7 @@
       "properties": {
         "auth_type": {
           "title": "",
-          "type": "object",
+          "type": "string",
           "description": "Authentication used by client to authenticate with google",
           "enum": [
             "OAUTH2",
@@ -80,7 +80,7 @@
         },
         "report_type": {
           "title": "",
-          "type": "object",
+          "type": "string",
           "description": "Type of reporting data to sync. Default value: `STANDARD`.",
           "enum": [
             "REACH",
@@ -120,7 +120,7 @@
               "dimensions": {
                 "title": "",
                 "type": "array",
-                "description": "Report dimensions to include in a sync. The `date` dimension is mandatory for all report types. The `advertiser` dimension is mandatory for the `REACH` report type",
+                "description": "Report dimensions to include in a sync. A timeline granularity dimension (`date`, `week`, or `month`) is mandatory, except for `REACH` reports with a rolling window. The `advertiser` dimension is mandatory for the `REACH` report type.",
                 "items": {
                   "title": "",
                   "type": "string",
@@ -164,7 +164,7 @@
               },
               "report_type": {
                 "title": "",
-                "type": "object",
+                "type": "string",
                 "description": "Type of reporting data to sync. Default value: `STANDARD`.",
                 "enum": [
                   "REACH",
@@ -190,7 +190,7 @@
         },
         "sync_mode": {
           "title": "",
-          "type": "object",
+          "type": "string",
           "description": "Whether to sync all user profiles or specific ones. Default value: `AllAccounts`.",
           "enum": [
             "SPECIFIC_PROFILES",
@@ -199,7 +199,7 @@
         },
         "timeframe_months": {
           "title": "",
-          "type": "object",
+          "type": "string",
           "description": "Number of months' worth of reporting data you'd like to include in your initial sync. A change of this value will trigger a re-sync for enabled reports during the next connector sync. Default value: `TWELVE`.",
           "enum": [
             "TWENTY_FOUR",

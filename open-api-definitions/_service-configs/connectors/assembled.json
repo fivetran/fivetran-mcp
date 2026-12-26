@@ -11,7 +11,7 @@
           "format": "password"
         },
         "return_full_schedule": {
-          "type": "object",
+          "type": "string",
           "description": "Your Assembled ReturnFullSchedule Query param for Activity table.",
           "enum": [
             "false",

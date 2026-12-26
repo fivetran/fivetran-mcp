@@ -18,7 +18,7 @@
         },
         "auth_method": {
           "title": "",
-          "type": "object",
+          "type": "string",
           "description": "Authentication method. Use API_KEY for API Key/Secret or OAUTH for OAuth 2.0 client credentials flow.",
           "enum": [
             "API_KEY",
@@ -32,7 +32,7 @@
         },
         "message_type": {
           "title": "",
-          "type": "object",
+          "type": "string",
           "description": "Confluent Cloud message type.",
           "enum": [
             "Text",
@@ -43,7 +43,7 @@
         },
         "schema_registry_auth_method": {
           "title": "",
-          "type": "object",
+          "type": "string",
           "description": "Schema Registry authentication method. Use API_KEY for API Key/Secret or OAUTH for OAuth 2.0 client credentials flow.",
           "enum": [
             "API_KEY",
@@ -79,7 +79,7 @@
         },
         "security_protocol": {
           "title": "",
-          "type": "object",
+          "type": "string",
           "description": "Security protocol for Confluent Cloud interaction.",
           "enum": [
             "SASL",
@@ -98,7 +98,7 @@
         },
         "ssh_algorithm": {
           "title": "",
-          "type": "object",
+          "type": "string",
           "description": "SSH Key Type",
           "enum": [
             "RSA",
@@ -107,7 +107,7 @@
         },
         "sync_type": {
           "title": "",
-          "type": "object",
+          "type": "string",
           "description": "Kafka sync type.  Unpacked messages must be valid JSON.",
           "enum": [
             "Packed",

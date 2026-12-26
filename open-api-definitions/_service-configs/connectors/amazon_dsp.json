@@ -5,7 +5,7 @@
       "type": "object",
       "properties": {
         "api_url_region": {
-          "type": "object",
+          "type": "string",
           "description": "Your Amazon DSP API URL region.",
           "enum": [
             "api-fe",
@@ -14,7 +14,7 @@
           ]
         },
         "auth_url_region": {
-          "type": "object",
+          "type": "string",
           "description": "Your Amazon DSP auth grant URL region.",
           "enum": [
             "apac.account",
@@ -32,7 +32,7 @@
           }
         },
         "token_url_region": {
-          "type": "object",
+          "type": "string",
           "description": "Your Amazon DSP token URL region.",
           "enum": [
             "com",

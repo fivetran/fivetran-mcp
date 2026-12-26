@@ -5,7 +5,7 @@
       "type": "object",
       "properties": {
         "hostname": {
-          "type": "object",
+          "type": "string",
           "description": "Your National Heavy Vehicle Regulator hostname.",
           "enum": [
             "api-mobile.nhvr.gov.au",

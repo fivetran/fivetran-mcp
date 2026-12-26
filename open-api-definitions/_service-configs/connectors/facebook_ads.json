@@ -28,7 +28,7 @@
                 "description": "List of action_breakdowns which connector will sync. [Possible action_breakdowns values](/docs/connectors/applications/facebook-ads#actionbreakdowns).",
                 "items": {
                   "title": "",
-                  "type": "object",
+                  "type": "string",
                   "description": "",
                   "enum": [
                     "action_canvas_component_name",
@@ -47,7 +47,7 @@
               },
               "action_report_time": {
                 "title": "",
-                "type": "object",
+                "type": "string",
                 "description": "The report time of action stats. [Possible action_report time values](/docs/connectors/applications/facebook-ads#actionreporttime).",
                 "enum": [
                   "impression",
@@ -57,7 +57,7 @@
               },
               "aggregation": {
                 "title": "",
-                "type": "object",
+                "type": "string",
                 "description": "Options to select aggregation duration. [Possible aggregation values](/docs/connectors/applications/facebook-ads#aggregation).",
                 "enum": [
                   "Month",
@@ -72,7 +72,7 @@
                 "description": "List of attribution windows passed as Meta's `action_attribution_windows` query parameter. Default: `CLICK_7D`, `VIEW_1D`, `INCREMENTALITY`. Possible values: `CLICK_1D`, `CLICK_7D`, `CLICK_28D`, `VIEW_1D`, `ENGAGED_VIEW_1D`, `INCREMENTALITY`, `INCREMENTALITY_FIRST_CONVERSION`, `INCREMENTALITY_ALL_CONVERSIONS`.",
                 "items": {
                   "title": "",
-                  "type": "object",
+                  "type": "string",
                   "description": "",
                   "enum": [
                     "VIEW_1D",
@@ -92,7 +92,7 @@
                 "description": "List of breakdowns which connector will sync. [Possible breakdowns values](/docs/connectors/applications/facebook-ads#breakdowns).",
                 "items": {
                   "title": "",
-                  "type": "object",
+                  "type": "string",
                   "description": "",
                   "enum": [
                     "country",
@@ -136,7 +136,7 @@
               },
               "click_attribution_window": {
                 "title": "",
-                "type": "object",
+                "type": "string",
                 "description": "Deprecated. Read-only legacy field used only during migration to `attribution_windows`.",
                 "enum": [
                   "DAY_1",
@@ -148,7 +148,7 @@
               },
               "config_type": {
                 "title": "",
-                "type": "object",
+                "type": "string",
                 "description": "Option to select Prebuilt Reports or Custom Reports. [Possible config_type values](/docs/connectors/applications/facebook-ads#configtype).",
                 "enum": [
                   "Prebuilt",
@@ -157,7 +157,7 @@
               },
               "engaged_view_attribution_window": {
                 "title": "",
-                "type": "object",
+                "type": "string",
                 "description": "Deprecated. Read-only legacy field used only during migration to `attribution_windows`.",
                 "enum": [
                   "DAY_1",
@@ -173,7 +173,7 @@
                 "description": "List of fields which connector will sync. [Possible field values](/docs/connectors/applications/facebook-ads#fields).",
                 "items": {
                   "title": "",
-                  "type": "object",
+                  "type": "string",
                   "description": "",
                   "enum": [
                     "cost_per_estimated_ad_recallers",
@@ -340,7 +340,7 @@
               },
               "level": {
                 "title": "",
-                "type": "object",
+                "type": "string",
                 "enum": [
                   "ad",
                   "adset",
@@ -365,7 +365,7 @@
               },
               "view_attribution_window": {
                 "title": "",
-                "type": "object",
+                "type": "string",
                 "description": "Deprecated. Read-only legacy field used only during migration to `attribution_windows`.",
                 "enum": [
                   "DAY_1",
@@ -391,7 +391,7 @@
         },
         "sync_mode": {
           "title": "",
-          "type": "object",
+          "type": "string",
           "description": "Option to select connector should sync all accounts or specific accounts. [Possible sync_mode values](/docs/connectors/applications/facebook-ads#syncmode).",
           "enum": [
             "AllAccounts",
@@ -400,7 +400,7 @@
         },
         "timeframe_months": {
           "title": "",
-          "type": "object",
+          "type": "string",
           "description": "Number of months' worth of reporting data you'd like to include in your initial sync. A change of this value will update the historical sync range of report tables during the next connector sync, unless `resync_on_timeframe_change` is `false`. Default value: `THREE`.",
           "enum": [
             "TWENTY_FOUR",

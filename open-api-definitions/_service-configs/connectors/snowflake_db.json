@@ -6,7 +6,7 @@
       "properties": {
         "auth": {
           "title": "",
-          "type": "object",
+          "type": "string",
           "description": "Password-based or key-based authentication type",
           "enum": [
             "PASSWORD",
@@ -15,7 +15,7 @@
         },
         "connection_type": {
           "title": "",
-          "type": "object",
+          "type": "string",
           "description": "Directly or Private Link",
           "enum": [
             "Directly",

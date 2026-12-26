@@ -32,7 +32,7 @@
         },
         "environment": {
           "title": "",
-          "type": "object",
+          "type": "string",
           "description": "Zuora Sandbox Environment. This accepts either of the two values Sandbox or Central Sandbox based on your subscription. The default environment is Sandbox.",
           "enum": [
             "Central Sandbox",
@@ -57,7 +57,7 @@
         },
         "sync_mode": {
           "title": "",
-          "type": "object",
+          "type": "string",
           "description": "Select `Zuora Billing` to sync exclusively Zuora Billing related records. Choose `Zuora Revenue` for syncing only Zuora Revenue reports. If both Zuora Billing records and Zuora Revenue reports are to be synced, opt for `Both`.",
           "enum": [
             "ZuoraBilling",

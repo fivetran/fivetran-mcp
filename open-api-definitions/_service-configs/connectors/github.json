@@ -6,7 +6,7 @@
       "properties": {
         "auth_mode": {
           "title": "",
-          "type": "object",
+          "type": "string",
           "description": "Authorization type.",
           "enum": [
             "JWT",
@@ -58,9 +58,10 @@
         },
         "sync_mode": {
           "title": "",
-          "type": "object",
+          "type": "string",
           "description": "Whether to sync all repositories or specific repositories.",
           "enum": [
+            "AllExceptSelectedRepositories",
             "SpecificRepositories",
             "AllRepositories"
           ]

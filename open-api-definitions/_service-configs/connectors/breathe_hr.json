@@ -11,7 +11,7 @@
           "format": "password"
         },
         "environment": {
-          "type": "object",
+          "type": "string",
           "description": "Your Breathe HR environment.",
           "enum": [
             "api.breathehr.com",

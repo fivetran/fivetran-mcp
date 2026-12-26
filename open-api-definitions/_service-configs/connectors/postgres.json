@@ -11,13 +11,18 @@
         },
         "auth_method": {
           "title": "",
-          "type": "object",
-          "description": "Database authentication method. Use `PASSWORD`, `ENTRA_ID`, or `CLIENT_CERTIFICATE`. For Amazon RDS or Aurora PostgreSQL, you can also use `AWS_IAM`.",
+          "type": "string",
+          "description": "Database authentication method. Use `PASSWORD` for database password authentication, `ENTRA_ID` for Azure Database for PostgreSQL flexible server, `CLIENT_CERTIFICATE` for Google Cloud SQL for PostgreSQL or Heroku Private or Shield instances, or `AWS_IAM` for Amazon RDS for PostgreSQL or Amazon Aurora PostgreSQL.",
           "enum": [
             "ENTRA_ID",
             "PASSWORD",
             "CLIENT_CERTIFICATE"
           ]
+        },
+        "aws_region_code": {
+          "title": "AWS region",
+          "type": "string",
+          "description": "The AWS region code for your RDS instance or Aurora cluster. Required if the authentication method is `AWS_IAM`."
         },
         "client_private_key": {
           "title": "",
@@ -32,7 +37,7 @@
         },
         "connection_type": {
           "title": "",
-          "type": "object",
+          "type": "string",
           "description": "Possible values:`Directly`, `PrivateLink`, `SshTunnel`. `SshTunnel` is used as a value if this parameter is omitted in the request and any of the following parameter's values is specified: `tunnel_host`, `tunnel_port`, `tunnel_user`. Otherwise, `Directly` is used as a value if the parameter is omitted.",
           "enum": [
             "Directly",
@@ -45,6 +50,11 @@
           "title": "",
           "type": "string",
           "description": "The database name."
+        },
+        "database_endpoint": {
+          "title": "Database Endpoint",
+          "type": "string",
+          "description": "The original RDS or Aurora endpoint hostname. Required when the connection type is `PrivateLink` and the authentication method is `AWS_IAM`. Fivetran uses this hostname to generate the authentication token."
         },
         "delete_capture_enabled": {
           "title": "",
@@ -69,7 +79,7 @@
         "password": {
           "title": "",
           "type": "string",
-          "description": "For password authentication, enter the user's password.<br>For Entra ID authentication, enter the client secret value.",
+          "description": "For password or client certificate authentication, enter the database user's password.<br>For Entra ID authentication, enter the client secret value.<br>For AWS IAM authentication, omit this field.",
           "format": "password"
         },
         "port": {
@@ -88,9 +98,15 @@
           "type": "string",
           "description": "Replication slot name. Specify only for `\"update_method\": \"WAL_PGOUTPUT\"`."
         },
+        "role_arn": {
+          "title": "Role ARN",
+          "type": "string",
+          "description": "The ARN of the IAM role with RDS permissions. Required if the authentication method is `AWS_IAM` in the SaaS Deployment model. Omit for Hybrid Deployment.",
+          "format": "password"
+        },
         "ssh_algorithm": {
           "title": "",
-          "type": "object",
+          "type": "string",
           "description": "SSH Key Type",
           "enum": [
             "RSA",
@@ -115,7 +131,7 @@
         },
         "update_method": {
           "title": "",
-          "type": "object",
+          "type": "string",
           "description": "The method to detect new or changed rows. <br>Specify only for `\"service\": \"postgres\"` or `\"service\": \"postgres_rds\"`. <br>Supported values:<br>`WAL_PGOUTPUT` -  logical replication of the WAL using the pgoutput plugin. This method replicates new, changed, and deleted rows by tailing the  write-ahead log (WAL) using a logical slot.This is more efficient than the query-based method, but requires more setup and monitoring.<br>`QUERY_BASED` - this method replicates new, changed and deleted rows via the `xmin` and `ctid` system columns",
           "enum": [
             "QUERY_BASED",
@@ -125,7 +141,7 @@
         "user": {
           "title": "",
           "type": "string",
-          "description": "For password authentication, enter the user name.<br>For Entra ID authentication, enter the registered app display name.<br>For IAM authentication, enter the database username from your IAM policy."
+          "description": "For password or client certificate authentication, enter the database username.<br>For Entra ID authentication, enter the registered app display name.<br>For IAM authentication, enter the database username from your IAM policy."
         },
         "schema_prefix": {
           "title": "Destination schema prefix",

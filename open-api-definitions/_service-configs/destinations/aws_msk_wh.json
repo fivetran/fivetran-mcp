@@ -16,7 +16,7 @@
         },
         "connection_method": {
           "title": "",
-          "type": "object",
+          "type": "string",
           "description": "",
           "enum": [
             "privatelink",
@@ -25,7 +25,7 @@
         },
         "data_format": {
           "title": "",
-          "type": "object",
+          "type": "string",
           "description": "",
           "enum": [
             "JSON",
@@ -76,7 +76,7 @@
         },
         "sasl_mechanism": {
           "title": "",
-          "type": "object",
+          "type": "string",
           "description": "",
           "enum": [
             "SCRAM_SHA_512",
@@ -97,7 +97,7 @@
         },
         "schema_compatibility": {
           "title": "",
-          "type": "object",
+          "type": "string",
           "description": "",
           "enum": [
             "DISABLED",
@@ -112,7 +112,7 @@
         },
         "schema_registry": {
           "title": "",
-          "type": "object",
+          "type": "string",
           "description": "",
           "enum": [
             "CONFLUENT_CLOUD",
@@ -138,7 +138,7 @@
         },
         "security_protocol": {
           "title": "",
-          "type": "object",
+          "type": "string",
           "description": "",
           "enum": [
             "SASL",

@@ -6,7 +6,7 @@
       "properties": {
         "data_region": {
           "title": "Data Region",
-          "type": "object",
+          "type": "string",
           "description": "The Intercom region for your app. Options - empty string (US/default), 'eu' (Europe), 'au' (Australia). Based on your Intercom app URL (app.intercom.io for US, app.eu.intercom.io for EU, app.au.intercom.io for AU). Cannot be changed after initial connection creation.",
           "enum": [
             "",

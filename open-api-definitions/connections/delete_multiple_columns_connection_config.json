@@ -43,7 +43,7 @@
                         "properties": {
                           "columns": {
                             "type": "array",
-                            "description": "The set of columns within your table schema config. Each key is the column name as stored in the connection schema config. Column names are case-sensitive; an incorrect case results in an HTTP 404 error. The `columns` object in the response contains the columns whose `enabled` value has been set by the user after the initial sync.",
+                            "description": "The set of columns within your table schema config. Each key is the column name as stored in the connection schema config, not `name_in_destination`. Column names are case-sensitive. In a request body, a key that matches no existing column is saved as a new column config and the request still succeeds. The `columns` object in the response contains the columns whose `enabled` value has been set by the user after the initial sync.",
                             "items": {
                               "type": "string"
                             }
@@ -51,12 +51,12 @@
                         }
                       }
                     },
-                    "description": "The set of tables within your database schema config. Each key is the table name as stored in the connection schema config. Table names are case-sensitive; an incorrect case results in an HTTP 404 error."
+                    "description": "The set of tables within your database schema config. Each key is the table name as stored in the connection schema config, not `name_in_destination`. Table names are case-sensitive. In a request body, a key that matches no existing table is ignored and the request still succeeds, so check the response to confirm the change was applied."
                   }
                 }
               }
             },
-            "description": "The set of schemas within your connection schema config. Each key is the schema name as stored in the connection schema config. Schema names are case-sensitive; an incorrect case results in an HTTP 404 error."
+            "description": "The set of schemas within your connection schema config. Each key is the schema name as stored in the connection schema config, not `name_in_destination`. Schema names are case-sensitive. In a request body, a key that matches no existing schema is ignored and the request still succeeds, so check the response to confirm the change was applied."
           }
         }
       }

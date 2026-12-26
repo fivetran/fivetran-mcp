@@ -19,7 +19,7 @@
           "type": "array",
           "description": "Your Criteo Retail Media report revenue dimensions.",
           "items": {
-            "type": "object",
+            "type": "string",
             "description": "Your Criteo Retail Media report revenue dimensions.",
             "enum": [
               "date",

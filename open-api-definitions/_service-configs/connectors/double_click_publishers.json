@@ -6,7 +6,7 @@
       "properties": {
         "ad_unit_view": {
           "title": "",
-          "type": "object",
+          "type": "string",
           "description": "Ad unit view for the report.",
           "enum": [
             "HIERARCHICAL",
@@ -16,7 +16,7 @@
         },
         "auth_type": {
           "title": "",
-          "type": "object",
+          "type": "string",
           "description": "Authentication used by client to authenticate with google",
           "enum": [
             "OAUTH2",
@@ -91,7 +91,7 @@
             "properties": {
               "ad_unit_view": {
                 "title": "",
-                "type": "object",
+                "type": "string",
                 "description": "Ad unit view for the report.",
                 "enum": [
                   "HIERARCHICAL",
@@ -153,7 +153,7 @@
               },
               "report_type": {
                 "title": "",
-                "type": "object",
+                "type": "string",
                 "description": "Report type. It defines the primary dataset and structure of the report, determining which metrics and dimensions are available for analysis. Possible values: `HISTORICAL` , `FUTURE_SELL_THROUGH`",
                 "enum": [
                   "HISTORICAL",
@@ -171,7 +171,7 @@
         },
         "timeframe_months": {
           "title": "",
-          "type": "object",
+          "type": "string",
           "description": "Number of months' worth of reporting data you'd like to include in your initial sync. A change of this value will trigger a re-sync for enabled reports during the next connector sync.",
           "enum": [
             "TWENTY_FOUR",

@@ -17,7 +17,7 @@
         },
         "auth_type": {
           "title": "",
-          "type": "object",
+          "type": "string",
           "description": "Access approach",
           "enum": [
             "IAM_ROLE",

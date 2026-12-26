@@ -49,7 +49,7 @@
         },
         "cloud_storage_type": {
           "title": "",
-          "type": "object",
+          "type": "string",
           "description": "Cloud storage type Braze Current is connected to.",
           "enum": [
             "AZURE_BLOB_STORAGE",
@@ -65,7 +65,7 @@
         },
         "export_storage_type": {
           "title": "",
-          "type": "object",
+          "type": "string",
           "description": "Export Storage. Required if `enable_exports` is `true`",
           "enum": [
             "AZURE_BLOB_STORAGE",
@@ -96,7 +96,7 @@
         },
         "historic_sync_time_frame": {
           "title": "",
-          "type": "object",
+          "type": "string",
           "description": "Range of data in history you would like to include in the initial sync.",
           "enum": [
             "ONE_YEAR",
@@ -109,7 +109,7 @@
         },
         "historical_sync_limit": {
           "title": "Historical sync time frame",
-          "type": "object",
+          "type": "string",
           "description": "Range of data in history you would like to include in the initial sync. Valid values are `ALL_TIME` and `DATE_LIMIT`",
           "enum": [
             "ALL_TIME",

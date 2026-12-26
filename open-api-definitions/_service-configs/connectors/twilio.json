@@ -27,7 +27,7 @@
         },
         "sync_mode": {
           "title": "",
-          "type": "object",
+          "type": "string",
           "description": "Whether to sync all accounts or specific accounts.",
           "enum": [
             "AllAccounts",

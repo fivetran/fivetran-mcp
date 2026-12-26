@@ -24,7 +24,7 @@
           "type": "array",
           "description": "Your TikTok Shop Partner Center external order data.",
           "items": {
-            "type": "object",
+            "type": "string",
             "description": "Your TikTok Shop Partner Center external order data.",
             "enum": [
               "SALESFORCE_COMMERCE_CLOUD",

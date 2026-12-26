@@ -11,7 +11,7 @@
           "format": "password"
         },
         "environment": {
-          "type": "object",
+          "type": "string",
           "description": "Your VTS environment.",
           "enum": [
             "sandbox.vts.com",

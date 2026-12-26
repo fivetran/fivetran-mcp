@@ -11,7 +11,7 @@
         },
         "auth_method": {
           "title": "",
-          "type": "object",
+          "type": "string",
           "description": "Authentication method. Default value: `PASSWORD`.",
           "enum": [
             "ENTRA_ID",
@@ -27,7 +27,7 @@
         },
         "connection_type": {
           "title": "",
-          "type": "object",
+          "type": "string",
           "description": "",
           "enum": [
             "Directly",
@@ -70,7 +70,7 @@
         },
         "ssh_algorithm": {
           "title": "",
-          "type": "object",
+          "type": "string",
           "description": "SSH Key Type",
           "enum": [
             "RSA",

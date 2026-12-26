@@ -6,7 +6,7 @@
       "properties": {
         "authentication_method": {
           "title": "",
-          "type": "object",
+          "type": "string",
           "description": "The Oracle Fusion Cloud authentication method.",
           "enum": [
             "JWT",
@@ -15,7 +15,7 @@
         },
         "delete_capture_frequency": {
           "title": "",
-          "type": "object",
+          "type": "string",
           "description": "Use this option to configure how often the connection captures deletes.",
           "enum": [
             "EVERY_WEEK",
@@ -36,7 +36,7 @@
         },
         "partial_resync_lookback_unit": {
           "title": "",
-          "type": "object",
+          "type": "string",
           "description": "The unit (Hours or Days) for partialResyncLookbackValue.",
           "enum": [
             "HOURS",

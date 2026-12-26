@@ -6,7 +6,7 @@
       "properties": {
         "auth_type": {
           "title": "",
-          "type": "object",
+          "type": "string",
           "description": "Authentication type: `CONNECTION_STRING`, `SERVICE_PRINCIPAL_SECRET` or `SERVICE_PRINCIPAL_CERTIFICATE`. Defaults to `CONNECTION_STRING`.",
           "enum": [
             "CONNECTION_STRING",
@@ -32,7 +32,7 @@
         },
         "message_type": {
           "title": "",
-          "type": "object",
+          "type": "string",
           "description": "Message type.",
           "enum": [
             "Text",
@@ -46,7 +46,7 @@
         },
         "sync_type": {
           "title": "",
-          "type": "object",
+          "type": "string",
           "description": "Sync type.  Unpacked messages must be valid JSON.",
           "enum": [
             "Packed",

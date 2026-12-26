@@ -12,7 +12,7 @@
         },
         "auth_type": {
           "title": "",
-          "type": "object",
+          "type": "string",
           "description": "Authorization type.",
           "enum": [
             "SERVICE_ACCOUNT",
@@ -65,7 +65,7 @@
         },
         "sync_mode": {
           "title": "",
-          "type": "object",
+          "type": "string",
           "description": "Whether to sync all projects or specific projects.",
           "enum": [
             "ALL",

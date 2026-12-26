@@ -5,7 +5,7 @@
       "type": "object",
       "properties": {
         "api_environment": {
-          "type": "object",
+          "type": "string",
           "description": "Your TikTok Organic API environment.",
           "enum": [
             "business-api.tiktok.com",
@@ -13,7 +13,7 @@
           ]
         },
         "api_rate_limit_tier": {
-          "type": "object",
+          "type": "string",
           "description": "The API rate limit tier approved for your TikTok developer app. Select Basic unless TikTok has approved a higher tier, otherwise syncs may fail with rate-limit errors.",
           "enum": [
             "49",
@@ -26,7 +26,7 @@
           "type": "array",
           "description": "The TikTok business category whose data you want to sync.",
           "items": {
-            "type": "object",
+            "type": "string",
             "description": "The TikTok business category whose data you want to sync.",
             "enum": [
               "CLOTHING_AND_ACCESSORIES",

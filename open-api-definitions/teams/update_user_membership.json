@@ -73,7 +73,8 @@
               "created_at": {
                 "type": "string",
                 "description": "The date and time the membership was created",
-                "format": "date-time"
+                "format": "date-time",
+                "x-terraform-ignore": "timestamp reported by the server, not user-managed configuration"
               }
             }
           }
