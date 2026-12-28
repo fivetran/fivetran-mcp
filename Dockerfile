@@ -2,8 +2,9 @@ FROM python:3.12-slim
 WORKDIR /app
 
 COPY pyproject.toml ./
-COPY server.py auth.py ./
+COPY server.py auth.py skills_catalog.py ./
 COPY open-api-definitions ./open-api-definitions
+COPY skills ./skills
 
 RUN pip install --no-cache-dir . \
     && useradd --create-home --shell /usr/sbin/nologin mcp
