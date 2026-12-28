@@ -615,11 +615,22 @@ def _snapshot_manifest(output_dir: Path) -> tuple[set[tuple[str, str]], dict[str
     return tools, hashes, True
 
 
+def _snapshot_configs(output_dir: Path) -> dict[str, str]:
+    """Hash each per-service config file, keyed `connectors/{svc}` or `destinations/{svc}`."""
+    base_dir = output_dir / '_service-configs'
+    return {
+        f'{p.parent.name}/{p.stem}': hashlib.sha1(p.read_bytes()).hexdigest()
+        for p in base_dir.glob('*/*.json')
+    }
+
+
 def _print_diff(
     old_tools: set[tuple[str, str]],
     old_hashes: dict[str, str],
     new_tools: set[tuple[str, str]],
     new_hashes: dict[str, str],
+    old_configs: dict[str, str],
+    new_configs: dict[str, str],
 ) -> None:
     added_tools = sorted(new_tools - old_tools)
     removed_tools = sorted(old_tools - new_tools)
@@ -629,7 +640,14 @@ def _print_diff(
         n for n in (old_hashes.keys() & new_hashes.keys()) if old_hashes[n] != new_hashes[n]
     )
 
-    if not (added_tools or removed_tools or added_eps or removed_eps or modified_eps):
+    added_cfgs = sorted(new_configs.keys() - old_configs.keys())
+    removed_cfgs = sorted(old_configs.keys() - new_configs.keys())
+    modified_cfgs = sorted(
+        n for n in (old_configs.keys() & new_configs.keys()) if old_configs[n] != new_configs[n]
+    )
+
+    if not (added_tools or removed_tools or added_eps or removed_eps or modified_eps
+            or added_cfgs or removed_cfgs or modified_cfgs):
         print('\nChanges vs. previous run: none')
         return
 
@@ -651,6 +669,17 @@ def _print_diff(
             print(f'    - {n}')
         for n in modified_eps:
             print(f'    ~ {n}')
+    if added_cfgs or removed_cfgs or modified_cfgs:
+        print(
+            f'  Configs:    +{len(added_cfgs)} added, '
+            f'-{len(removed_cfgs)} removed, ~{len(modified_cfgs)} modified'
+        )
+        for n in added_cfgs:
+            print(f'    + {n}')
+        for n in removed_cfgs:
+            print(f'    - {n}')
+        for n in modified_cfgs:
+            print(f'    ~ {n}')
 
 
 def main():
@@ -671,6 +700,7 @@ def main():
     # Snapshot the current manifest + per-endpoint hashes before the wipe so
     # we can diff against the fresh output at the end.
     old_tools, old_hashes, had_prior_manifest = _snapshot_manifest(output_dir)
+    old_configs = _snapshot_configs(output_dir)
 
     # Clean out existing output directory so stale files don't linger
     if output_dir.exists():
@@ -763,7 +793,8 @@ def main():
 
     if had_prior_manifest:
         new_tools, new_hashes, _ = _snapshot_manifest(output_dir)
-        _print_diff(old_tools, old_hashes, new_tools, new_hashes)
+        new_configs = _snapshot_configs(output_dir)
+        _print_diff(old_tools, old_hashes, new_tools, new_hashes, old_configs, new_configs)
     else:
         print('\nNo previous manifest to diff against.')
 
