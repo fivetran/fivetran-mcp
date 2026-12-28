@@ -1,0 +1,99 @@
+name: Sync OpenAPI definitions
+
+on:
+  schedule:
+    - cron: "17 13 * * 1-5"  # weekdays, 13:17 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency: openapi-sync
+
+defaults:
+  run:
+    shell: bash
+
+env:
+  SPEC_URL: https://fivetran.com/assets-docs/openapi/file_v1.json
+  SPEC_PATH: fivetran-open-api-definition.json
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Download and validate spec
+        run: |
+          curl -fsSL --retry 3 "$SPEC_URL" -o "$RUNNER_TEMP/spec.json"
+          jq -e '.paths | length > 50' "$RUNNER_TEMP/spec.json"
+          mv "$RUNNER_TEMP/spec.json" "$SPEC_PATH"
+
+      - name: Split and check for changes
+        id: split
+        run: |
+          out="$RUNNER_TEMP/out.txt"
+          python split_openapi_by_endpoint.py "$SPEC_PATH" open-api-definitions | tee "$out"
+
+          if grep -q '^Changes vs\. previous run: none' "$out"; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          else
+            # Fail if the summary is missing, rather than committing blindly
+            grep -q '^Changes vs\. previous run:' "$out"
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      # Pushes made with the default token don't trigger ci.yml, so test here.
+      - name: Test
+        if: steps.split.outputs.changed == 'true'
+        run: |
+          pip install -e ".[dev]"
+          pytest tests/ -q
+
+      - name: Bump version, commit and push
+        if: steps.split.outputs.changed == 'true'
+        run: |
+          out="$RUNNER_TEMP/out.txt"
+
+          # Tools or endpoints added/removed: minor bump. Anything else: patch bump.
+          python - "$out" > "$RUNNER_TEMP/version.txt" <<'PY'
+          import pathlib, re, sys
+          out = pathlib.Path(sys.argv[1]).read_text()
+          counts = re.findall(r'^ *(?:Tools|Endpoints): +\+(\d+) added, -(\d+) removed', out, re.M)
+          minor_bump = any(int(n) for pair in counts for n in pair)
+
+          pyproject = pathlib.Path("pyproject.toml")
+          text = pyproject.read_text()
+          old = re.search(r'^version = "(\d+\.\d+\.\d+)"$', text, re.M)[1]
+          major, minor, patch = map(int, old.split("."))
+          new = f"{major}.{minor + 1}.0" if minor_bump else f"{major}.{minor}.{patch + 1}"
+
+          lock = pathlib.Path("uv.lock")
+          for path, prefix in ((pyproject, ""), (lock, 'name = "fivetran-mcp"\n')):
+              before = path.read_text()
+              target = f'{prefix}version = "{old}"\n'
+              if target not in before:
+                  sys.exit(f"version {old} not found in {path}")
+              path.write_text(before.replace(target, f'{prefix}version = "{new}"\n', 1))
+          print(new)
+          PY
+          version=$(cat "$RUNNER_TEMP/version.txt")
+
+          counts=$(sed -nE 's/^ *(Tools|Endpoints|Configs): */\1 /p' "$out" | paste -sd';' -)
+          {
+            echo "Update OpenAPI definitions, bump to $version"
+            echo
+            echo "$counts"
+            echo
+            sed -n '/^Changes vs\. previous run/,$p' "$out"
+          } > "$RUNNER_TEMP/msg.txt"
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add "$SPEC_PATH" open-api-definitions pyproject.toml uv.lock
+          git commit -F "$RUNNER_TEMP/msg.txt"
+          git push
